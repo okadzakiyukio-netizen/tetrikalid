@@ -1077,9 +1077,12 @@
       animation-timing-function: linear;
       animation-iteration-count: infinite;
     }
-    .ny-day-cloud-1 { top: 82px;  width: 170px; opacity: 0.48; animation-duration: 58s !important; animation-delay: -14s !important; }
-    .ny-day-cloud-2 { top: 138px; width: 135px; opacity: 0.36; animation-duration: 74s !important; animation-delay: -41s !important; }
-    .ny-day-cloud-3 { top: 102px; width: 150px; opacity: 0.40; animation-duration: 66s !important; animation-delay: -26s !important; }
+    .ny-day-cloud {
+      filter: drop-shadow(0 4px 10px rgba(14, 116, 144, 0.14));
+    }
+    .ny-day-cloud-1 { top: 148px; width: 185px; opacity: 0.82; animation-duration: 52s !important; animation-delay: -12s !important; }
+    .ny-day-cloud-2 { top: 238px; width: 145px; opacity: 0.68; animation-duration: 68s !important; animation-delay: -34s !important; }
+    .ny-day-cloud-3 { top: 326px; width: 160px; opacity: 0.72; animation-duration: 60s !important; animation-delay: -22s !important; }
     @keyframes nyCloudDrift {
       0%   { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(138vw, 0, 0); }
@@ -1092,10 +1095,10 @@
     #ny-sun {
       display: none;
       position: fixed;
-      top: 136px;
+      top: 148px;
       right: 17px;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       z-index: 41;
       pointer-events: auto;
       cursor: pointer;
@@ -1122,20 +1125,25 @@
     }
 
     /* Тёплая золотистая солнечная волна-блик по верхнему небу при клике на солнце */
-    .ny-sun-wave {
-      position: absolute;
-      top: 56px;
+    #ny-sun-wave {
+      position: fixed;
+      top: 122px;
       right: -120px;
-      width: 48vw;
-      height: 220px;
+      width: 52vw;
+      height: 190px;
+      z-index: 41;
       border-radius: 9999px;
-      background: radial-gradient(ellipse at center, rgba(254, 240, 138, 0.55) 0%, rgba(253, 224, 71, 0.24) 45%, transparent 72%);
+      background: radial-gradient(ellipse at center, rgba(253, 224, 71, 0.55) 0%, rgba(251, 191, 36, 0.24) 48%, transparent 74%);
       filter: blur(18px);
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
     }
-    .ny-sun-wave.is-sweeping {
+    html:not(.newyear-theme) #ny-sun-wave,
+    html.dark #ny-sun-wave {
+      display: none !important;
+    }
+    #ny-sun-wave.is-sweeping {
       visibility: visible;
       will-change: transform, opacity;
       animation: nySunWaveSweep 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards !important;
@@ -14616,8 +14624,8 @@
     <svg class="ny-day-cloud ny-day-cloud-3" viewBox="0 0 180 68" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M32,53 C16,53 6,44 6,33 C6,22 16,14 28,15 C35,5 50,2 64,6 C76,2 92,6 100,16 C115,15 128,24 128,36 C128,46 116,53 100,53 Z" fill="#ffffff" fill-opacity="0.82"/>
     </svg>
-    <div id="ny-sun-wave" class="ny-sun-wave"></div>
   </div>
+  <div id="ny-sun-wave" class="ny-sun-wave" aria-hidden="true"></div>
   <svg id="ny-sun" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="Пустить солнечный блик">
     <circle cx="24" cy="24" r="10.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.4"/>
     <circle cx="21" cy="21" r="3.5" fill="#fef9c3" opacity="0.85"/>
@@ -14774,7 +14782,7 @@
         </radialGradient>
       </defs>
       <rect width="180" height="180" fill="url(#frMist1)"/>
-      <g stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round">
+      <g stroke="#38bdf8" stroke-opacity="0.78" stroke-width="1" stroke-linecap="round">
         <!-- Деликатный кристалл 1 -->
         <g class="ny-frost-crystal" transform="translate(26 26)">
           <line x1="-10" y1="0" x2="10" y2="0"/>
@@ -14812,7 +14820,7 @@
         </radialGradient>
       </defs>
       <rect width="180" height="180" fill="url(#frMist2)"/>
-      <g stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round">
+      <g stroke="#38bdf8" stroke-opacity="0.78" stroke-width="1" stroke-linecap="round">
         <g class="ny-frost-crystal" transform="translate(26 26)">
           <line x1="-10" y1="0" x2="10" y2="0"/>
           <line x1="0" y1="-10" x2="0" y2="10"/>
