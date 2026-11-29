@@ -937,8 +937,8 @@
     }
     .ny-flake-inner {
       display: block;
-      color: rgba(56, 189, 248, 0.28);
-      text-shadow: 0 0 0.8px rgba(14, 116, 144, 0.22);
+      color: rgba(14, 165, 233, 0.24);
+      text-shadow: none;
       line-height: 1;
       will-change: transform;
       animation-name: nySwayX;
@@ -1019,10 +1019,10 @@
     #ny-frost-corners .ny-frost-tl,
     #ny-frost-corners .ny-frost-tr {
       position: absolute;
-      top: 0;
-      width: 150px;
-      height: 150px;
-      opacity: 0.62;
+      top: 112px;
+      width: 170px;
+      height: 170px;
+      opacity: 0.85;
       pointer-events: none;
     }
     #ny-frost-corners .ny-frost-tl { left: 0; }
@@ -1078,11 +1078,11 @@
       animation-iteration-count: infinite;
     }
     .ny-day-cloud {
-      filter: drop-shadow(0 4px 10px rgba(14, 116, 144, 0.14));
+      filter: blur(1.2px);
     }
-    .ny-day-cloud-1 { top: 148px; width: 185px; opacity: 0.82; animation-duration: 52s !important; animation-delay: -12s !important; }
-    .ny-day-cloud-2 { top: 238px; width: 145px; opacity: 0.68; animation-duration: 68s !important; animation-delay: -34s !important; }
-    .ny-day-cloud-3 { top: 326px; width: 160px; opacity: 0.72; animation-duration: 60s !important; animation-delay: -22s !important; }
+    .ny-day-cloud-1 { top: 148px; width: 185px; opacity: 0.65; animation-duration: 54s !important; animation-delay: -12s !important; }
+    .ny-day-cloud-2 { top: 238px; width: 145px; opacity: 0.52; animation-duration: 70s !important; animation-delay: -34s !important; }
+    .ny-day-cloud-3 { top: 326px; width: 160px; opacity: 0.56; animation-duration: 62s !important; animation-delay: -22s !important; }
     @keyframes nyCloudDrift {
       0%   { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(138vw, 0, 0); }
@@ -1124,16 +1124,15 @@
       #ny-sun { display: none !important; }
     }
 
-    /* Тёплая золотистая солнечная волна-блик по верхнему небу при клике на солнце */
+    /* Тёплый «утренний» персиково-золотой импульс по верхнему небу при клике на солнце */
     #ny-sun-wave {
       position: fixed;
-      top: 122px;
-      right: -120px;
-      width: 52vw;
-      height: 190px;
-      z-index: 41;
-      border-radius: 9999px;
-      background: radial-gradient(ellipse at center, rgba(253, 224, 71, 0.55) 0%, rgba(251, 191, 36, 0.24) 48%, transparent 74%);
+      top: 108px;
+      left: 0;
+      right: 0;
+      height: 240px;
+      z-index: 0;
+      background: radial-gradient(ellipse 86% 92% at 68% 0%, rgba(254, 215, 170, 0.62) 0%, rgba(253, 224, 71, 0.34) 44%, transparent 76%);
       filter: blur(18px);
       visibility: hidden;
       opacity: 0;
@@ -1143,16 +1142,25 @@
     html.dark #ny-sun-wave {
       display: none !important;
     }
+    #ny-sun.is-beaming {
+      animation: nySunWink 0.65s ease-in-out !important;
+    }
+    @keyframes nySunWink {
+      0%   { transform: scale(1) rotate(0deg); }
+      35%  { transform: scale(1.22) rotate(18deg); filter: drop-shadow(0 0 18px rgba(245, 158, 11, 1)) drop-shadow(0 0 32px rgba(253, 224, 71, 0.95)); }
+      70%  { transform: scale(0.96) rotate(8deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
     #ny-sun-wave.is-sweeping {
       visibility: visible;
-      will-change: transform, opacity;
-      animation: nySunWaveSweep 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards !important;
+      will-change: opacity, transform;
+      animation: nyMorningPulse 1.55s ease-in-out forwards !important;
     }
-    @keyframes nySunWaveSweep {
-      0%   { transform: translate3d(10vw, -10px, 0) scale(0.75); opacity: 0; }
-      20%  { opacity: 0.95; }
-      75%  { opacity: 0.65; }
-      100% { transform: translate3d(-108vw, 14px, 0) scale(1.25); opacity: 0; }
+    @keyframes nyMorningPulse {
+      0%   { opacity: 0; transform: scaleY(0.86); }
+      30%  { opacity: 1; transform: scaleY(1.06); }
+      70%  { opacity: 0.78; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(0.95); }
     }
 
     /* Солнечные блики-искринки на снегу и ёлках (только в светлой теме) */
@@ -1571,7 +1579,7 @@
 
     @media (max-width: 639px) {
       .ny-bulb:nth-child(even) { display: none; }
-      .ny-flake:nth-child(n+12) { display: none; }
+      .ny-flake:nth-child(n+10) { display: none; }
       html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
       html.newyear-theme article.searchable-block:nth-of-type(2n)::after { display: none; }
     }
@@ -14615,14 +14623,34 @@
   <!-- Дневное зимнее небо (только в светлой новогодней теме) -->
   <div id="ny-day-sky" aria-hidden="true">
     <svg class="ny-day-cloud ny-day-cloud-1" viewBox="0 0 180 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M36,54 C19,54 8,45 8,33 C8,22 17,14 29,14 C34,6 45,2 58,4 C68,0 84,2 94,11 C104,7 118,10 124,19 C139,19 152,28 152,39 C152,48 141,54 126,54 Z" fill="#ffffff" fill-opacity="0.88"/>
-      <path d="M26,54 C54,48 106,48 138,54 Z" fill="#dbeafe" fill-opacity="0.55"/>
+      <defs>
+        <linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+          <stop offset="72%" stop-color="#ffffff" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M36,56 C19,56 8,47 8,35 C8,24 17,15 29,15 C34,6 45,2 58,4 C68,0 84,2 94,11 C104,7 118,10 124,19 C139,19 152,28 152,39 C152,49 141,56 126,56 Z" fill="url(#cg1)"/>
     </svg>
     <svg class="ny-day-cloud ny-day-cloud-2" viewBox="0 0 180 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M40,52 C24,52 14,44 14,34 C14,24 23,17 35,18 C42,9 56,6 70,10 C81,5 98,8 106,18 C119,17 132,25 132,36 C132,46 121,52 106,52 Z" fill="#ffffff" fill-opacity="0.84"/>
+      <defs>
+        <linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86"/>
+          <stop offset="70%" stop-color="#ffffff" stop-opacity="0.62"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M40,54 C24,54 14,45 14,35 C14,25 23,17 35,18 C42,9 56,6 70,10 C81,5 98,8 106,18 C119,17 132,25 132,36 C132,47 121,54 106,54 Z" fill="url(#cg2)"/>
     </svg>
     <svg class="ny-day-cloud ny-day-cloud-3" viewBox="0 0 180 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M32,53 C16,53 6,44 6,33 C6,22 16,14 28,15 C35,5 50,2 64,6 C76,2 92,6 100,16 C115,15 128,24 128,36 C128,46 116,53 100,53 Z" fill="#ffffff" fill-opacity="0.82"/>
+      <defs>
+        <linearGradient id="cg3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86"/>
+          <stop offset="70%" stop-color="#ffffff" stop-opacity="0.60"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M32,55 C16,55 6,46 6,35 C6,24 16,15 28,16 C35,5 50,2 64,6 C76,2 92,6 100,16 C115,15 128,24 128,36 C128,47 116,55 100,55 Z" fill="url(#cg3)"/>
     </svg>
   </div>
   <div id="ny-sun-wave" class="ny-sun-wave" aria-hidden="true"></div>
@@ -14776,8 +14804,8 @@
       <defs>
         <radialGradient id="frMist1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(45) scale(175)">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-          <stop offset="35%" stop-color="#e0f2fe" stop-opacity="0.48"/>
-          <stop offset="70%" stop-color="#bae6fd" stop-opacity="0.14"/>
+          <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.62"/>
+          <stop offset="70%" stop-color="#7dd3fc" stop-opacity="0.22"/>
           <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
         </radialGradient>
       </defs>
@@ -14814,8 +14842,8 @@
       <defs>
         <radialGradient id="frMist2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(45) scale(175)">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-          <stop offset="35%" stop-color="#e0f2fe" stop-opacity="0.48"/>
-          <stop offset="70%" stop-color="#bae6fd" stop-opacity="0.14"/>
+          <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.62"/>
+          <stop offset="70%" stop-color="#7dd3fc" stop-opacity="0.22"/>
           <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
         </radialGradient>
       </defs>
@@ -14934,8 +14962,8 @@
         if (built) return;
         built = true;
         const frag = document.createDocumentFragment();
-        // Всего 20 аккуратных резных снежинок (на телефоне CSS оставляет 11) — чистый GPU-композитор без телепортаций
-        const count = 20;
+        // Всего 15 аккуратных мелких снежинок (на телефоне CSS оставляет 9) — чистый GPU-композитор
+        const count = 15;
         for (let i = 0; i < count; i++) {
           const outer = document.createElement('span');
           outer.className = 'ny-flake';
@@ -14948,7 +14976,7 @@
           const inner = document.createElement('span');
           inner.className = 'ny-flake-inner';
           inner.textContent = glyphs[i % glyphs.length];
-          inner.style.fontSize = (9.5 + (i % 4) * 1.5) + 'px';
+          inner.style.fontSize = (8 + (i % 3) * 1.4) + 'px';
           inner.style.setProperty('animation-duration', (3.8 + (i % 4) * 0.9).toFixed(1) + 's', 'important');
           inner.style.setProperty('animation-delay', (-(i * 0.8)).toFixed(2) + 's', 'important');
 
@@ -15254,6 +15282,52 @@
       const sunWaveEl = document.getElementById('ny-sun-wave');
       let sunWaveBusy = false;
       let sunWaveTimer = null;
+      let lastSunChordTs = 0;
+      let activeSunAudioCtx = null;
+
+      function playMorningSunChord() {
+        const nowMs = Date.now();
+        if (nowMs - lastSunChordTs < 500) return;
+        lastSunChordTs = nowMs;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (activeSunAudioCtx) {
+          try { activeSunAudioCtx.close(); } catch (e) {}
+          activeSunAudioCtx = null;
+        }
+        let ctx;
+        try {
+          ctx = new AudioCtx();
+          activeSunAudioCtx = ctx;
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        } catch (e) { return; }
+        const now = ctx.currentTime + 0.02;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.11, now);
+        master.connect(ctx.destination);
+
+        // Тёплый утренний аккорд Fmaj9 (F4 - A4 - C5 - G5)
+        [
+          { t: 0.00, f: 349.23, d: 0.95 },
+          { t: 0.06, f: 440.00, d: 0.95 },
+          { t: 0.12, f: 523.25, d: 1.00 },
+          { t: 0.18, f: 783.99, d: 1.05 }
+        ].forEach((n) => {
+          const t0 = now + n.t;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(n.f, t0);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.14, t0 + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(t0);
+          osc.stop(t0 + n.d + 0.03);
+        });
+        setTimeout(() => { try { if (activeSunAudioCtx === ctx) activeSunAudioCtx = null; ctx.close(); } catch (e) {} }, 1400);
+      }
 
       function launchSunWave() {
         if (sunWaveBusy || !sunWaveEl) return;
@@ -15266,7 +15340,7 @@
         sunWaveTimer = setTimeout(() => {
           sunWaveEl.classList.remove('is-sweeping');
           sunWaveBusy = false;
-        }, 1950);
+        }, 1600);
       }
 
       if (sunEl) {
@@ -15275,8 +15349,11 @@
             e.stopPropagation();
             if (e.detail > 0) sunEl.blur();
           }
+          sunEl.classList.remove('is-beaming');
+          void sunEl.offsetWidth;
           sunEl.classList.add('is-beaming');
-          setTimeout(() => sunEl.classList.remove('is-beaming'), 450);
+          setTimeout(() => sunEl.classList.remove('is-beaming'), 680);
+          playMorningSunChord();
           launchSunWave();
         };
         sunEl.addEventListener('click', triggerSun);
