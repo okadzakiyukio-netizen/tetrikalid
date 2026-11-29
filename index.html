@@ -814,9 +814,8 @@
       background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px !important;
     }
     html.newyear-theme header {
-      padding-top: 10px !important;
       background: linear-gradient(180deg, rgba(240, 249, 255, 0.96) 0%, rgba(255, 255, 255, 0.94) 100%) !important;
-      border-bottom: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+      border-bottom-color: rgba(56, 189, 248, 0.45) !important;
       box-shadow: 0 6px 24px -10px rgba(14, 165, 233, 0.32), inset 0 -1px 0 rgba(251, 191, 36, 0.25) !important;
     }
     html.dark.newyear-theme header {
@@ -908,36 +907,53 @@
     .ny-bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 2px 8px rgba(56, 189, 248, 0.75); }
     .ny-bulb:nth-child(4n)   { background: #10b981; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.75); }
 
-    /* 100% GPU-снегопад (чистый CSS Compositor translate3d, только резные снежинки, без кружков и без CPU-canvas) */
+    /* 100% GPU-снегопад (без var()/calc() внутри transform и без contain:strict — идеально плавно в Firefox/Chrome) */
     #newyear-snow-layer {
       display: none;
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       z-index: 45;
       pointer-events: none;
       overflow: hidden;
-      contain: strict;
     }
     html.newyear-theme #newyear-snow-layer {
       display: block;
     }
     .ny-flake {
       position: absolute;
-      top: -24px;
-      left: 0;
-      color: rgba(14, 165, 233, 0.58);
-      line-height: 1;
+      top: -28px;
+      pointer-events: none;
       user-select: none;
       will-change: transform;
-      animation: nyGpuFall var(--ny-dur, 14s) linear var(--ny-delay, 0s) infinite;
+      animation-name: nyFallY;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
     }
-    html.dark .ny-flake {
+    .ny-flake-inner {
+      display: block;
+      color: rgba(14, 165, 233, 0.56);
+      line-height: 1;
+      will-change: transform;
+      animation-name: nySwayX;
+      animation-timing-function: ease-in-out;
+      animation-direction: alternate;
+      animation-iteration-count: infinite;
+    }
+    html.dark .ny-flake-inner {
       color: rgba(224, 242, 254, 0.72);
     }
-    @keyframes nyGpuFall {
-      0%   { transform: translate3d(var(--ny-x, 10vw), -3vh, 0) rotate(0deg); }
-      50%  { transform: translate3d(calc(var(--ny-x, 10vw) + var(--ny-drift, 24px)), 50vh, 0) rotate(180deg); }
-      100% { transform: translate3d(var(--ny-x, 10vw), 104vh, 0) rotate(360deg); }
+    @keyframes nyFallY {
+      0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+      6%   { opacity: 1; }
+      92%  { opacity: 1; }
+      100% { transform: translate3d(0, 108vh, 0); opacity: 0; }
+    }
+    @keyframes nySwayX {
+      0%   { transform: translate3d(-16px, 0, 0) rotate(-25deg); }
+      100% { transform: translate3d(16px, 0, 0) rotate(25deg); }
     }
     @media (max-width: 639px) {
       .ny-bulb:nth-child(even) { display: none; }
@@ -13766,23 +13782,26 @@
         if (built) return;
         built = true;
         const frag = document.createDocumentFragment();
-        // Всего 20 аккуратных резных снежинок (на телефоне CSS оставляет 11) — чистый GPU-композитор
+        // Всего 20 аккуратных резных снежинок (на телефоне CSS оставляет 11) — чистый GPU-композитор без телепортаций
         const count = 20;
         for (let i = 0; i < count; i++) {
-          const el = document.createElement('span');
-          el.className = 'ny-flake';
-          el.textContent = glyphs[i % glyphs.length];
-          const xVw = ((i * 5.1 + (i % 3) * 1.7) % 96 + 2).toFixed(1) + 'vw';
-          const drift = ((i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 8)) + 'px';
-          const dur = (11 + (i % 6) * 2.1).toFixed(1) + 's';
-          const delay = (-(i * 1.35)).toFixed(2) + 's';
-          const size = (11 + (i % 4) * 2.5) + 'px';
-          el.style.fontSize = size;
-          el.style.setProperty('--ny-x', xVw);
-          el.style.setProperty('--ny-drift', drift);
-          el.style.setProperty('--ny-dur', dur);
-          el.style.setProperty('--ny-delay', delay);
-          frag.appendChild(el);
+          const outer = document.createElement('span');
+          outer.className = 'ny-flake';
+          outer.style.left = (((i * 4.9 + (i % 3) * 1.9) % 94) + 3).toFixed(1) + '%';
+          const fallDur = (11 + (i % 6) * 2.2).toFixed(1) + 's';
+          const fallDelay = (-(i * 1.4)).toFixed(2) + 's';
+          outer.style.animationDuration = fallDur;
+          outer.style.animationDelay = fallDelay;
+
+          const inner = document.createElement('span');
+          inner.className = 'ny-flake-inner';
+          inner.textContent = glyphs[i % glyphs.length];
+          inner.style.fontSize = (11 + (i % 4) * 2.5) + 'px';
+          inner.style.animationDuration = (3.4 + (i % 4) * 0.9).toFixed(1) + 's';
+          inner.style.animationDelay = (-(i * 0.7)).toFixed(2) + 's';
+
+          outer.appendChild(inner);
+          frag.appendChild(outer);
         }
         layer.appendChild(frag);
       }
