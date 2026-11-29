@@ -14304,27 +14304,7 @@
       let sleighFlying = false;
 
       function playSantaEasterEggSound() {
-        // 1. Негромкое естественное «Хо-хо-хо!» через голосовой движок браузера (без гудящего синтезатора)
-        try {
-          if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance('Хо! Хо! Хо!');
-            utter.lang = 'ru-RU';
-            utter.pitch = 0.62;
-            utter.rate = 0.88;
-            utter.volume = 0.42;
-            const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-            const ruVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ru'));
-            const maleRu = ruVoices.find((v) => /pavel|dmitr|maxim|yuri|alex|boris|serge|male|муж/i.test(v.name));
-            if (maleRu) utter.voice = maleRu;
-            else if (ruVoices[0]) utter.voice = ruVoices[0];
-            setTimeout(() => {
-              try { window.speechSynthesis.speak(utter); } catch (e) {}
-            }, 320);
-          }
-        } catch (e) {}
-
-        // 2. Реалистичный мягкий звон оленьих бубенцов + нежный новогодний перезвон (Web Audio API)
+        // Реалистичный мягкий звон оленьих бубенцов + нежный новогодний перезвон (Web Audio API)
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         let ctx;
