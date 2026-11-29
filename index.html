@@ -386,7 +386,7 @@
       will-change: transform, opacity;
     }
     @media (prefers-reduced-motion: reduce) {
-      *:not(.ny-flake):not(.ny-flake-inner):not(.ny-santa-sleigh):not(.ny-santa-sleigh-inner):not(.ny-snowman-group):not(.ny-snowman-hat):not(.ny-star):not(.ny-aurora):not(.ny-shooting-star):not(.ny-orn-halo):not(.ny-star-halo):not(.ny-moon), *::before, *::after {
+      *:not(.ny-flake):not(.ny-flake-inner):not(.ny-santa-sleigh):not(.ny-santa-sleigh-inner):not(.ny-snowman-group):not(.ny-snowman-hat):not(.ny-star):not(.ny-aurora):not(.ny-shooting-star):not(.ny-orn-halo):not(.ny-star-halo):not(.ny-moon):not(.ny-sun-sparkle), *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -799,12 +799,11 @@
     html.newyear-theme body {
       background-color: #eaf4ff !important;
       background-image:
-        radial-gradient(ellipse 68% 36% at 50% -6%, rgba(254, 243, 199, 0.46), transparent 72%),
-        radial-gradient(circle at 10% 6%, rgba(14, 165, 233, 0.16), transparent 36%),
-        radial-gradient(circle at 90% 8%, rgba(220, 38, 38, 0.07), transparent 34%),
-        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.10), transparent 42%),
+        radial-gradient(ellipse 75% 42% at 50% 6%, rgba(254, 240, 138, 0.42), rgba(254, 249, 195, 0.24) 45%, transparent 75%),
+        radial-gradient(circle at 10% 8%, rgba(14, 165, 233, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(251, 191, 36, 0.22), transparent 34%),
         radial-gradient(rgba(2, 132, 199, 0.10) 1.2px, transparent 1.2px) !important;
-      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
     }
     html.dark.newyear-theme body {
       background-color: #050d1f !important;
@@ -1040,10 +1039,24 @@
       #ny-frost-corners { display: none !important; }
     }
 
-    /* Солнечные блики-искринки на снегу (только в светлой теме) */
+    /* Солнечные блики-искринки на снегу и ёлках (только в светлой теме) */
     #newyear-bg-scene .ny-sun-sparkle {
-      opacity: 0.92;
-      filter: drop-shadow(0 0 2.5px rgba(254, 240, 138, 0.95));
+      fill: #fef08a;
+      stroke: #f59e0b;
+      stroke-width: 0.35px;
+      opacity: 0.95;
+      filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 4.5px rgba(245, 158, 11, 0.85));
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nySparkleTwinkle 3.2s ease-in-out infinite alternate !important;
+    }
+    #newyear-bg-scene .ny-sun-sparkle:nth-of-type(even) {
+      animation-duration: 4.1s !important;
+      animation-delay: -1.5s !important;
+    }
+    @keyframes nySparkleTwinkle {
+      0%   { opacity: 0.45; transform: scale(0.82) rotate(0deg); }
+      100% { opacity: 1; transform: scale(1.22) rotate(12deg); }
     }
     html.dark #newyear-bg-scene .ny-sun-sparkle,
     html.dark #newyear-bg-scene .ny-bullfinch {
