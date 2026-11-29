@@ -1300,6 +1300,7 @@
       display: none;
       position: absolute;
       pointer-events: none;
+      margin-top: 0 !important;
       z-index: 35 !important;
       filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.16));
       opacity: 0.92;
@@ -3696,9 +3697,6 @@
       <!-- SECTION: ПЛАН НА МЕСЯЦ ПО ЗАПИСЯМ (ИНТЕРАКТИВНЫЙ МОДУЛЬ)             -->
       <!-- =================================================================== -->
       <section id="section-plan" data-script-section="plan" class="relative space-y-6 hidden">
-      <div class="ny-section-sticker w-7 h-7 -top-3 -left-3.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-6 h-8 top-5 -right-3.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatPlan" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatPlan)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-7 h-7 bottom-4 -left-3.5 rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
         <!-- Header Banner -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3">
@@ -3882,16 +3880,16 @@
             <span>Кликните по столбцу месяца, чтобы изменить ЗП</span>
           </div>
         </div>
-      </section>
+            <div class="ny-section-sticker w-7 h-7 -top-2 -left-2.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-6 h-8 top-5 -right-2.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatPlan" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatPlan)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 bottom-4 -left-2.5 rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    </section>
 
 
       <!-- =================================================================== -->
       <!-- SECTION 0: ФИКСАЦИЯ ЗАПИСЕЙ И ТАБЛИЦА ПЕРЕЗВОНОВ (ЕДИНЫЙ СТИЛЬ)     -->
       <!-- =================================================================== -->
       <section id="section-tracker" data-script-section="tracker" class="relative space-y-6">
-      <div class="ny-section-sticker w-6 h-8 -top-3 -left-3.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatTracker" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatTracker)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-7 h-7 top-6 -right-3.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-7 h-7 bottom-8 -left-3.5 -rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 
         <!-- Sleek, Uncluttered Dashboard Header Bar -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
@@ -4227,7 +4225,10 @@
           </div>
 
         </div>
-      </section>
+            <div class="ny-section-sticker w-6 h-8 -top-2 -left-2.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatTracker" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatTracker)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 top-6 -right-2.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 bottom-8 -left-2.5 -rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    </section>
 
 
     
@@ -4235,9 +4236,6 @@
       <!-- SECTION 5: ГРАФИК СМЕН (КАЛЕНДАРЬ, ПЕРЕРЫВЫ, НОРМА И ФАКТ ЧАСОВ)     -->
       <!-- =================================================================== -->
       <section id="section-schedule" data-script-section="schedule" class="relative hidden space-y-6">
-      <div class="ny-section-sticker w-7 h-7 -top-3 -left-3.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-6 h-8 top-5 -right-3.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatSchedule" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatSchedule)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-7 h-7 bottom-6 -right-3.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
         <!-- Header Bar -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3.5">
@@ -4388,7 +4386,10 @@
 
         <!-- Shift Editor Modal -->
         
-      </section>
+            <div class="ny-section-sticker w-7 h-7 -top-2 -left-2.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-6 h-8 top-5 -right-2.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatSchedule" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatSchedule)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 bottom-6 -right-2.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    </section>
 
 </main>
 
