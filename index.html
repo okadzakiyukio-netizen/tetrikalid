@@ -854,16 +854,7 @@
       border: 1px solid rgba(251, 191, 36, 0.45) !important;
       box-shadow: 0 6px 16px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(254, 240, 138, 0.48) !important;
     }
-    /* Новогодний обратный отсчёт, зимний эмбиент и ёлочка смены */
-    #ny-countdown-badge {
-      display: none;
-    }
-    html.newyear-theme #ny-countdown-badge {
-      display: inline-flex;
-    }
-    @media (max-width: 639px) {
-      #ny-countdown-badge { display: none !important; }
-    }
+    /* Зимний эмбиент и ёлочка смены */
     #ny-ambient-wrap {
       display: none;
     }
@@ -2586,10 +2577,6 @@
           </div>
           </div>
 
-          <div id="ny-countdown-badge" class="items-center gap-1 px-2.5 h-9 rounded-xl border border-sky-200/90 dark:border-sky-700/60 bg-sky-50/90 dark:bg-sky-950/50 text-sky-700 dark:text-sky-200 text-[11px] font-bold shadow-sm shrink-0 select-none" title="Обратный отсчёт до Нового года">
-            <span>🎄</span>
-            <span id="ny-countdown-text">До НГ: —</span>
-          </div>
           <div id="ny-ambient-wrap" class="relative shrink-0">
             <button id="btn-ny-ambient" type="button" aria-label="Зимний эмбиент" aria-expanded="false" title="Тихий зимний эмбиент (Камин / Метель)" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-amber-500 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-300 dark:hover:border-amber-700 transition shadow-sm">
               <span id="ny-ambient-icon" class="text-sm leading-none">🔥</span>
@@ -15408,28 +15395,6 @@
         }
       }
 
-      // === 1. Новогодний обратный отсчёт в шапке ===
-      function updateNyCountdown() {
-        const el = document.getElementById('ny-countdown-text');
-        if (!el) return;
-        const now = new Date();
-        const m = now.getMonth();
-        const d = now.getDate();
-        if (m === 0 && d <= 7) {
-          el.textContent = 'С Новым годом!';
-          return;
-        }
-        const target = new Date(now.getFullYear() + 1, 0, 1);
-        const todayMidnight = new Date(now.getFullYear(), m, d);
-        const diffDays = Math.round((target - todayMidnight) / 86400000);
-        if (diffDays <= 1) {
-          el.textContent = 'Завтра НГ!';
-        } else {
-          el.textContent = 'До НГ: ' + diffDays + ' дн.';
-        }
-      }
-      updateNyCountdown();
-
       // === 2. Тихий зимний эмбиент («Камин / Метель») + отключение в настройках ===
       const AMB_ENABLED_KEY = 'tetrika_onb_ny_ambient_enabled_v1';
       const AMB_VOL_KEY = 'tetrika_onb_ny_ambient_vol_v1';
@@ -15706,7 +15671,6 @@
           if (ambPopover) ambPopover.classList.add('hidden');
           syncAmbientUI();
         }
-        updateNyCountdown();
         syncNewYearUI();
         if (typeof showToast === 'function') {
           showToast(next ? '❄️ Новогодняя тема включена' : 'Новогодняя тема выключена');
