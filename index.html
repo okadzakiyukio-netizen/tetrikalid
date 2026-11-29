@@ -860,10 +860,7 @@
       color: #bae6fd !important;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
     }
-    html.newyear-theme #header-brand-logo {
-      background-image: linear-gradient(135deg, #dc2626 0%, #059669 100%) !important;
-      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 6px 14px -4px rgba(220, 38, 38, 0.5) !important;
-    }
+
     /* Спокойная новогодняя гирлянда (без мигания) */
     #newyear-garland {
       display: none;
@@ -934,7 +931,9 @@
     }
     .ny-flake-inner {
       display: block;
-      color: rgba(14, 165, 233, 0.22);
+      color: rgba(14, 165, 233, 0.30);
+      -webkit-text-stroke: 0.35px rgba(3, 105, 161, 0.30);
+      text-shadow: 0 0 1px rgba(3, 105, 161, 0.32);
       line-height: 1;
       will-change: transform;
       animation-name: nySwayX;
@@ -944,6 +943,8 @@
     }
     html.dark .ny-flake-inner {
       color: rgba(186, 230, 253, 0.26);
+      -webkit-text-stroke: 0;
+      text-shadow: none;
     }
     @keyframes nyFallY {
       0%   { transform: translate3d(0, 0, 0); opacity: 0; }
@@ -956,56 +957,39 @@
       100% { transform: translate3d(16px, 0, 0) rotate(25deg); }
     }
 
-    /* Пушистая снежная шапочка поверх иконки ТЛ (с мягкими наплывами, перекрывает верхнюю кромку) */
+    /* Красный колпак Санты на логотипе ТЛ */
     html.newyear-theme #header-brand-logo {
       position: relative;
       overflow: visible !important;
+      background-image: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%) !important;
+      box-shadow: 0 4px 12px -4px rgba(29, 78, 216, 0.5) !important;
     }
     html.newyear-theme #header-brand-logo::after {
       content: '';
       position: absolute;
-      top: -6px;
-      left: -3px;
-      right: -3px;
-      height: 15px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 18'%3E%3Cdefs%3E%3ClinearGradient id='cl' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23e0f2fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,11 C4,3 14,1 23,3 C32,5 40,2 44,10 C45,13 43,15 39,14 C35,13 32,17 27,16 C22,15 19,12 14,14 C9,16 4,14 2,11 Z' fill='url(%23cl)'/%3E%3C/svg%3E") no-repeat center top / 100% 100%;
-      filter: drop-shadow(0 2px 2px rgba(15, 23, 42, 0.22));
+      top: -13px;
+      left: -7px;
+      width: 34px;
+      height: 25px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Cdefs%3E%3ClinearGradient id='sh' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ef4444'/%3E%3Cstop offset='100%25' stop-color='%23b91c1c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8,24 C10,10 22,3 34,8 C39,10 42,14 43,19 C38,16 33,16 29,22 Z' fill='url(%23sh)'/%3E%3Ccircle cx='42' cy='20' r='4.2' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='0.8'/%3E%3Crect x='4' y='21' width='29' height='7.5' rx='3.75' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='0.8'/%3E%3C/svg%3E") no-repeat center / contain;
+      transform: rotate(-14deg);
+      filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.28));
       pointer-events: none;
-      z-index: 5;
-    }
-    html.dark.newyear-theme #header-brand-logo::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 18'%3E%3Cdefs%3E%3ClinearGradient id='cd' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fafc' stop-opacity='0.96'/%3E%3Cstop offset='100%25' stop-color='%23cbd5e1' stop-opacity='0.90'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,11 C4,3 14,1 23,3 C32,5 40,2 44,10 C45,13 43,15 39,14 C35,13 32,17 27,16 C22,15 19,12 14,14 C9,16 4,14 2,11 Z' fill='url(%23cd)'/%3E%3C/svg%3E");
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+      z-index: 6;
     }
 
-    /* Защита от обрезки сугробиков сверху у сайдбара, секций и карточек */
-    html.newyear-theme #left-sidebar {
-      padding-top: 10px;
-    }
+    /* Защита от обрезки сугробиков без сдвига левого сайдбара вниз */
     html.newyear-theme article.searchable-block,
     html.newyear-theme #left-sidebar > div,
     html.newyear-theme section[data-script-section] > div.bg-gradient-to-r {
       position: relative;
       overflow: visible !important;
     }
-    html.newyear-theme #tz-modal > div,
-    html.newyear-theme #cloud-modal > div,
-    html.newyear-theme #reminders-modal > div {
-      position: relative;
-    }
-    html.newyear-theme #tz-modal > div::before,
-    html.newyear-theme #cloud-modal > div::before,
-    html.newyear-theme #reminders-modal > div::before {
-      top: 0;
-    }
 
     /* Пушистые сугробики с мягкими наплывами в РАЗНЫХ местах (естественно, не под копирку) */
     html.newyear-theme article.searchable-block::before,
     html.newyear-theme #left-sidebar > div::before,
     html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before,
-    html.newyear-theme #tz-modal > div::before,
-    html.newyear-theme #cloud-modal > div::before,
-    html.newyear-theme #reminders-modal > div::before,
     html.newyear-theme #weather-popover::before {
       content: '';
       position: absolute;
@@ -1021,15 +1005,16 @@
     html.dark.newyear-theme article.searchable-block::before,
     html.dark.newyear-theme #left-sidebar > div::before,
     html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before,
-    html.dark.newyear-theme #tz-modal > div::before,
-    html.dark.newyear-theme #cloud-modal > div::before,
-    html.dark.newyear-theme #reminders-modal > div::before,
     html.dark.newyear-theme #weather-popover::before {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cdefs%3E%3ClinearGradient id='sd' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fafc' stop-opacity='0.94'/%3E%3Cstop offset='65%25' stop-color='%23e2e8f0' stop-opacity='0.90'/%3E%3Cstop offset='100%25' stop-color='%2394a3b8' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4,14 C10,5 24,2 38,6 C48,9 56,1 74,4 C92,7 104,5 116,14 C118,16 116,18 112,18 C105,18 102,22 95,21 C88,20 85,17 77,17 C69,17 65,24 56,23 C47,22 44,17 35,17 C26,17 22,22 15,20 C9,19 2,17 4,14 Z' fill='url(%23sd)'/%3E%3C/svg%3E");
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.42));
     }
 
     /* Разное расположение и зеркалирование сугробов, чтобы не лежали в одном месте */
+    html.newyear-theme #left-sidebar > div:first-child::before {
+      top: -1px;
+      height: 16px;
+    }
     html.newyear-theme #left-sidebar > div:nth-child(2)::before {
       left: auto;
       right: 18px;
@@ -1071,6 +1056,52 @@
     html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cdefs%3E%3ClinearGradient id='sd' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fafc' stop-opacity='0.94'/%3E%3Cstop offset='65%25' stop-color='%23e2e8f0' stop-opacity='0.90'/%3E%3Cstop offset='100%25' stop-color='%2394a3b8' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4,14 C10,5 24,2 38,6 C48,9 56,1 74,4 C92,7 104,5 116,14 C118,16 116,18 112,18 C105,18 102,22 95,21 C88,20 85,17 77,17 C69,17 65,24 56,23 C47,22 44,17 35,17 C26,17 22,22 15,20 C9,19 2,17 4,14 Z' fill='url(%23sd)'/%3E%3C/svg%3E");
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.42));
+    }
+
+
+    /* Уютный новогодний фон (ёлочки, снеговик и подарки по нижним углам, за контентом, не мешает работе) */
+    #newyear-bg-scene {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    html.newyear-theme #newyear-bg-scene {
+      display: block;
+    }
+    #newyear-bg-scene .ny-corner-left {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 240px;
+      height: auto;
+      opacity: 0.72;
+    }
+    #newyear-bg-scene .ny-corner-right {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 230px;
+      height: auto;
+      opacity: 0.72;
+    }
+    html.dark #newyear-bg-scene .ny-corner-left,
+    html.dark #newyear-bg-scene .ny-corner-right {
+      opacity: 0.48;
+    }
+    @media (max-width: 1279px) {
+      #newyear-bg-scene .ny-corner-left,
+      #newyear-bg-scene .ny-corner-right {
+        width: 150px;
+        opacity: 0.38;
+      }
+    }
+    @media (max-width: 639px) {
+      #newyear-bg-scene {
+        display: none !important;
+      }
     }
 
     @media (max-width: 639px) {
@@ -1115,7 +1146,7 @@
 
   <!-- Модалка настройки пароля доступа -->
   <div id="lock-settings-modal" class="hidden fixed inset-0 z-[9995] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4">
+    <div class="w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2"><span>🔒</span><span>Пароль и доступ к демо</span></h3>
         <button id="lock-settings-close" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">✕</button>
@@ -1147,7 +1178,7 @@
 
   <!-- Add Custom Objection Modal Dialog -->
   <div id="add-objection-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 edit-modal-backdrop">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div class="flex items-center gap-2.5">
           <span class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm font-bold">➕</span>
@@ -1192,7 +1223,7 @@
 
     <!-- Edit Script Text Modal Dialog -->
   <div id="edit-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 edit-modal-backdrop">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div class="flex items-center gap-2.5">
           <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm font-bold">✏️</span>
@@ -1231,7 +1262,7 @@
 
 
     <!-- Floating Visual & Audio Callback Reminder Banner -->
-  <div id="callback-alert-banner" class="fixed top-4 right-4 z-50 hidden max-w-sm w-full bg-white dark:bg-slate-900 border-2 border-amber-400 dark:border-amber-500 rounded-2xl shadow-2xl p-4 space-y-3 transition-all duration-300">
+  <div id="callback-alert-banner" class="fixed top-4 right-4 z-50 hidden max-w-sm w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 border-2 border-amber-400 dark:border-amber-500 rounded-2xl shadow-2xl p-4 space-y-3 transition-all duration-300">
     <div class="flex items-start justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg animate-bounce">⏰</span>
@@ -1445,7 +1476,7 @@
   </div>
 
   <div id="tz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 edit-modal-backdrop">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div class="flex items-center gap-2.5">
           <span class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg font-bold">🕔</span>
@@ -1518,7 +1549,7 @@
 
 
   <!-- Reminder Alert Banner (Bottom Left, separate from Callback Alert) -->
-  <div id="reminder-alert-banner" class="fixed bottom-5 left-5 z-50 hidden max-w-sm w-[calc(100vw-2.5rem)] bg-white dark:bg-slate-900 rounded-2xl border-2 border-violet-500 shadow-2xl p-4 space-y-3">
+  <div id="reminder-alert-banner" class="fixed bottom-20 lg:bottom-5 left-4 sm:left-5 z-50 hidden max-w-sm w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-2xl border-2 border-violet-500 shadow-2xl p-4 space-y-3">
     <div class="flex items-start justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="w-8 h-8 rounded-xl bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-300 flex items-center justify-center text-base shrink-0 animate-bounce">🔔</span>
@@ -2090,7 +2121,7 @@
   </header>
 
   <!-- Main Workspace Container -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-2.5 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <div class="relative z-[1] max-w-7xl mx-auto px-4 sm:px-6 pt-2.5 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
     <!-- Left Sidebar: Quick Navigation & Call Memo -->
     <aside id="left-sidebar" class="lg:col-span-3 lg:sticky lg:top-44 lg:overflow-y-auto lg:pr-1 space-y-2.5 hidden">
@@ -3218,7 +3249,7 @@
               </div>
               <div class="flex items-center gap-1 bg-slate-50 dark:bg-slate-800/80 px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
                 <span class="text-slate-400 font-semibold">План:</span>
-                <input id="plan-people-target-input" type="number" min="1" value="100" class="w-14 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план по предметам" />
+                <input id="plan-people-target-input" type="number" min="1" max="9999" value="100" class="w-14 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план по предметам" />
               </div>
             </div>
 
@@ -3791,11 +3822,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
             <div>
               <label for="salary-base-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Фиксированный оклад (₽)</label>
-              <input id="salary-base-input" type="number" min="0" step="500" value="30000" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="salary-base-input" type="number" min="0" max="9999999" step="500" value="30000" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
               <label for="salary-bonus-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Премия (₽)</label>
-              <input id="salary-bonus-input" type="number" min="0" step="500" value="0" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="salary-bonus-input" type="number" min="0" max="9999999" step="500" value="0" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div class="flex items-center gap-2">
               <button id="btn-save-salary" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 transition" title="Сохранить зарплату за выбранный месяц на сервер и в браузер">
@@ -3850,11 +3881,11 @@
               <div class="space-y-3">
                 <div>
                   <label for="salary-qe-base" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Фиксированный оклад (₽)</label>
-                  <input id="salary-qe-base" type="number" min="0" step="500" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="salary-qe-base" type="number" min="0" max="9999999" step="500" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 </div>
                 <div>
                   <label for="salary-qe-bonus" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Премия (₽)</label>
-                  <input id="salary-qe-bonus" type="number" min="0" step="500" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <input id="salary-qe-bonus" type="number" min="0" max="9999999" step="500" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                 </div>
                 <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">
                   <span>Итого за месяц:</span>
@@ -3879,7 +3910,7 @@
 
 
   <div id="schedule-shift-editor-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-md w-full space-y-4">
+          <div class="bg-white dark:bg-slate-900 max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-md w-full space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
                 <h3 id="schedule-modal-date-title" class="text-base font-bold text-slate-900 dark:text-white">Настройка смены: 24 октября 2026</h3>
@@ -3976,7 +4007,7 @@
 
   <!-- Модальное окно переименования скрипта / вкладки -->
   <div id="rename-tab-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-md w-full space-y-4">
+    <div class="bg-white dark:bg-slate-900 max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-md w-full space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
           <h3 class="text-base font-bold text-slate-900 dark:text-white">✏️ Переименовать скрипт</h3>
@@ -4018,7 +4049,7 @@
 
   <!-- Модальное окно редактирования любого этапа (метка, заголовок, реплика) -->
   <div id="edit-stage-meta-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" style="display: none;">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-lg w-full space-y-4">
+    <div class="bg-white dark:bg-slate-900 max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-lg w-full space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">✏️ Редактировать этап</h3>
         <button id="btn-close-edit-stage-meta" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold text-lg px-2">&times;</button>
@@ -4048,7 +4079,7 @@
 
   <!-- Модальное окно добавления нового этапа в любой скрипт -->
   <div id="extra-stage-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" style="display: none;">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-lg w-full space-y-4">
+    <div class="bg-white dark:bg-slate-900 max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-lg w-full space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
           <h3 class="text-base font-bold text-slate-900 dark:text-white">➕ Добавить этап в скрипт</h3>
@@ -4083,7 +4114,7 @@
 
   <!-- Модальное окно добавления / редактирования подэтапа -->
   <div id="substage-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-lg w-full space-y-4">
+    <div class="bg-white dark:bg-slate-900 max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-lg w-full space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
           <h3 id="substage-modal-title" class="text-base font-bold text-slate-900 dark:text-white">➕ Добавить подэтап</h3>
@@ -6891,7 +6922,7 @@
       // ================= НАПОМИНАНИЯ СО ЗВУКОВЫМ УВЕДОМЛЕНИЕМ =================
       const REMINDERS_KEY = 'onb_reminders_v1';
       const REMINDERS_SOUND_KEY = 'onb_reminders_sound_v1';
-      let isRemSoundEnabled = localStorage.getItem(REMINDERS_SOUND_KEY) !== 'false';
+      let isRemSoundEnabled = true; try { isRemSoundEnabled = localStorage.getItem(REMINDERS_SOUND_KEY) !== 'false'; } catch (e) {}
       let currentAlertReminderId = null;
 
       function loadReminders() {
@@ -7999,7 +8030,7 @@
               '</div>' +
               '<div class="flex items-center gap-1.5">' +
                 '<span class="text-slate-400">План:</span>' +
-                '<input type="number" id="input-' + escPlanHtml(item.id) + '" min="0" value="' + currentTarget + '"' + (item.id === 'plan-ref' ? ' readonly title="Считается автоматически: 20% от записанных людей"' : '') + ' class="w-16 px-2 py-0.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-center focus:outline-none focus:ring-1 focus:ring-indigo-500" />' +
+                '<input type="number" id="input-' + escPlanHtml(item.id) + '" min="0" max="99999" value="' + currentTarget + '"' + (item.id === 'plan-ref' ? ' readonly title="Считается автоматически: 20% от записанных людей"' : '') + ' class="w-16 px-2 py-0.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-center focus:outline-none focus:ring-1 focus:ring-indigo-500" />' +
               '</div>' +
             '</div>';
 
@@ -9054,22 +9085,30 @@
           if (banner) banner.classList.add('hidden');
         }
 
+        function safeGetLS(k) {
+          try { return localStorage.getItem(k); } catch (e) { return null; }
+        }
+
         function collectLocalSnapshot() {
           const data = {};
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (!isAppDataKey(k)) continue;
-            data[k] = localStorage.getItem(k);
-          }
+          try {
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (!isAppDataKey(k)) continue;
+              data[k] = safeGetLS(k);
+            }
+          } catch (e) {}
           return data;
         }
 
         function clearAppLocalData() {
           const keysToRemove = [];
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (isAppDataKey(k)) keysToRemove.push(k);
-          }
+          try {
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (isAppDataKey(k)) keysToRemove.push(k);
+            }
+          } catch (e) {}
           isApplyingCloudData = true;
           try {
             keysToRemove.forEach((k) => safeOrigRemove(k));
@@ -9087,7 +9126,7 @@
             if (accountSection) accountSection.classList.remove('hidden');
             if (typeof window.unlockDemoOverlayIfCloudSignedIn === 'function') window.unlockDemoOverlayIfCloudSignedIn();
             if (userEmailEl) userEmailEl.textContent = currentUser.email || '—';
-            if (syncTimeEl) syncTimeEl.textContent = localStorage.getItem(LAST_SYNC_KEY) || 'Синхронизировано';
+            if (syncTimeEl) syncTimeEl.textContent = safeGetLS(LAST_SYNC_KEY) || 'Синхронизировано';
           } else {
             const cfg = getConfig();
             if (statusDot) statusDot.className = 'w-1.5 h-1.5 rounded-full ' + (cfg.url && cfg.key ? 'bg-amber-400' : 'bg-slate-400');
@@ -9106,7 +9145,7 @@
           isPushInFlight = true;
           if (btnLabel && currentUser) btnLabel.textContent = 'Сохранение...';
           if (statusDot) statusDot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping';
-          const mutAtStart = localStorage.getItem(LAST_LOCAL_MUTATION_KEY) || '';
+          const mutAtStart = safeGetLS(LAST_LOCAL_MUTATION_KEY) || '';
           try {
             const snapshot = collectLocalSnapshot();
             const sentIso = new Date().toISOString();
@@ -9126,7 +9165,7 @@
             safeOrigSet(CLOUD_VER_KEY, savedVer);
             safeOrigSet(LAST_UID_KEY, currentUser.id);
             // Снимаем флаг dirty только если за время отправки не было новых локальных правок
-            if ((localStorage.getItem(LAST_LOCAL_MUTATION_KEY) || '') === mutAtStart) {
+            if ((safeGetLS(LAST_LOCAL_MUTATION_KEY) || '') === mutAtStart) {
               safeOrigRemove(CLOUD_DIRTY_KEY);
             } else {
               pendingPushAgain = true;
@@ -9191,7 +9230,7 @@
 
             if (data && data.data_json && Object.keys(data.data_json).length > 0) {
               const cloudObj = data.data_json;
-              const lastVer = localStorage.getItem(CLOUD_VER_KEY) || '';
+              const lastVer = safeGetLS(CLOUD_VER_KEY) || '';
               if (!switchedUser && !forceManual && data.updated_at && data.updated_at === lastVer) {
                 return false;
               }
@@ -9205,7 +9244,7 @@
               // 1. Применяем новые/обновлённые ключи из облака
               Object.keys(cloudObj).forEach((k) => {
                 if (typeof cloudObj[k] === 'string' && isAppDataKey(k)) {
-                  if (localStorage.getItem(k) !== cloudObj[k]) {
+                  if (safeGetLS(k) !== cloudObj[k]) {
                     safeOrigSet(k, cloudObj[k]);
                     try {
                       const parsedVal = JSON.parse(cloudObj[k]);
@@ -9355,7 +9394,7 @@
             if (typeof applySavedTabsOrder === 'function') applySavedTabsOrder();
 
             // 6. Имя менеджера и текстовые правки скриптов (правильный атрибут data-edit-id!)
-            const savedAgent = localStorage.getItem('tetrika_onb_agent_name_v1');
+            const savedAgent = safeGetLS('tetrika_onb_agent_name_v1');
             if (typeof varInputs !== 'undefined' && varInputs.agent && varInputs.agent.el && savedAgent !== null && document.activeElement !== varInputs.agent.el) {
               varInputs.agent.el.value = savedAgent;
             }
@@ -12433,13 +12472,18 @@
           return 'pbkdf2$' + saltHex + '$' + derived;
         }
 
+        function safeLockGetLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function safeLockGetSS(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+        function safeLockSetSS(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+        function safeLockRemoveSS(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+
         function isLockEnabled() {
-          const v = localStorage.getItem(LOCK_ENABLED_KEY);
+          const v = safeLockGetLS(LOCK_ENABLED_KEY);
           return v === null ? true : v === '1';
         }
 
         function getActiveHash() {
-          return localStorage.getItem(LOCK_HASH_KEY) || DEFAULT_HASH;
+          return safeLockGetLS(LOCK_HASH_KEY) || DEFAULT_HASH;
         }
 
         function showLock() {
@@ -12454,7 +12498,7 @@
 
         function hideLock() {
           if (overlay) overlay.classList.add('hidden');
-          sessionStorage.setItem(LOCK_SESSION_KEY, '1');
+          safeLockSetSS(LOCK_SESSION_KEY, '1');
         }
 
         window.unlockDemoOverlayIfCloudSignedIn = function () {
@@ -12466,23 +12510,28 @@
             hideLock();
             return;
           }
-          if (sessionStorage.getItem(LOCK_SESSION_KEY) === '1') {
+          if (safeLockGetSS(LOCK_SESSION_KEY) === '1') {
             hideLock();
             return;
           }
           // Если пользователь уже вошёл в Облако на этом устройстве — пропускаем
-          if (localStorage.getItem('tetrika_onb_cloud_last_uid_v1')) {
+          if (safeLockGetLS('tetrika_onb_cloud_last_uid_v1')) {
             hideLock();
             return;
           }
           showLock();
         }
 
+        let isUnlockSubmitting = false;
         if (form) {
           form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (isUnlockSubmitting) return;
             const val = (input ? input.value : '').trim();
             if (!val) return;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            isUnlockSubmitting = true;
+            if (submitBtn) submitBtn.disabled = true;
             const active = getActiveHash();
             let ok = false;
             try {
@@ -12499,6 +12548,9 @@
             } catch (cryptoErr) {
               if (typeof showToast === 'function') showToast(cryptoErr.message || 'Ошибка проверки пароля');
               return;
+            } finally {
+              isUnlockSubmitting = false;
+              if (submitBtn) submitBtn.disabled = false;
             }
             if (ok) {
               hideLock();
@@ -12552,31 +12604,34 @@
 
         if (savePassBtn && newPassInput) {
           savePassBtn.addEventListener('click', async () => {
+            if (savePassBtn.disabled) return;
             const np = newPassInput.value.trim();
             if (np.length < 3) {
               if (typeof showToast === 'function') showToast('Пароль должен быть от 3 символов');
               return;
             }
+            savePassBtn.disabled = true;
             let h = '';
             try {
               h = await createSaltedPinHash(np);
+              try { localStorage.setItem(LOCK_HASH_KEY, h); } catch (e) {}
+              try { localStorage.setItem(LOCK_ENABLED_KEY, '1'); } catch (e) {}
+              if (enabledCheckbox) enabledCheckbox.checked = true;
+              newPassInput.value = '';
+              if (typeof window.forcePushToCloud === 'function') window.forcePushToCloud();
+              if (typeof showToast === 'function') showToast('Новый пароль доступа сохранён');
             } catch (cryptoErr) {
               if (typeof showToast === 'function') showToast(cryptoErr.message || 'Сохранение пароля требует HTTPS/localhost');
-              return;
+            } finally {
+              savePassBtn.disabled = false;
             }
-            try { localStorage.setItem(LOCK_HASH_KEY, h); } catch (e) {}
-            try { localStorage.setItem(LOCK_ENABLED_KEY, '1'); } catch (e) {}
-            if (enabledCheckbox) enabledCheckbox.checked = true;
-            newPassInput.value = '';
-            if (typeof window.forcePushToCloud === 'function') window.forcePushToCloud();
-            if (typeof showToast === 'function') showToast('Новый пароль доступа сохранён');
           });
         }
 
         if (lockNowBtn) {
           lockNowBtn.addEventListener('click', () => {
             try { localStorage.setItem(LOCK_ENABLED_KEY, '1'); } catch (e) {}
-            sessionStorage.removeItem(LOCK_SESSION_KEY);
+            safeLockRemoveSS(LOCK_SESSION_KEY);
             if (settingsModal) settingsModal.classList.add('hidden');
             showLock();
           });
@@ -12809,8 +12864,8 @@
           qeSave.addEventListener('click', () => {
             if (!qeEditingKey) return;
             const map = loadSalaryMap();
-            const base = Math.max(0, Number(qeBase ? qeBase.value : DEFAULT_BASE_SALARY) || 0);
-            const bonus = Math.max(0, Number(qeBonus ? qeBonus.value : 0) || 0);
+            const base = Math.min(9999999, Math.max(0, Number(qeBase ? qeBase.value : DEFAULT_BASE_SALARY) || 0));
+            const bonus = Math.min(9999999, Math.max(0, Number(qeBonus ? qeBonus.value : 0) || 0));
             map[qeEditingKey] = { base, bonus, updatedAt: new Date().toISOString() };
             saveSalaryMap(map);
             loadInputsForActiveSalaryMonth();
@@ -12827,8 +12882,8 @@
           saveBtn.addEventListener('click', () => {
             const key = formatMonthKey(activeSalaryYear, activeSalaryMonth);
             const map = loadSalaryMap();
-            const base = Math.max(0, Number(baseInput ? baseInput.value : DEFAULT_BASE_SALARY) || 0);
-            const bonus = Math.max(0, Number(bonusInput ? bonusInput.value : 0) || 0);
+            const base = Math.min(9999999, Math.max(0, Number(baseInput ? baseInput.value : DEFAULT_BASE_SALARY) || 0));
+            const bonus = Math.min(9999999, Math.max(0, Number(bonusInput ? bonusInput.value : 0) || 0));
             map[key] = { base, bonus, updatedAt: new Date().toISOString() };
             saveSalaryMap(map);
             updateTotalPreview();
@@ -13902,6 +13957,86 @@
       }
     })();
   </script>
+
+  <!-- Уютный новогодний фон: снеговик, ёлочки и подарки по нижним углам -->
+  <div id="newyear-bg-scene" aria-hidden="true">
+    <!-- Левый угол: ёлочка, снеговик в красном шарфе и подарки -->
+    <svg class="ny-corner-left" viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Снежный холм -->
+      <path d="M0,190 L0,148 C48,132 104,138 156,154 C196,166 228,168 260,190 Z" fill="#dbeafe" fill-opacity="0.75"/>
+      <path d="M0,190 L0,158 C56,144 114,150 172,166 C206,176 234,180 256,190 Z" fill="#ffffff" fill-opacity="0.88"/>
+      <!-- Ёлочка -->
+      <rect x="47" y="138" width="12" height="18" rx="2" fill="#78350f"/>
+      <polygon points="53,34 18,92 88,92" fill="#047857"/>
+      <polygon points="53,58 12,118 94,118" fill="#059669"/>
+      <polygon points="53,86 8,144 98,144" fill="#10b981"/>
+      <!-- Звезда на ёлке -->
+      <polygon points="53,20 56,28 65,28 58,33 60,41 53,36 46,41 48,33 41,28 50,28" fill="#fbbf24"/>
+      <!-- Игрушки на ёлке -->
+      <circle cx="44" cy="76" r="3.5" fill="#ef4444"/>
+      <circle cx="64" cy="84" r="3.5" fill="#fbbf24"/>
+      <circle cx="38" cy="108" r="3.8" fill="#38bdf8"/>
+      <circle cx="68" cy="112" r="3.5" fill="#ef4444"/>
+      <circle cx="52" cy="128" r="3.8" fill="#fbbf24"/>
+      <circle cx="30" cy="134" r="3.2" fill="#f43f5e"/>
+      <circle cx="76" cy="134" r="3.2" fill="#38bdf8"/>
+      <!-- Подарок 1 (красный с золотым бантом) -->
+      <rect x="76" y="142" width="28" height="24" rx="4" fill="#dc2626"/>
+      <rect x="87" y="142" width="6" height="24" fill="#fbbf24"/>
+      <rect x="76" y="151" width="28" height="5" fill="#fbbf24"/>
+      <path d="M90,142 C84,135 78,139 85,142 M90,142 C96,135 102,139 95,142" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Снеговик -->
+      <circle cx="144" cy="148" r="21" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <circle cx="144" cy="118" r="15" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <circle cx="144" cy="96" r="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <!-- Глаза, нос-морковка, пуговки -->
+      <circle cx="140" cy="94" r="1.5" fill="#1e293b"/>
+      <circle cx="148" cy="94" r="1.5" fill="#1e293b"/>
+      <polygon points="144,96 155,98 144,100" fill="#f97316"/>
+      <circle cx="144" cy="115" r="1.8" fill="#334155"/>
+      <circle cx="144" cy="123" r="1.8" fill="#334155"/>
+      <!-- Красный шарфик -->
+      <rect x="132" y="104" width="24" height="5" rx="2.5" fill="#ef4444"/>
+      <path d="M150,107 L156,120 L150,121 L146,108 Z" fill="#dc2626"/>
+      <!-- Шляпа-цилиндр -->
+      <rect x="131" y="84" width="26" height="3.5" rx="1.7" fill="#1e293b"/>
+      <rect x="135" y="71" width="18" height="14" rx="2" fill="#1e293b"/>
+      <rect x="135" y="80" width="18" height="3" fill="#ef4444"/>
+      <!-- Подарок 2 (синий маленький) -->
+      <rect x="172" y="152" width="22" height="19" rx="3.5" fill="#2563eb"/>
+      <rect x="181" y="152" width="4.5" height="19" fill="#bae6fd"/>
+      <rect x="172" y="159" width="22" height="4" fill="#bae6fd"/>
+    </svg>
+
+    <!-- Правый угол: две заснеженные ёлочки и стопка подарков -->
+    <svg class="ny-corner-right" viewBox="0 0 250 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Снежный холм -->
+      <path d="M250,185 L250,142 C202,128 148,136 96,154 C54,168 24,172 0,185 Z" fill="#dbeafe" fill-opacity="0.75"/>
+      <path d="M250,185 L250,154 C194,142 138,148 82,166 C48,176 22,180 4,185 Z" fill="#ffffff" fill-opacity="0.88"/>
+      <!-- Маленькая дальняя ёлочка -->
+      <rect x="132" y="138" width="9" height="15" rx="1.5" fill="#78350f"/>
+      <polygon points="136,74 112,114 160,114" fill="#0d9488"/>
+      <polygon points="136,96 106,142 166,142" fill="#14b8a6"/>
+      <!-- Большая ёлочка справа -->
+      <rect x="192" y="134" width="12" height="18" rx="2" fill="#78350f"/>
+      <polygon points="198,28 164,86 232,86" fill="#065f46"/>
+      <polygon points="198,54 158,114 238,114" fill="#047857"/>
+      <polygon points="198,82 152,140 244,140" fill="#059669"/>
+      <polygon points="198,14 201,22 210,22 203,27 205,35 198,30 191,35 193,27 186,22 195,22" fill="#fbbf24"/>
+      <circle cx="188" cy="72" r="3.5" fill="#fbbf24"/>
+      <circle cx="210" cy="80" r="3.5" fill="#ef4444"/>
+      <circle cx="182" cy="106" r="3.8" fill="#38bdf8"/>
+      <circle cx="214" cy="112" r="3.5" fill="#fbbf24"/>
+      <circle cx="196" cy="126" r="3.8" fill="#ef4444"/>
+      <!-- Подарки -->
+      <rect x="148" y="140" width="30" height="26" rx="4" fill="#7c3aed"/>
+      <rect x="160" y="140" width="6" height="26" fill="#fde047"/>
+      <rect x="148" y="150" width="30" height="5" fill="#fde047"/>
+      <rect x="116" y="150" width="24" height="20" rx="3.5" fill="#e11d48"/>
+      <rect x="126" y="150" width="4.5" height="20" fill="#ffffff"/>
+      <rect x="116" y="158" width="24" height="4" fill="#ffffff"/>
+    </svg>
+  </div>
 
   <!-- Новогодняя гирлянда и мягкий GPU-снегопад -->
   <div id="newyear-garland" aria-hidden="true">
