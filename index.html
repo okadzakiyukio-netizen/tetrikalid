@@ -1089,33 +1089,38 @@
     #newyear-bg-scene .ny-corner-right {
       overflow: visible;
     }
-    #newyear-bg-scene .ny-star-halo {
+    #newyear-bg-scene .ny-star-halo,
+    #newyear-bg-scene .ny-orn-halo {
       opacity: 0;
     }
     html.dark #newyear-bg-scene .ny-corner-left,
     html.dark #newyear-bg-scene .ny-corner-right {
-      opacity: 0.78;
+      opacity: 0.92;
     }
-    /* Яркое уютное свечение игрушек и звёзд на ёлках в тёмной теме */
+    /* Насыщенный глоу-эффект игрушек и звёзд на ёлках в тёмной теме */
     html.dark #newyear-bg-scene .ny-star-halo {
-      opacity: 0.55;
-      filter: blur(8px);
+      opacity: 0.92;
+      filter: blur(11px);
+    }
+    html.dark #newyear-bg-scene .ny-orn-halo {
+      opacity: 0.88;
+      filter: blur(5.5px);
     }
     html.dark #newyear-bg-scene .ny-star-glow {
-      fill: #fef9c3;
-      filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 8px #fde047) drop-shadow(0 0 18px rgba(251, 191, 36, 0.98));
+      fill: #ffffff;
+      filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 10px #fef08a) drop-shadow(0 0 22px #facc15) drop-shadow(0 0 34px rgba(245, 158, 11, 0.95));
     }
     html.dark #newyear-bg-scene .ny-orn-red {
-      fill: #ff8585;
-      filter: drop-shadow(0 0 2.5px #fecaca) drop-shadow(0 0 6px #ef4444) drop-shadow(0 0 13px rgba(239, 68, 68, 0.95));
+      fill: #ffb4b4;
+      filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 8px #ff4d4d) drop-shadow(0 0 16px rgba(239, 68, 68, 1));
     }
     html.dark #newyear-bg-scene .ny-orn-gold {
-      fill: #fef08a;
-      filter: drop-shadow(0 0 2.5px #fef9c3) drop-shadow(0 0 6px #facc15) drop-shadow(0 0 13px rgba(250, 204, 21, 0.95));
+      fill: #fef9c3;
+      filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 8px #fde047) drop-shadow(0 0 16px rgba(250, 204, 21, 1));
     }
     html.dark #newyear-bg-scene .ny-orn-blue {
-      fill: #bae6fd;
-      filter: drop-shadow(0 0 2.5px #e0f2fe) drop-shadow(0 0 6px #38bdf8) drop-shadow(0 0 13px rgba(56, 189, 248, 0.95));
+      fill: #e0f2fe;
+      filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 16px rgba(56, 189, 248, 1));
     }
 
     /* Пасхалка: пролёт Деда Мороза на санках с оленем (100% GPU, без calc() и без фоновой нагрузки в простое) */
@@ -1279,7 +1284,7 @@
       <div class="space-y-2">
         <label for="lock-new-password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Задать новый пароль доступа</label>
         <div class="flex gap-2">
-          <input id="lock-new-password" type="text" placeholder="Новый пароль..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="lock-new-password" type="text" placeholder="Новый пароль..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="64" />
           <button id="lock-save-password-btn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">Сохранить</button>
         </div>
         <p class="text-[11px] text-slate-500 dark:text-slate-400">Пароль по умолчанию: <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-sans tabular-nums font-bold">onb2026</code></p>
@@ -1311,7 +1316,7 @@
           <label for="add-obj-title" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
             Название возражения или фраза клиента:
           </label>
-          <input id="add-obj-title" type="text" placeholder="Например: Слишком дорого для нас / Подумаем до завтра" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <input id="add-obj-title" type="text" placeholder="Например: Слишком дорого для нас / Подумаем до завтра" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500" maxlength="180" />
         </div>
 
         <div>
@@ -1321,7 +1326,7 @@
             </label>
             <span class="text-[11px] text-slate-400">Поддерживает &lt;Имя клиента&gt;, &lt;Имя менеджера&gt;...</span>
           </div>
-          <textarea id="add-obj-text" rows="5" placeholder="«Понимаю вас, именно поэтому... В каком классе сейчас ребенок?»" class="w-full p-3.5 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500 leading-relaxed resize-y"></textarea>
+          <textarea id="add-obj-text" rows="5" placeholder="«Понимаю вас, именно поэтому... В каком классе сейчас ребенок?»" class="w-full p-3.5 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500 leading-relaxed resize-y" maxlength="4000"></textarea>
         </div>
       </div>
 
@@ -1356,7 +1361,7 @@
           <label for="edit-modal-textarea" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Текст реплики или возражения:</label>
           <span class="text-[11px] text-slate-400">Переменные: &lt;Имя клиента&gt;, &lt;Имя ребенка&gt;, &lt;Имя менеджера&gt;...</span>
         </div>
-        <textarea id="edit-modal-textarea" rows="7" class="w-full p-3.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-sans resize-y leading-relaxed"></textarea>
+        <textarea id="edit-modal-textarea" rows="7" class="w-full p-3.5 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-sans resize-y leading-relaxed" maxlength="6000"></textarea>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -2108,7 +2113,7 @@
 
             <!-- Смена города -->
             <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-              <input id="weather-city-input" type="text" placeholder="Другой город (Москва, Сочи...)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-[11px] focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition" />
+              <input id="weather-city-input" type="text" placeholder="Другой город (Москва, Сочи...)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-[11px] focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition" maxlength="80" />
               <button id="weather-city-save" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] transition shrink-0">ОК</button>
             </div>
           </div>
@@ -2164,7 +2169,7 @@
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
           </svg>
-          <input id="global-search" type="text" placeholder="Быстрый поиск по всем скриптам, фразам, возражениям и регламентам..." class="w-full pl-10 pr-9 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-slate-900 dark:text-white shadow-sm focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all placeholder:text-slate-400" />
+          <input id="global-search" type="text" placeholder="Быстрый поиск по всем скриптам, фразам, возражениям и регламентам..." class="w-full pl-10 pr-9 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-slate-900 dark:text-white shadow-sm focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all placeholder:text-slate-400" maxlength="200" />
           <button id="btn-open-cmd-pill" type="button" class="hidden sm:inline-flex items-center gap-1 absolute right-9 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 shadow-sm transition" title="Быстрая командная палитра (Ctrl+K)">
             <span>⚡</span><kbd>Ctrl+K</kbd>
           </button>
@@ -2207,22 +2212,22 @@
               <div class="flex flex-wrap items-center gap-3 sm:gap-4 flex-1">
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-bold text-slate-400 uppercase tracking-wider text-[10px]">Менеджер</span>
-                  <input id="var-agent" type="text" value="" placeholder="Ваше имя" class="w-28 sm:w-32 px-2.5 py-1 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" />
+                  <input id="var-agent" type="text" value="" placeholder="Ваше имя" class="w-28 sm:w-32 px-2.5 py-1 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" maxlength="80" />
                 </div>
 
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-bold text-slate-400 uppercase tracking-wider text-[10px]">Клиент</span>
-                  <input id="var-client" type="text" placeholder="Имя родителя" class="w-36 sm:w-44 px-3 py-1 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" />
+                  <input id="var-client" type="text" placeholder="Имя родителя" class="w-36 sm:w-44 px-3 py-1 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" maxlength="100" />
                 </div>
 
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-bold text-slate-400 uppercase tracking-wider text-[10px]">Ребенок</span>
-                  <input id="var-child" type="text" placeholder="Имя ребенка" class="w-36 sm:w-44 px-3 py-1 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" />
+                  <input id="var-child" type="text" placeholder="Имя ребенка" class="w-36 sm:w-44 px-3 py-1 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" maxlength="100" />
                 </div>
 
                 <div class="flex items-center gap-2 flex-1 min-w-[200px]">
                   <span class="text-xs font-bold text-slate-400 uppercase tracking-wider text-[10px]">Цель</span>
-                  <input id="var-goal" type="text" placeholder="Цель обучения (подтянуть оценки, ОГЭ, геймдев...)" class="w-full px-3 py-1 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" />
+                  <input id="var-goal" type="text" placeholder="Цель обучения (подтянуть оценки, ОГЭ, геймдев...)" class="w-full px-3 py-1 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" maxlength="240" />
                 </div>
               </div>
 
@@ -2279,7 +2284,7 @@
             <option value="Нет оборудования">Нет оборудования</option>
           </select>
         </div>
-        <textarea id="call-notes" rows="3" placeholder="Фиксируйте ответы клиента: оценки, интересы (Roblox/Scratch/Python), часовой пояс, наличие MAX..." class="w-full min-w-full p-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize relative z-20" style="min-height: 68px; max-height: 150px; max-width: 100%;"></textarea>
+        <textarea id="call-notes" rows="3" placeholder="Фиксируйте ответы клиента: оценки, интересы (Roblox/Scratch/Python), часовой пояс, наличие MAX..." class="w-full min-w-full p-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize relative z-20" style="min-height: 68px; max-height: 150px; max-width: 100%;" maxlength="4000"></textarea>
       </div>
 
       <!-- Карточка «Сегодня на смене» (единый стиль с «Навигацией по этапам»: полоска прогресса + 2 плитки) -->
@@ -3610,14 +3615,14 @@
                   </div>
                   <div class="sm:col-span-8">
                     <label for="rec-phone" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Номер клиента</label>
-                    <input id="rec-phone" type="text" placeholder="📞 Введите номер клиента (например, +7 918 548-38-55)" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input id="rec-phone" type="text" placeholder="📞 Введите номер клиента (например, +7 918 548-38-55)" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="60" />
                   </div>
                 </div>
 
                 <!-- Row 2: Комментарий -->
                 <div>
                   <label for="rec-comment" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Комментарий</label>
-                  <textarea id="rec-comment" rows="2" placeholder="Комментарий (Shift+Enter — перенос строки, Enter — добавить)" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"></textarea>
+                  <textarea id="rec-comment" rows="2" placeholder="Комментарий (Shift+Enter — перенос строки, Enter — добавить)" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y" maxlength="1500"></textarea>
                 </div>
 
                 <!-- Row 3: Pills (Кол-во 1-5 + Лекта, МВУ, Напр. IT/SFT/ИИ, Реф, + Добавить) -->
@@ -3687,7 +3692,7 @@
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
                 </svg>
-                <input id="tracker-search" type="text" placeholder="Поиск по номеру клиента, комментариям, дате или направлению (IT, ИИ, SFT, РЕФ)..." class="w-full pl-9 pr-28 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="tracker-search" type="text" placeholder="Поиск по номеру клиента, комментариям, дате или направлению (IT, ИИ, SFT, РЕФ)..." class="w-full pl-9 pr-28 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="200" />
                 <span id="tracker-found-count" class="absolute right-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400">Найдено: 180</span>
               </div>
             </div>
@@ -3746,12 +3751,12 @@
               <div class="space-y-2.5 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800">
                 <div class="text-xs font-bold text-slate-700 dark:text-slate-200">＋ Новый перезвон</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <input id="cb-name" type="text" placeholder="👤 Имя клиента" class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                  <input id="cb-phone" type="text" placeholder="📞 Номер телефона" class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="cb-name" type="text" placeholder="👤 Имя клиента" class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="100" />
+                  <input id="cb-phone" type="text" placeholder="📞 Номер телефона" class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="60" />
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <input id="cb-time" type="text" placeholder="🕒 Время (через 20 мин / 18:00)" class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                  <input id="cb-note" type="text" placeholder="💬 Комментарий" class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="cb-time" type="text" placeholder="🕒 Время (через 20 мин / 18:00)" class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="80" />
+                  <input id="cb-note" type="text" placeholder="💬 Комментарий" class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="500" />
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                   <span class="text-[11px] text-slate-500 dark:text-slate-400">Быстро:</span>
@@ -3883,7 +3888,7 @@
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">План</span>
             </div>
             <div class="flex items-center gap-2 pt-1">
-              <input id="schedule-norm-hours-input" type="text" inputmode="decimal" value="168" class="w-32 px-3 py-1.5 rounded-xl text-2xl font-bold font-sans bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-center focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm transition" title="Норма часов (можно с шагом 0.5)" />
+              <input id="schedule-norm-hours-input" type="text" inputmode="decimal" value="168" class="w-32 px-3 py-1.5 rounded-xl text-2xl font-bold font-sans bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-center focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm transition" title="Норма часов (можно с шагом 0.5)" maxlength="10" />
               <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">ч. в месяц</span>
             </div>
             <p class="text-[11px] text-slate-400">Рекомендуемый план рабочего времени</p>
@@ -4135,21 +4140,21 @@
       <div class="grid grid-cols-12 gap-2.5">
         <div class="col-span-3">
           <label for="rename-tab-icon-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Иконка</label>
-          <input id="rename-tab-icon-input" type="text" class="w-full px-2.5 py-2 rounded-xl text-center text-base border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="rename-tab-icon-input" type="text" class="w-full px-2.5 py-2 rounded-xl text-center text-base border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="8" />
         </div>
         <div class="col-span-9">
           <label for="rename-tab-title-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Название скрипта (и вкладки)</label>
-          <input id="rename-tab-title-input" type="text" placeholder="Например: 1. Основной скрипт" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="rename-tab-title-input" type="text" placeholder="Например: 1. Основной скрипт" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="120" />
         </div>
       </div>
       <div class="space-y-2.5">
         <div>
           <label for="rename-tab-badge-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Бейдж сверху окна (например: Скрипт №1 • Основной)</label>
-          <input id="rename-tab-badge-input" type="text" placeholder="Скрипт №1 • Основной" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="rename-tab-badge-input" type="text" placeholder="Скрипт №1 • Основной" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="80" />
         </div>
         <div>
           <label for="rename-tab-subtitle-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Подзаголовок / описание окна</label>
-          <input id="rename-tab-subtitle-input" type="text" placeholder="Описание направлений..." class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="rename-tab-subtitle-input" type="text" placeholder="Описание направлений..." class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="240" />
         </div>
       </div>
 
@@ -4174,16 +4179,16 @@
         <div class="grid grid-cols-12 gap-2.5">
           <div class="col-span-4">
             <label for="edit-stage-badge-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Метка этапа</label>
-            <input id="edit-stage-badge-input" type="text" placeholder="Этап 1" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
+            <input id="edit-stage-badge-input" type="text" placeholder="Этап 1" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" maxlength="40" />
           </div>
           <div class="col-span-8">
             <label for="edit-stage-title-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Название этапа</label>
-            <input id="edit-stage-title-input" type="text" placeholder="Название этапа" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="edit-stage-title-input" type="text" placeholder="Название этапа" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="160" />
           </div>
         </div>
         <div>
           <label for="edit-stage-speech-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Основной текст этапа</label>
-          <textarea id="edit-stage-speech-input" rows="6" placeholder="Напишите основной текст этапа (поддерживаются <Имя клиента>, <Имя агента>, <Имя ребенка>, а также пункты «• » и заметки «! »)..." class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <textarea id="edit-stage-speech-input" rows="6" placeholder="Напишите основной текст этапа (поддерживаются <Имя клиента maxlength="6000">, <Имя агента>, <Имя ребенка>, а также пункты «• » и заметки «! »)..." class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
       </div>
       <div class="flex items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
@@ -4208,16 +4213,16 @@
         <div class="grid grid-cols-12 gap-2.5">
           <div class="col-span-4">
             <label for="extra-stage-badge-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Метка / Номер</label>
-            <input id="extra-stage-badge-input" type="text" placeholder="Этап 10" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
+            <input id="extra-stage-badge-input" type="text" placeholder="Этап 10" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" maxlength="40" />
           </div>
           <div class="col-span-8">
             <label for="extra-stage-title-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Название этапа</label>
-            <input id="extra-stage-title-input" type="text" placeholder="Например: Дожим после пробного урока" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="extra-stage-title-input" type="text" placeholder="Например: Дожим после пробного урока" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="160" />
           </div>
         </div>
         <div>
           <label for="extra-stage-speech-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Основная реплика этапа (поддерживаются &lt;Имя клиента&gt;, &lt;Имя агента&gt;, &lt;Имя ребенка&gt;)</label>
-          <textarea id="extra-stage-speech-input" rows="6" placeholder="Напишите основной текст этапа... Поддерживаются <Имя клиента>, <Имя агента>, <Имя ребенка>, пункты «• » и заметки «! »" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <textarea id="extra-stage-speech-input" rows="6" placeholder="Напишите основной текст этапа... Поддерживаются <Имя клиента maxlength="6000">, <Имя агента>, <Имя ребенка>, пункты «• » и заметки «! »" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
       </div>
 
@@ -4253,12 +4258,12 @@
           </div>
           <div class="sm:col-span-8">
             <label for="substage-title-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Название подэтапа</label>
-            <input id="substage-title-input" type="text" placeholder="Например: Уточнение цели обучения" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="substage-title-input" type="text" placeholder="Например: Уточнение цели обучения" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="160" />
           </div>
         </div>
         <div>
           <label for="substage-text-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Текст реплики / заметки (поддерживаются &lt;Имя клиента&gt;, &lt;Имя агента&gt;, &lt;Имя ребенка&gt;)</label>
-          <textarea id="substage-text-input" rows="6" placeholder="Напишите основной текст подэтапа... Поддерживаются <Имя клиента>, <Имя агента>, <Имя ребенка>, пункты «• » и заметки «! »" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <textarea id="substage-text-input" rows="6" placeholder="Напишите основной текст подэтапа... Поддерживаются <Имя клиента maxlength="6000">, <Имя агента>, <Имя ребенка>, пункты «• » и заметки «! »" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
         <div>
           <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Внешний вид</span>
@@ -4314,7 +4319,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-3">
             <label for="ns-icon" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Иконка</label>
-            <input id="ns-icon" type="text" value="📘" class="w-full px-3 py-2 rounded-xl text-center text-base border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="ns-icon" type="text" value="📘" class="w-full px-3 py-2 rounded-xl text-center text-base border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="8" />
             <div class="flex flex-wrap gap-1 mt-1.5">
               <button type="button" class="ns-emoji-pick px-1.5 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100">📘</button>
               <button type="button" class="ns-emoji-pick px-1.5 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100">🗣️</button>
@@ -4327,12 +4332,12 @@
           <div class="sm:col-span-9 space-y-2.5">
             <div>
               <label for="ns-title" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Название вкладки и скрипта</label>
-              <input id="ns-title" type="text" placeholder="Например: 4. Тетрика — Английский" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="ns-title" type="text" placeholder="Например: 4. Тетрика — Английский" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="120" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label for="ns-subtitle" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Подзаголовок (направления)</label>
-                <input id="ns-subtitle" type="text" placeholder="Разговорный • ЕГЭ • Для взрослых" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="ns-subtitle" type="text" placeholder="Разговорный • ЕГЭ • Для взрослых" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="240" />
               </div>
               <div>
                 <label for="ns-color" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Цвет оформления</label>
@@ -13276,7 +13281,7 @@
     <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
       <div class="flex items-center gap-2.5 px-4 py-3 border-b border-slate-100 dark:border-slate-800">
         <span class="text-base">⚡</span>
-        <input id="cmd-palette-input" type="text" autocomplete="off" placeholder="Поиск: возражение, этап, номер клиента, вкладка или действие..." class="flex-1 bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none" />
+        <input id="cmd-palette-input" type="text" autocomplete="off" placeholder="Поиск: возражение, этап, номер клиента, вкладка или действие..." class="flex-1 bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none" maxlength="160" />
         <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-400">ESC</kbd>
       </div>
       <div id="cmd-palette-results" class="max-h-[56vh] overflow-y-auto p-2 space-y-1 text-xs"></div>
@@ -14087,15 +14092,22 @@
       <polygon points="53,58 12,118 94,118" fill="#059669"/>
       <polygon points="53,86 8,144 98,144" fill="#10b981"/>
       <!-- Звезда на ёлке -->
-      <circle class="ny-star-halo" cx="53" cy="31" r="16" fill="#fbbf24"/>
+      <circle class="ny-star-halo" cx="53" cy="31" r="22" fill="#facc15"/>
       <polygon class="ny-star-glow" points="53,20 56,28 65,28 58,33 60,41 53,36 46,41 48,33 41,28 50,28" fill="#fbbf24"/>
-      <!-- Игрушки на ёлке -->
+      <!-- Игрушки на ёлке с глоу-ореолом в тёмной теме -->
+      <circle class="ny-orn-halo" cx="44" cy="76" r="9.5" fill="#ef4444"/>
       <circle class="ny-orn-red" cx="44" cy="76" r="3.5" fill="#ef4444"/>
+      <circle class="ny-orn-halo" cx="64" cy="84" r="9.5" fill="#facc15"/>
       <circle class="ny-orn-gold" cx="64" cy="84" r="3.5" fill="#fbbf24"/>
+      <circle class="ny-orn-halo" cx="38" cy="108" r="10" fill="#38bdf8"/>
       <circle class="ny-orn-blue" cx="38" cy="108" r="3.8" fill="#38bdf8"/>
+      <circle class="ny-orn-halo" cx="68" cy="112" r="9.5" fill="#ef4444"/>
       <circle class="ny-orn-red" cx="68" cy="112" r="3.5" fill="#ef4444"/>
+      <circle class="ny-orn-halo" cx="52" cy="128" r="10" fill="#facc15"/>
       <circle class="ny-orn-gold" cx="52" cy="128" r="3.8" fill="#fbbf24"/>
+      <circle class="ny-orn-halo" cx="30" cy="134" r="9" fill="#f43f5e"/>
       <circle class="ny-orn-red" cx="30" cy="134" r="3.2" fill="#f43f5e"/>
+      <circle class="ny-orn-halo" cx="76" cy="134" r="9" fill="#38bdf8"/>
       <circle class="ny-orn-blue" cx="76" cy="134" r="3.2" fill="#38bdf8"/>
       <!-- Подарок 1 (красный с золотым бантом) -->
       <rect x="76" y="142" width="28" height="24" rx="4" fill="#dc2626"/>
@@ -14139,12 +14151,17 @@
       <polygon points="198,28 164,86 232,86" fill="#065f46"/>
       <polygon points="198,54 158,114 238,114" fill="#047857"/>
       <polygon points="198,82 152,140 244,140" fill="#059669"/>
-      <circle class="ny-star-halo" cx="198" cy="25" r="16" fill="#fbbf24"/>
+      <circle class="ny-star-halo" cx="198" cy="25" r="22" fill="#facc15"/>
       <polygon class="ny-star-glow" points="198,14 201,22 210,22 203,27 205,35 198,30 191,35 193,27 186,22 195,22" fill="#fbbf24"/>
+      <circle class="ny-orn-halo" cx="188" cy="72" r="9.5" fill="#facc15"/>
       <circle class="ny-orn-gold" cx="188" cy="72" r="3.5" fill="#fbbf24"/>
+      <circle class="ny-orn-halo" cx="210" cy="80" r="9.5" fill="#ef4444"/>
       <circle class="ny-orn-red" cx="210" cy="80" r="3.5" fill="#ef4444"/>
+      <circle class="ny-orn-halo" cx="182" cy="106" r="10" fill="#38bdf8"/>
       <circle class="ny-orn-blue" cx="182" cy="106" r="3.8" fill="#38bdf8"/>
+      <circle class="ny-orn-halo" cx="214" cy="112" r="9.5" fill="#facc15"/>
       <circle class="ny-orn-gold" cx="214" cy="112" r="3.5" fill="#fbbf24"/>
+      <circle class="ny-orn-halo" cx="196" cy="126" r="10" fill="#ef4444"/>
       <circle class="ny-orn-red" cx="196" cy="126" r="3.8" fill="#ef4444"/>
       <!-- Подарки -->
       <rect x="148" y="140" width="30" height="26" rx="4" fill="#7c3aed"/>
@@ -14304,7 +14321,7 @@
       let sleighFlying = false;
 
       function playSantaEasterEggSound() {
-        // Реалистичный мягкий звон оленьих бубенцов + нежный новогодний перезвон (Web Audio API)
+        // Нежная новогодняя мелодия (музыкальная шкатулка / челеста, без шума бубенцов)
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         let ctx;
@@ -14314,97 +14331,56 @@
         } catch (e) {
           return;
         }
-        const now = ctx.currentTime + 0.04;
+        const now = ctx.currentTime + 0.05;
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.18, now);
+        master.gain.setValueAtTime(0.20, now);
         master.connect(ctx.destination);
 
-        // Буфер белого шума для мягкого металлического шелеста бубенцов
-        const shakeLen = Math.floor(ctx.sampleRate * 0.16);
-        const shakeBuf = ctx.createBuffer(1, shakeLen, ctx.sampleRate);
-        const sd = shakeBuf.getChannelData(0);
-        for (let i = 0; i < shakeLen; i++) {
-          const env = Math.pow(1 - i / shakeLen, 1.8);
-          sd[i] = (Math.random() * 2 - 1) * env;
-        }
-
-        // Ритмичные встряхивания оленьих колокольчиков (нарастают при подлёте и стихают вдали)
-        const jingleBeats = [0.0, 0.24, 0.48, 0.72, 0.96, 1.24, 1.52, 1.82, 2.14, 2.48, 2.86, 3.28, 3.74];
-        jingleBeats.forEach((offset, idx) => {
-          const t = now + offset;
-          const arc = Math.sin(Math.min(1, (offset + 0.2) / 4.2) * Math.PI);
-          const vol = Math.max(0.015, 0.14 * arc);
-
-          // Металлический звонкий шейкер бубенцов (6.5–10 кГц)
-          const srcNoise = ctx.createBufferSource();
-          srcNoise.buffer = shakeBuf;
-          const hp = ctx.createBiquadFilter();
-          hp.type = 'bandpass';
-          hp.frequency.setValueAtTime(7200 + (idx % 3) * 850, t);
-          hp.Q.setValueAtTime(3.2, t);
-          const ng = ctx.createGain();
-          ng.gain.setValueAtTime(vol, t);
-          ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
-          srcNoise.connect(hp);
-          hp.connect(ng);
-          ng.connect(master);
-          srcNoise.start(t);
-
-          // Тонкий хрустальный призвук бубенца
-          const bell = ctx.createOscillator();
-          const bg = ctx.createGain();
-          bell.type = 'sine';
-          bell.frequency.setValueAtTime(4186 + (idx % 4) * 320, t);
-          bg.gain.setValueAtTime(0.0001, t);
-          bg.gain.exponentialRampToValueAtTime(vol * 0.22, t + 0.008);
-          bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
-          bell.connect(bg);
-          bg.connect(master);
-          bell.start(t);
-          bell.stop(t + 0.15);
-        });
-
-        // Нежный перезвон Jingle Bells (челеста/колокольчик, очень тихо на фоне)
         const melody = [
-          { t: 0.12, f: 1318.5, d: 0.22 }, // E6
-          { t: 0.36, f: 1318.5, d: 0.22 }, // E6
-          { t: 0.60, f: 1318.5, d: 0.38 }, // E6
-          { t: 1.04, f: 1318.5, d: 0.22 }, // E6
-          { t: 1.28, f: 1318.5, d: 0.22 }, // E6
-          { t: 1.52, f: 1318.5, d: 0.38 }, // E6
-          { t: 1.96, f: 1318.5, d: 0.22 }, // E6
-          { t: 2.20, f: 1568.0, d: 0.24 }, // G6
-          { t: 2.46, f: 1046.5, d: 0.28 }, // C6
-          { t: 2.74, f: 1174.7, d: 0.22 }, // D6
-          { t: 2.98, f: 1318.5, d: 0.55 }  // E6
+          { t: 0.05, f: 1318.5, d: 0.28 }, // E6
+          { t: 0.31, f: 1318.5, d: 0.28 }, // E6
+          { t: 0.57, f: 1318.5, d: 0.46 }, // E6
+          { t: 1.05, f: 1318.5, d: 0.28 }, // E6
+          { t: 1.31, f: 1318.5, d: 0.28 }, // E6
+          { t: 1.57, f: 1318.5, d: 0.46 }, // E6
+          { t: 2.05, f: 1318.5, d: 0.28 }, // E6
+          { t: 2.31, f: 1568.0, d: 0.30 }, // G6
+          { t: 2.59, f: 1046.5, d: 0.34 }, // C6
+          { t: 2.91, f: 1174.7, d: 0.26 }, // D6
+          { t: 3.17, f: 1318.5, d: 0.72 }  // E6
         ];
+
         melody.forEach((n) => {
           const t = now + n.t;
           const osc = ctx.createOscillator();
           const overtone = ctx.createOscillator();
           const g = ctx.createGain();
+          const og = ctx.createGain();
+
           osc.type = 'sine';
           overtone.type = 'triangle';
           osc.frequency.setValueAtTime(n.f, t);
           overtone.frequency.setValueAtTime(n.f * 2, t);
-          const og = ctx.createGain();
-          og.gain.setValueAtTime(0.12, t);
+
+          og.gain.setValueAtTime(0.10, t);
           g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(0.11, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.16, t + 0.015);
           g.gain.exponentialRampToValueAtTime(0.0001, t + n.d);
+
           osc.connect(g);
           overtone.connect(og);
           og.connect(g);
           g.connect(master);
+
           osc.start(t);
           overtone.start(t);
-          osc.stop(t + n.d + 0.03);
-          overtone.stop(t + n.d + 0.03);
+          osc.stop(t + n.d + 0.04);
+          overtone.stop(t + n.d + 0.04);
         });
 
         setTimeout(() => {
           try { ctx.close(); } catch (e) {}
-        }, 4800);
+        }, 4600);
       }
 
       function launchSantaEasterEgg() {
