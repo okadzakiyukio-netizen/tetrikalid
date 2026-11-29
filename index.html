@@ -797,11 +797,11 @@
   
     /* === НОВОГОДНЯЯ ТЕМА (❄️ — чистый GPU-композитор, 0% CPU, без мигания) === */
     html.newyear-theme body {
-      background-color: #eaf4ff !important;
+      background-color: #e6f2ff !important;
       background-image:
-        radial-gradient(ellipse 75% 42% at 50% 6%, rgba(254, 240, 138, 0.42), rgba(254, 249, 195, 0.24) 45%, transparent 75%),
-        radial-gradient(circle at 10% 8%, rgba(14, 165, 233, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 10%, rgba(251, 191, 36, 0.22), transparent 34%),
+        radial-gradient(ellipse 75% 38% at 50% 6%, rgba(255, 255, 255, 0.65), transparent 72%),
+        radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(186, 230, 253, 0.35), transparent 38%),
         radial-gradient(rgba(2, 132, 199, 0.10) 1.2px, transparent 1.2px) !important;
       background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
     }
@@ -918,7 +918,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      z-index: 45;
+      z-index: 0;
       pointer-events: none;
       overflow: hidden;
     }
@@ -937,7 +937,7 @@
     }
     .ny-flake-inner {
       display: block;
-      color: rgba(14, 165, 233, 0.24);
+      color: rgba(255, 255, 255, 0.92);
       text-shadow: none;
       line-height: 1;
       will-change: transform;
@@ -947,7 +947,7 @@
       animation-iteration-count: infinite;
     }
     html.dark .ny-flake-inner {
-      color: rgba(186, 230, 253, 0.26);
+      color: rgba(226, 232, 240, 0.34);
       text-shadow: none;
     }
     @keyframes nyFallY {
@@ -1019,10 +1019,10 @@
     #ny-frost-corners .ny-frost-tl,
     #ny-frost-corners .ny-frost-tr {
       position: absolute;
-      top: 112px;
-      width: 170px;
-      height: 170px;
-      opacity: 0.85;
+      top: 0;
+      width: 210px;
+      height: 250px;
+      opacity: 0.78;
       pointer-events: none;
     }
     #ny-frost-corners .ny-frost-tl { left: 0; }
@@ -1095,10 +1095,10 @@
     #ny-sun {
       display: none;
       position: fixed;
-      top: 148px;
+      top: 220px;
       right: 17px;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       z-index: 41;
       pointer-events: auto;
       cursor: pointer;
@@ -1127,10 +1127,10 @@
     /* Тёплый «утренний» персиково-золотой импульс по верхнему небу при клике на солнце */
     #ny-sun-wave {
       position: fixed;
-      top: 108px;
+      top: 185px;
       left: 0;
       right: 0;
-      height: 240px;
+      height: 220px;
       z-index: 0;
       background: radial-gradient(ellipse 86% 92% at 68% 0%, rgba(254, 215, 170, 0.62) 0%, rgba(253, 224, 71, 0.34) 44%, transparent 76%);
       filter: blur(18px);
@@ -1391,7 +1391,7 @@
     #ny-moon {
       display: none;
       position: fixed;
-      top: 138px;
+      top: 220px;
       right: 18px;
       width: 40px;
       height: 40px;
@@ -14800,78 +14800,69 @@
 
   <!-- Мягкий морозный иней по верхним углам окна (только в светлой теме) -->
   <div id="ny-frost-corners" aria-hidden="true">
-    <svg class="ny-frost-tl" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="ny-frost-tl" viewBox="0 0 210 250" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="frMist1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(45) scale(175)">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-          <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.62"/>
-          <stop offset="70%" stop-color="#7dd3fc" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+        <radialGradient id="frMist1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(50) scale(235)">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+          <stop offset="40%" stop-color="#bae6fd" stop-opacity="0.34"/>
+          <stop offset="78%" stop-color="#7dd3fc" stop-opacity="0.10"/>
+          <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <rect width="180" height="180" fill="url(#frMist1)"/>
-      <g stroke="#38bdf8" stroke-opacity="0.78" stroke-width="1" stroke-linecap="round">
-        <!-- Деликатный кристалл 1 -->
-        <g class="ny-frost-crystal" transform="translate(26 26)">
-          <line x1="-10" y1="0" x2="10" y2="0"/>
-          <line x1="0" y1="-10" x2="0" y2="10"/>
-          <line x1="-7" y1="-7" x2="7" y2="7"/>
-          <line x1="7" y1="-7" x2="-7" y2="7"/>
-          <circle cx="0" cy="0" r="2.2" fill="#ffffff" fill-opacity="0.85" stroke="none"/>
+      <rect width="210" height="250" fill="url(#frMist1)"/>
+      <g stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.05" stroke-linecap="round">
+        <g class="ny-frost-crystal" transform="translate(24 148)">
+          <line x1="-8" y1="0" x2="8" y2="0"/>
+          <line x1="0" y1="-8" x2="0" y2="8"/>
+          <line x1="-5.6" y1="-5.6" x2="5.6" y2="5.6"/>
+          <line x1="5.6" y1="-5.6" x2="-5.6" y2="5.6"/>
+          <circle cx="0" cy="0" r="2" fill="#ffffff" fill-opacity="0.9" stroke="none"/>
         </g>
-        <!-- Деликатный кристалл 2 -->
-        <g class="ny-frost-crystal" transform="translate(64 18) scale(0.65)">
-          <line x1="-9" y1="0" x2="9" y2="0"/>
-          <line x1="0" y1="-9" x2="0" y2="9"/>
-          <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
-          <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
+        <g class="ny-frost-crystal" transform="translate(46 184) scale(0.7)">
+          <line x1="-8" y1="0" x2="8" y2="0"/>
+          <line x1="0" y1="-8" x2="0" y2="8"/>
+          <line x1="-5.6" y1="-5.6" x2="5.6" y2="5.6"/>
+          <line x1="5.6" y1="-5.6" x2="-5.6" y2="5.6"/>
         </g>
-        <!-- Деликатный кристалл 3 -->
-        <g class="ny-frost-crystal" transform="translate(20 68) scale(0.55)">
-          <line x1="-9" y1="0" x2="9" y2="0"/>
-          <line x1="0" y1="-9" x2="0" y2="9"/>
-          <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
-          <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
+        <g class="ny-frost-crystal" transform="translate(18 214) scale(0.6)">
+          <line x1="-8" y1="0" x2="8" y2="0"/>
+          <line x1="0" y1="-8" x2="0" y2="8"/>
+          <line x1="-5.6" y1="-5.6" x2="5.6" y2="5.6"/>
+          <line x1="5.6" y1="-5.6" x2="-5.6" y2="5.6"/>
         </g>
       </g>
-      <circle cx="48" cy="40" r="1.5" fill="#ffffff" fill-opacity="0.8"/>
-      <circle cx="88" cy="14" r="1.2" fill="#ffffff" fill-opacity="0.7"/>
-      <circle cx="14" cy="94" r="1.2" fill="#ffffff" fill-opacity="0.7"/>
     </svg>
-    <svg class="ny-frost-tr" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="ny-frost-tr" viewBox="0 0 210 250" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="frMist2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(45) scale(175)">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-          <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.62"/>
-          <stop offset="70%" stop-color="#7dd3fc" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+        <radialGradient id="frMist2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(50) scale(235)">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+          <stop offset="40%" stop-color="#bae6fd" stop-opacity="0.34"/>
+          <stop offset="78%" stop-color="#7dd3fc" stop-opacity="0.10"/>
+          <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <rect width="180" height="180" fill="url(#frMist2)"/>
-      <g stroke="#38bdf8" stroke-opacity="0.78" stroke-width="1" stroke-linecap="round">
-        <g class="ny-frost-crystal" transform="translate(26 26)">
-          <line x1="-10" y1="0" x2="10" y2="0"/>
-          <line x1="0" y1="-10" x2="0" y2="10"/>
-          <line x1="-7" y1="-7" x2="7" y2="7"/>
-          <line x1="7" y1="-7" x2="-7" y2="7"/>
-          <circle cx="0" cy="0" r="2.2" fill="#ffffff" fill-opacity="0.85" stroke="none"/>
+      <rect width="210" height="250" fill="url(#frMist2)"/>
+      <g stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.05" stroke-linecap="round">
+        <g class="ny-frost-crystal" transform="translate(24 148)">
+          <line x1="-8" y1="0" x2="8" y2="0"/>
+          <line x1="0" y1="-8" x2="0" y2="8"/>
+          <line x1="-5.6" y1="-5.6" x2="5.6" y2="5.6"/>
+          <line x1="5.6" y1="-5.6" x2="-5.6" y2="5.6"/>
+          <circle cx="0" cy="0" r="2" fill="#ffffff" fill-opacity="0.9" stroke="none"/>
         </g>
-        <g class="ny-frost-crystal" transform="translate(64 18) scale(0.65)">
-          <line x1="-9" y1="0" x2="9" y2="0"/>
-          <line x1="0" y1="-9" x2="0" y2="9"/>
-          <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
-          <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
+        <g class="ny-frost-crystal" transform="translate(46 184) scale(0.7)">
+          <line x1="-8" y1="0" x2="8" y2="0"/>
+          <line x1="0" y1="-8" x2="0" y2="8"/>
+          <line x1="-5.6" y1="-5.6" x2="5.6" y2="5.6"/>
+          <line x1="5.6" y1="-5.6" x2="-5.6" y2="5.6"/>
         </g>
-        <g class="ny-frost-crystal" transform="translate(20 68) scale(0.55)">
-          <line x1="-9" y1="0" x2="9" y2="0"/>
-          <line x1="0" y1="-9" x2="0" y2="9"/>
-          <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
-          <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
+        <g class="ny-frost-crystal" transform="translate(18 214) scale(0.6)">
+          <line x1="-8" y1="0" x2="8" y2="0"/>
+          <line x1="0" y1="-8" x2="0" y2="8"/>
+          <line x1="-5.6" y1="-5.6" x2="5.6" y2="5.6"/>
+          <line x1="5.6" y1="-5.6" x2="-5.6" y2="5.6"/>
         </g>
       </g>
-      <circle cx="48" cy="40" r="1.5" fill="#ffffff" fill-opacity="0.8"/>
-      <circle cx="88" cy="14" r="1.2" fill="#ffffff" fill-opacity="0.7"/>
-      <circle cx="14" cy="94" r="1.2" fill="#ffffff" fill-opacity="0.7"/>
     </svg>
   </div>
 
