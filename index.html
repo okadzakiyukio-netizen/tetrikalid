@@ -15489,7 +15489,7 @@
         } catch (e) { return; }
         const now = ctx.currentTime + 0.02;
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.045, now);
+        master.gain.setValueAtTime(0.065, now);
         master.connect(ctx.destination);
 
         // Тёплый утренний аккорд Fmaj9 (F4 - A4 - C5 - G5)
@@ -15573,7 +15573,7 @@
 
         const now = ctx.currentTime + 0.02;
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.11, now);
+        master.gain.setValueAtTime(0.058, now);
         master.connect(ctx.destination);
 
         // Чистый, мягкий ночной перезвон (Am9: A4 - E5 - G5 - B5 - E6, без шума и биений)
@@ -15598,7 +15598,7 @@
 
           sg.gain.setValueAtTime(0.05, t0);
           g.gain.setValueAtTime(0.0001, t0);
-          g.gain.exponentialRampToValueAtTime(0.15, t0 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.13, t0 + 0.03);
           g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
 
           osc.connect(g);
