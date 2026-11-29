@@ -1082,8 +1082,8 @@
     }
     #ny-snowman-bubble {
       position: fixed;
-      left: 168px;
-      bottom: 72px;
+      left: 96px;
+      bottom: 132px;
       z-index: 44;
       pointer-events: none;
       opacity: 0;
@@ -1108,15 +1108,23 @@
     html:not(.newyear-theme) #ny-snowman-bubble {
       display: none !important;
     }
+    #ny-snowman-bubble.is-beside-snowman {
+      left: 168px;
+      bottom: 72px;
+    }
     #ny-snowman-bubble.is-visible {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
     @media (max-width: 1279px) {
       #ny-snowman-bubble {
+        left: 52px;
+        bottom: 92px;
+        font-size: 11px;
+      }
+      #ny-snowman-bubble.is-beside-snowman {
         left: 112px;
         bottom: 44px;
-        font-size: 11px;
       }
     }
     @media (max-width: 639px) {
@@ -1260,10 +1268,11 @@
     html.dark.newyear-theme #ny-moon {
       display: block;
     }
+    #ny-moon,
+    #ny-moon:focus,
     #ny-moon:focus-visible {
-      outline: 2px solid #fde047;
-      outline-offset: 4px;
-      border-radius: 9999px;
+      outline: none !important;
+      box-shadow: none !important;
     }
     #ny-moon:hover,
     #ny-moon.is-pulsing {
@@ -15060,7 +15069,9 @@
         snowmanGroup.classList.add('is-hopping');
         playSnowmanChime();
         if (snowmanBubble) {
-          snowmanBubble.classList.remove('is-right-side');
+          const shpSec = document.getElementById('section-shp');
+          const isShpActive = !!(shpSec && !shpSec.classList.contains('hidden'));
+          snowmanBubble.classList.toggle('is-beside-snowman', isShpActive);
           snowmanBubble.textContent = snowmanWishes[snowmanWishIdx % snowmanWishes.length];
           snowmanWishIdx += 1;
           snowmanBubble.classList.add('is-visible');
@@ -15083,7 +15094,10 @@
 
       if (moonEl) {
         const triggerMoon = (e) => {
-          if (e) e.stopPropagation();
+          if (e) {
+            e.stopPropagation();
+            if (e.detail > 0) moonEl.blur();
+          }
           moonEl.classList.add('is-pulsing');
           setTimeout(() => moonEl.classList.remove('is-pulsing'), 420);
           launchShootingStar();
