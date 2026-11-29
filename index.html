@@ -386,7 +386,7 @@
       will-change: transform, opacity;
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *:not(.ny-flake):not(.ny-flake-inner), *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -955,6 +955,86 @@
       0%   { transform: translate3d(-16px, 0, 0) rotate(-25deg); }
       100% { transform: translate3d(16px, 0, 0) rotate(25deg); }
     }
+
+    /* Аккуратный снежный сугробик на иконке ТЛ */
+    html.newyear-theme header .w-9.h-9.rounded-xl.bg-gradient-to-br {
+      position: relative;
+      overflow: visible !important;
+    }
+    html.newyear-theme header .w-9.h-9.rounded-xl.bg-gradient-to-br::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: -2px;
+      right: -2px;
+      height: 11px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 12' preserveAspectRatio='none'%3E%3Cpath d='M1,11 C3,3 12,1 21,5 C28,8 35,2 42,6 C43,7 43,9 43,11 Z' fill='%23ffffff' stroke='%23bae6fd' stroke-width='1'/%3E%3C/svg%3E") no-repeat center top / 100% 100%;
+      filter: drop-shadow(0 1px 1.5px rgba(14, 165, 233, 0.32));
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Аккуратные сугробики сверху на карточках, баннерах скриптов и модальных окнах */
+    html.newyear-theme article.searchable-block,
+    html.newyear-theme #left-sidebar > div,
+    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r,
+    html.newyear-theme #cheatsheet-modal > div,
+    html.newyear-theme #tz-modal > div,
+    html.newyear-theme #cloud-modal > div,
+    html.newyear-theme #reminders-modal > div {
+      position: relative;
+    }
+    html.newyear-theme article.searchable-block::before,
+    html.newyear-theme #left-sidebar > div::before,
+    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before,
+    html.newyear-theme #cheatsheet-modal > div::before,
+    html.newyear-theme #tz-modal > div::before,
+    html.newyear-theme #cloud-modal > div::before,
+    html.newyear-theme #reminders-modal > div::before,
+    html.newyear-theme #weather-popover::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 14px;
+      right: 14px;
+      height: 10px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' preserveAspectRatio='none'%3E%3Cpath d='M0,14 L0,9 C18,2 42,2 64,8 C86,13 108,1 138,7 C165,12 190,2 216,7 C228,9 235,6 240,9 L240,14 Z' fill='%23ffffff'/%3E%3Cpath d='M0,9 C18,2 42,2 64,8 C86,13 108,1 138,7 C165,12 190,2 216,7 C228,9 235,6 240,9' fill='none' stroke='%23bae6fd' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
+      filter: drop-shadow(0 1px 1.5px rgba(14, 165, 233, 0.22));
+      pointer-events: none;
+      z-index: 4;
+    }
+    html.dark.newyear-theme article.searchable-block::before,
+    html.dark.newyear-theme #left-sidebar > div::before,
+    html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before,
+    html.dark.newyear-theme #cheatsheet-modal > div::before,
+    html.dark.newyear-theme #tz-modal > div::before,
+    html.dark.newyear-theme #cloud-modal > div::before,
+    html.dark.newyear-theme #reminders-modal > div::before,
+    html.dark.newyear-theme #weather-popover::before {
+      opacity: 0.88;
+      filter: drop-shadow(0 1px 3px rgba(56, 189, 248, 0.35));
+    }
+
+    /* #cheatsheet-modal > div имеет overflow-hidden — кладём сугробик аккуратно на top: 0 без обрезки */
+    html.newyear-theme #cheatsheet-modal > div::before {
+      top: 0;
+      height: 8px;
+    }
+
+    /* Мини-сугробики аккуратно на блоках текста (прямой речи, top: 0 чтобы не резалось overflow: hidden от ripple) */
+    html.newyear-theme .speech-bubble::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 16px;
+      width: 64px;
+      height: 7px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 10' preserveAspectRatio='none'%3E%3Cpath d='M2,10 C12,2 26,1 38,5 C48,8 58,2 70,9 Z' fill='%23ffffff' stroke='%23bae6fd' stroke-width='1'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
+      filter: drop-shadow(0 1px 1px rgba(14, 165, 233, 0.22));
+      pointer-events: none;
+      z-index: 2;
+    }
+
     @media (max-width: 639px) {
       .ny-bulb:nth-child(even) { display: none; }
       .ny-flake:nth-child(n+12) { display: none; }
@@ -13788,17 +13868,17 @@
           const outer = document.createElement('span');
           outer.className = 'ny-flake';
           outer.style.left = (((i * 4.9 + (i % 3) * 1.9) % 94) + 3).toFixed(1) + '%';
-          const fallDur = (11 + (i % 6) * 2.2).toFixed(1) + 's';
-          const fallDelay = (-(i * 1.4)).toFixed(2) + 's';
-          outer.style.animationDuration = fallDur;
-          outer.style.animationDelay = fallDelay;
+          const fallDur = (13 + (i % 6) * 2.4).toFixed(1) + 's';
+          const fallDelay = (-(i * 1.6)).toFixed(2) + 's';
+          outer.style.setProperty('animation-duration', fallDur, 'important');
+          outer.style.setProperty('animation-delay', fallDelay, 'important');
 
           const inner = document.createElement('span');
           inner.className = 'ny-flake-inner';
           inner.textContent = glyphs[i % glyphs.length];
           inner.style.fontSize = (11 + (i % 4) * 2.5) + 'px';
-          inner.style.animationDuration = (3.4 + (i % 4) * 0.9).toFixed(1) + 's';
-          inner.style.animationDelay = (-(i * 0.7)).toFixed(2) + 's';
+          inner.style.setProperty('animation-duration', (3.8 + (i % 4) * 0.9).toFixed(1) + 's', 'important');
+          inner.style.setProperty('animation-delay', (-(i * 0.8)).toFixed(2) + 's', 'important');
 
           outer.appendChild(inner);
           frag.appendChild(outer);
