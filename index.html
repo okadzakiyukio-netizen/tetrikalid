@@ -552,8 +552,9 @@
       overflow-x: clip;
       max-width: 100%;
     }
-    main {
-      overflow-x: clip;
+    main,
+    section[data-script-section] {
+      overflow: visible !important;
     }
 
   </style>
@@ -874,14 +875,14 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 20px;
+      height: 30px;
       z-index: 46;
       pointer-events: none;
       overflow: hidden;
       justify-content: space-around;
       align-items: flex-start;
       padding: 0 6px;
-      background: linear-gradient(180deg, rgba(6, 78, 59, 0.18) 0%, transparent 100%);
+      background: linear-gradient(180deg, rgba(6, 78, 59, 0.14) 0%, transparent 68%);
       border-top: 2px solid #047857;
     }
     html.newyear-theme #newyear-garland {
@@ -905,10 +906,14 @@
       border-radius: 1px;
       background: #065f46;
     }
-    .ny-bulb:nth-child(4n+1) { background: #fbbf24; box-shadow: 0 2px 8px rgba(251, 191, 36, 0.75); }
-    .ny-bulb:nth-child(4n+2) { background: #ef4444; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.75); }
-    .ny-bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 2px 8px rgba(56, 189, 248, 0.75); }
-    .ny-bulb:nth-child(4n)   { background: #10b981; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.75); }
+    .ny-bulb:nth-child(4n+1) { background: #fbbf24; box-shadow: 0 0 5px rgba(251, 191, 36, 0.55), 0 2px 10px rgba(251, 191, 36, 0.28); }
+    .ny-bulb:nth-child(4n+2) { background: #ef4444; box-shadow: 0 0 5px rgba(239, 68, 68, 0.55), 0 2px 10px rgba(239, 68, 68, 0.28); }
+    .ny-bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 0 5px rgba(56, 189, 248, 0.55), 0 2px 10px rgba(56, 189, 248, 0.28); }
+    .ny-bulb:nth-child(4n)   { background: #10b981; box-shadow: 0 0 5px rgba(16, 185, 129, 0.55), 0 2px 10px rgba(16, 185, 129, 0.28); }
+    html.dark.newyear-theme .ny-bulb:nth-child(4n+1) { box-shadow: 0 0 6px rgba(253, 224, 71, 0.72), 0 2px 14px rgba(251, 191, 36, 0.40); }
+    html.dark.newyear-theme .ny-bulb:nth-child(4n+2) { box-shadow: 0 0 6px rgba(248, 113, 113, 0.72), 0 2px 14px rgba(239, 68, 68, 0.40); }
+    html.dark.newyear-theme .ny-bulb:nth-child(4n+3) { box-shadow: 0 0 6px rgba(125, 211, 252, 0.72), 0 2px 14px rgba(56, 189, 248, 0.40); }
+    html.dark.newyear-theme .ny-bulb:nth-child(4n)   { box-shadow: 0 0 6px rgba(52, 211, 153, 0.72), 0 2px 14px rgba(16, 185, 129, 0.40); }
 
     /* 100% GPU-снегопад (без var()/calc() внутри transform и без contain:strict — идеально плавно в Firefox/Chrome) */
     #newyear-snow-layer {
@@ -3880,9 +3885,9 @@
             <span>Кликните по столбцу месяца, чтобы изменить ЗП</span>
           </div>
         </div>
-            <div class="ny-section-sticker w-7 h-7 -top-2 -left-2.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-6 h-8 top-5 -right-2.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatPlan" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatPlan)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-7 h-7 bottom-4 -left-2.5 rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+            <div class="ny-section-sticker w-7 h-7 -top-2 left-0.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-6 h-8 top-5 right-0.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatPlan" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatPlan)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 bottom-4 left-0.5 rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
     </section>
 
 
@@ -4225,9 +4230,9 @@
           </div>
 
         </div>
-            <div class="ny-section-sticker w-6 h-8 -top-2 -left-2.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatTracker" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatTracker)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-7 h-7 top-6 -right-2.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-7 h-7 bottom-8 -left-2.5 -rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+            <div class="ny-section-sticker w-6 h-8 -top-2 left-0.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatTracker" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatTracker)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 top-6 right-0.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 bottom-8 left-0.5 -rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
     </section>
 
 
@@ -4386,9 +4391,9 @@
 
         <!-- Shift Editor Modal -->
         
-            <div class="ny-section-sticker w-7 h-7 -top-2 -left-2.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-6 h-8 top-5 -right-2.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatSchedule" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatSchedule)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
-      <div class="ny-section-sticker w-7 h-7 bottom-6 -right-2.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+            <div class="ny-section-sticker w-7 h-7 -top-2 left-0.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-6 h-8 top-5 right-0.5 rotate-12" aria-hidden="true"><svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><defs><pattern id="candyPatSchedule" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffffff"/><rect width="4.5" height="9" fill="#ef4444"/></pattern></defs><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="#cbd5e1" stroke-width="8.2" stroke-linecap="round"/><path d="M11,38 L11,15 C11,8.5 16,5 21.5,6 C25.5,6.8 27.5,11 26.5,15.5" stroke="url(#candyPatSchedule)" stroke-width="7.2" stroke-linecap="round"/><path d="M9.6,36 L9.6,15 C9.6,10 13.5,7 18,7" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.7" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 bottom-6 right-0.5 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
     </section>
 
 </main>
@@ -9707,13 +9712,21 @@
         }
 
         function hasPendingLocalChanges() {
-          return localStorage.getItem(CLOUD_DIRTY_KEY) === '1';
+          try {
+            return localStorage.getItem(CLOUD_DIRTY_KEY) === '1';
+          } catch (e) {
+            return false;
+          }
         }
 
         function getConfig() {
-          const url = (localStorage.getItem(CFG_URL_KEY) || DEFAULT_SUPABASE_URL || '').trim();
-          const key = (localStorage.getItem(CFG_ANON_KEY) || DEFAULT_SUPABASE_ANON_KEY || '').trim();
-          return { url, key };
+          try {
+            const url = (localStorage.getItem(CFG_URL_KEY) || DEFAULT_SUPABASE_URL || '').trim();
+            const key = (localStorage.getItem(CFG_ANON_KEY) || DEFAULT_SUPABASE_ANON_KEY || '').trim();
+            return { url, key };
+          } catch (e) {
+            return { url: (DEFAULT_SUPABASE_URL || '').trim(), key: (DEFAULT_SUPABASE_ANON_KEY || '').trim() };
+          }
         }
 
         function showBanner(msg, type) {
@@ -15476,7 +15489,7 @@
         } catch (e) { return; }
         const now = ctx.currentTime + 0.02;
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.11, now);
+        master.gain.setValueAtTime(0.045, now);
         master.connect(ctx.destination);
 
         // Тёплый утренний аккорд Fmaj9 (F4 - A4 - C5 - G5)
@@ -15560,70 +15573,48 @@
 
         const now = ctx.currentTime + 0.02;
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.13, now);
+        master.gain.setValueAtTime(0.11, now);
         master.connect(ctx.destination);
 
-        // 1. Мягкий космический шлейф пролетающей звезды (нисходящий шёпот)
-        const swooshLen = Math.floor(ctx.sampleRate * 0.85);
-        const swooshBuf = ctx.createBuffer(1, swooshLen, ctx.sampleRate);
-        const sd = swooshBuf.getChannelData(0);
-        for (let i = 0; i < swooshLen; i++) {
-          const env = Math.sin((i / swooshLen) * Math.PI) * Math.pow(1 - i / swooshLen, 0.8);
-          sd[i] = (Math.random() * 2 - 1) * env * 0.45;
-        }
-        const nSrc = ctx.createBufferSource();
-        nSrc.buffer = swooshBuf;
-        const bp = ctx.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(2200, now);
-        bp.frequency.exponentialRampToValueAtTime(420, now + 0.82);
-        bp.Q.setValueAtTime(2.6, now);
-        const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.16, now);
-        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.84);
-        nSrc.connect(bp);
-        bp.connect(ng);
-        ng.connect(master);
-        nSrc.start(now);
-
-        // 2. Мистический мерцающий небесный перелив (Emaj9 / Lydian shimmer: E5 - B5 - F#6 - D#6)
-        const mysticNotes = [
-          { t: 0.00, f: 659.25, d: 1.15 }, // E5
-          { t: 0.09, f: 987.77, d: 1.20 }, // B5
-          { t: 0.19, f: 1479.98, d: 1.25 }, // F#6
-          { t: 0.30, f: 1244.51, d: 1.35 }  // D#6
+        // Чистый, мягкий ночной перезвон (Am9: A4 - E5 - G5 - B5 - E6, без шума и биений)
+        const nightChime = [
+          { t: 0.00, f: 440.00, d: 1.05 },  // A4
+          { t: 0.08, f: 659.25, d: 1.10 },  // E5
+          { t: 0.16, f: 783.99, d: 1.15 },  // G5
+          { t: 0.24, f: 987.77, d: 1.25 },  // B5
+          { t: 0.33, f: 1318.51, d: 1.40 }  // E6
         ];
-        mysticNotes.forEach((n) => {
+        nightChime.forEach((n) => {
           const t0 = now + n.t;
           const osc = ctx.createOscillator();
-          const sub = ctx.createOscillator();
+          const shimmer = ctx.createOscillator();
           const g = ctx.createGain();
           const sg = ctx.createGain();
 
           osc.type = 'sine';
-          sub.type = 'sine';
+          shimmer.type = 'sine';
           osc.frequency.setValueAtTime(n.f, t0);
-          sub.frequency.setValueAtTime(n.f * 1.004, t0); // лёгкое мистическое биение (detune)
+          shimmer.frequency.setValueAtTime(n.f * 2, t0);
 
-          sg.gain.setValueAtTime(0.45, t0);
+          sg.gain.setValueAtTime(0.05, t0);
           g.gain.setValueAtTime(0.0001, t0);
-          g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.15, t0 + 0.03);
           g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
 
           osc.connect(g);
-          sub.connect(sg);
+          shimmer.connect(sg);
           sg.connect(g);
           g.connect(master);
 
           osc.start(t0);
-          sub.start(t0);
+          shimmer.start(t0);
           osc.stop(t0 + n.d + 0.04);
-          sub.stop(t0 + n.d + 0.04);
+          shimmer.stop(t0 + n.d + 0.04);
         });
 
         setTimeout(() => {
           try { if (activeMoonAudioCtx === ctx) activeMoonAudioCtx = null; ctx.close(); } catch (e) {}
-        }, 1850);
+        }, 1900);
       }
 
       if (moonEl) {
