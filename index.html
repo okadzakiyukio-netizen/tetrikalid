@@ -386,7 +386,7 @@
       will-change: transform, opacity;
     }
     @media (prefers-reduced-motion: reduce) {
-      *:not(.ny-flake):not(.ny-flake-inner):not(.ny-santa-sleigh):not(.ny-santa-sleigh-inner):not(.ny-snowman-group):not(.ny-snowman-hat):not(.ny-star):not(.ny-aurora):not(.ny-shooting-star):not(.ny-orn-halo):not(.ny-star-halo):not(.ny-moon):not(.ny-sun-sparkle), *::before, *::after {
+      *:not(.ny-flake):not(.ny-flake-inner):not(.ny-santa-sleigh):not(.ny-santa-sleigh-inner):not(.ny-snowman-group):not(.ny-snowman-hat):not(.ny-star):not(.ny-aurora):not(.ny-shooting-star):not(.ny-orn-halo):not(.ny-star-halo):not(.ny-moon):not(.ny-sun-sparkle):not(.ny-day-cloud):not(.ny-frost-crystal):not(.ny-sun):not(.ny-sun-wave), *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -1035,8 +1035,116 @@
         opacity: 0.42;
       }
     }
+    #ny-frost-corners .ny-frost-crystal {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nyFrostGlint 4.2s ease-in-out infinite alternate !important;
+    }
+    #ny-frost-corners .ny-frost-crystal:nth-child(2) {
+      animation-duration: 5.1s !important;
+      animation-delay: -1.8s !important;
+    }
+    #ny-frost-corners .ny-frost-crystal:nth-child(3) {
+      animation-duration: 3.7s !important;
+      animation-delay: -2.9s !important;
+    }
+    @keyframes nyFrostGlint {
+      0%   { opacity: 0.42; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
     @media (max-width: 639px) {
       #ny-frost-corners { display: none !important; }
+    }
+
+    /* === ДНЕВНОЕ ЗИМНЕЕ НЕБО (только в светлой новогодней теме: облачка, солнышко, солнечная волна) === */
+    #ny-day-sky {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    html.newyear-theme:not(.dark) #ny-day-sky {
+      display: block;
+    }
+    .ny-day-cloud {
+      position: absolute;
+      left: -220px;
+      pointer-events: none;
+      will-change: transform;
+      animation-name: nyCloudDrift;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .ny-day-cloud-1 { top: 82px;  width: 170px; opacity: 0.48; animation-duration: 58s !important; animation-delay: -14s !important; }
+    .ny-day-cloud-2 { top: 138px; width: 135px; opacity: 0.36; animation-duration: 74s !important; animation-delay: -41s !important; }
+    .ny-day-cloud-3 { top: 102px; width: 150px; opacity: 0.40; animation-duration: 66s !important; animation-delay: -26s !important; }
+    @keyframes nyCloudDrift {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(138vw, 0, 0); }
+    }
+    @media (max-width: 639px) {
+      #ny-day-sky { display: none !important; }
+    }
+
+    /* Тёплое зимнее солнышко в правом верхнем углу (дневная пара к ночному полумесяцу) */
+    #ny-sun {
+      display: none;
+      position: fixed;
+      top: 136px;
+      right: 17px;
+      width: 42px;
+      height: 42px;
+      z-index: 41;
+      pointer-events: auto;
+      cursor: pointer;
+      opacity: 0.94;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.72)) drop-shadow(0 0 18px rgba(253, 224, 71, 0.45));
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    html.newyear-theme:not(.dark) #ny-sun {
+      display: block;
+    }
+    #ny-sun,
+    #ny-sun:focus,
+    #ny-sun:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    #ny-sun:hover,
+    #ny-sun.is-beaming {
+      transform: scale(1.14) rotate(22deg);
+      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.95)) drop-shadow(0 0 28px rgba(253, 224, 71, 0.85));
+    }
+    @media (max-width: 1023px) {
+      #ny-sun { display: none !important; }
+    }
+
+    /* Тёплая золотистая солнечная волна-блик по верхнему небу при клике на солнце */
+    .ny-sun-wave {
+      position: absolute;
+      top: 56px;
+      right: -120px;
+      width: 48vw;
+      height: 220px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(254, 240, 138, 0.55) 0%, rgba(253, 224, 71, 0.24) 45%, transparent 72%);
+      filter: blur(18px);
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ny-sun-wave.is-sweeping {
+      visibility: visible;
+      will-change: transform, opacity;
+      animation: nySunWaveSweep 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards !important;
+    }
+    @keyframes nySunWaveSweep {
+      0%   { transform: translate3d(10vw, -10px, 0) scale(0.75); opacity: 0; }
+      20%  { opacity: 0.95; }
+      75%  { opacity: 0.65; }
+      100% { transform: translate3d(-108vw, 14px, 0) scale(1.25); opacity: 0; }
     }
 
     /* Солнечные блики-искринки на снегу и ёлках (только в светлой теме) */
@@ -14496,6 +14604,35 @@
   </script>
 
   <!-- Ночное зимнее небо (только в тёмной новогодней теме) -->
+  <!-- Дневное зимнее небо (только в светлой новогодней теме) -->
+  <div id="ny-day-sky" aria-hidden="true">
+    <svg class="ny-day-cloud ny-day-cloud-1" viewBox="0 0 180 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M36,54 C19,54 8,45 8,33 C8,22 17,14 29,14 C34,6 45,2 58,4 C68,0 84,2 94,11 C104,7 118,10 124,19 C139,19 152,28 152,39 C152,48 141,54 126,54 Z" fill="#ffffff" fill-opacity="0.88"/>
+      <path d="M26,54 C54,48 106,48 138,54 Z" fill="#dbeafe" fill-opacity="0.55"/>
+    </svg>
+    <svg class="ny-day-cloud ny-day-cloud-2" viewBox="0 0 180 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40,52 C24,52 14,44 14,34 C14,24 23,17 35,18 C42,9 56,6 70,10 C81,5 98,8 106,18 C119,17 132,25 132,36 C132,46 121,52 106,52 Z" fill="#ffffff" fill-opacity="0.84"/>
+    </svg>
+    <svg class="ny-day-cloud ny-day-cloud-3" viewBox="0 0 180 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32,53 C16,53 6,44 6,33 C6,22 16,14 28,15 C35,5 50,2 64,6 C76,2 92,6 100,16 C115,15 128,24 128,36 C128,46 116,53 100,53 Z" fill="#ffffff" fill-opacity="0.82"/>
+    </svg>
+    <div id="ny-sun-wave" class="ny-sun-wave"></div>
+  </div>
+  <svg id="ny-sun" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="Пустить солнечный блик">
+    <circle cx="24" cy="24" r="10.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.4"/>
+    <circle cx="21" cy="21" r="3.5" fill="#fef9c3" opacity="0.85"/>
+    <g stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round">
+      <line x1="24" y1="5" x2="24" y2="9"/>
+      <line x1="24" y1="39" x2="24" y2="43"/>
+      <line x1="5" y1="24" x2="9" y2="24"/>
+      <line x1="39" y1="24" x2="43" y2="24"/>
+      <line x1="10.6" y1="10.6" x2="13.5" y2="13.5"/>
+      <line x1="34.5" y1="34.5" x2="37.4" y2="37.4"/>
+      <line x1="37.4" y1="10.6" x2="34.5" y2="13.5"/>
+      <line x1="13.5" y1="34.5" x2="10.6" y2="37.4"/>
+    </g>
+  </svg>
+
   <div id="ny-night-sky" aria-hidden="true">
     <div class="ny-aurora"></div>
     <div id="ny-stars-layer"></div>
@@ -14639,7 +14776,7 @@
       <rect width="180" height="180" fill="url(#frMist1)"/>
       <g stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round">
         <!-- Деликатный кристалл 1 -->
-        <g transform="translate(26 26)">
+        <g class="ny-frost-crystal" transform="translate(26 26)">
           <line x1="-10" y1="0" x2="10" y2="0"/>
           <line x1="0" y1="-10" x2="0" y2="10"/>
           <line x1="-7" y1="-7" x2="7" y2="7"/>
@@ -14647,14 +14784,14 @@
           <circle cx="0" cy="0" r="2.2" fill="#ffffff" fill-opacity="0.85" stroke="none"/>
         </g>
         <!-- Деликатный кристалл 2 -->
-        <g transform="translate(64 18) scale(0.65)">
+        <g class="ny-frost-crystal" transform="translate(64 18) scale(0.65)">
           <line x1="-9" y1="0" x2="9" y2="0"/>
           <line x1="0" y1="-9" x2="0" y2="9"/>
           <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
           <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
         </g>
         <!-- Деликатный кристалл 3 -->
-        <g transform="translate(20 68) scale(0.55)">
+        <g class="ny-frost-crystal" transform="translate(20 68) scale(0.55)">
           <line x1="-9" y1="0" x2="9" y2="0"/>
           <line x1="0" y1="-9" x2="0" y2="9"/>
           <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
@@ -14676,20 +14813,20 @@
       </defs>
       <rect width="180" height="180" fill="url(#frMist2)"/>
       <g stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round">
-        <g transform="translate(26 26)">
+        <g class="ny-frost-crystal" transform="translate(26 26)">
           <line x1="-10" y1="0" x2="10" y2="0"/>
           <line x1="0" y1="-10" x2="0" y2="10"/>
           <line x1="-7" y1="-7" x2="7" y2="7"/>
           <line x1="7" y1="-7" x2="-7" y2="7"/>
           <circle cx="0" cy="0" r="2.2" fill="#ffffff" fill-opacity="0.85" stroke="none"/>
         </g>
-        <g transform="translate(64 18) scale(0.65)">
+        <g class="ny-frost-crystal" transform="translate(64 18) scale(0.65)">
           <line x1="-9" y1="0" x2="9" y2="0"/>
           <line x1="0" y1="-9" x2="0" y2="9"/>
           <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
           <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
         </g>
-        <g transform="translate(20 68) scale(0.55)">
+        <g class="ny-frost-crystal" transform="translate(20 68) scale(0.55)">
           <line x1="-9" y1="0" x2="9" y2="0"/>
           <line x1="0" y1="-9" x2="0" y2="9"/>
           <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
@@ -15103,6 +15240,44 @@
         const r = snowmanGroup.getBoundingClientRect();
         if (!r || r.width < 10 || r.height < 10) return false;
         return x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
+      }
+
+      const sunEl = document.getElementById('ny-sun');
+      const sunWaveEl = document.getElementById('ny-sun-wave');
+      let sunWaveBusy = false;
+      let sunWaveTimer = null;
+
+      function launchSunWave() {
+        if (sunWaveBusy || !sunWaveEl) return;
+        if (!isEnabled() || document.documentElement.classList.contains('dark')) return;
+        sunWaveBusy = true;
+        sunWaveEl.classList.remove('is-sweeping');
+        void sunWaveEl.offsetWidth;
+        sunWaveEl.classList.add('is-sweeping');
+        clearTimeout(sunWaveTimer);
+        sunWaveTimer = setTimeout(() => {
+          sunWaveEl.classList.remove('is-sweeping');
+          sunWaveBusy = false;
+        }, 1950);
+      }
+
+      if (sunEl) {
+        const triggerSun = (e) => {
+          if (e) {
+            e.stopPropagation();
+            if (e.detail > 0) sunEl.blur();
+          }
+          sunEl.classList.add('is-beaming');
+          setTimeout(() => sunEl.classList.remove('is-beaming'), 450);
+          launchSunWave();
+        };
+        sunEl.addEventListener('click', triggerSun);
+        sunEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerSun(e);
+          }
+        });
       }
 
       if (moonEl) {
