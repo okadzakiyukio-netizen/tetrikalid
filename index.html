@@ -1626,7 +1626,7 @@
 
     @media (max-width: 639px) {
       .ny-bulb:nth-child(even) { display: none; }
-      .ny-flake:nth-child(n+23) { display: none; }
+      .ny-flake:nth-child(n+43) { display: none; }
       html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
       html.newyear-theme article.searchable-block:nth-of-type(2n)::after { display: none; }
     }
@@ -15138,12 +15138,12 @@
         if (built) return;
         built = true;
         const frag = document.createDocumentFragment();
-        // 44 аккуратных мелких белых снежинок (на телефоне CSS оставляет 22) — чистый GPU-композитор
-        const count = 44;
+        // 84 аккуратных мелких белых снежинок (на телефоне CSS оставляет 42) — чистый GPU-композитор
+        const count = 84;
         for (let i = 0; i < count; i++) {
           const outer = document.createElement('span');
           outer.className = 'ny-flake';
-          outer.style.left = (((i * 2.27 + (i % 5) * 1.15) % 96) + 2).toFixed(1) + '%';
+          outer.style.left = (((i * 1.19 + (i % 7) * 0.85) % 96) + 2).toFixed(1) + '%';
           const fallDur = (13 + (i % 6) * 2.4).toFixed(1) + 's';
           const fallDelay = (-(i * 1.6)).toFixed(2) + 's';
           outer.style.setProperty('animation-duration', fallDur, 'important');
