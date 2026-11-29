@@ -559,6 +559,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     try { if (localStorage.getItem('tetrika_onb_theme_v1') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    try { if (localStorage.getItem('tetrika_onb_newyear_v1') === '1') document.documentElement.classList.add('newyear-theme'); } catch (e) {}
   </script>
 
   <style id="gpu-fx-styles">
@@ -791,6 +792,101 @@
     .dark .stage-nav-spy-active > span:first-child {
       background-color: #818cf8 !important;
       box-shadow: 0 0 0 2.5px rgba(129, 140, 248, 0.28);
+    }
+  
+    /* === НОВОГОДНЯЯ ТЕМА (❄️ переключатель в шапке) === */
+    html.newyear-theme body {
+      background-color: #f0f7ff !important;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(251, 191, 36, 0.12), transparent 34%),
+        radial-gradient(rgba(14, 116, 144, 0.08) 1px, transparent 1px) !important;
+      background-size: 100% 100%, 100% 100%, 24px 24px !important;
+    }
+    html.dark.newyear-theme body {
+      background-color: #061022 !important;
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.16), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(251, 191, 36, 0.10), transparent 34%),
+        radial-gradient(rgba(186, 230, 253, 0.10) 1px, transparent 1px) !important;
+      background-size: 100% 100%, 100% 100%, 26px 26px !important;
+    }
+    html.newyear-theme header {
+      border-bottom-color: rgba(125, 211, 252, 0.55) !important;
+      box-shadow: 0 4px 20px -10px rgba(14, 165, 233, 0.28) !important;
+    }
+    html.dark.newyear-theme header {
+      background-color: rgba(8, 20, 40, 0.88) !important;
+      border-bottom-color: rgba(56, 189, 248, 0.28) !important;
+    }
+    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r {
+      background-image: linear-gradient(110deg, #0f3d4c 0%, #1d4ed8 52%, #312e81 100%) !important;
+      box-shadow: 0 10px 26px -12px rgba(14, 116, 144, 0.55), inset 0 1px 0 rgba(254, 240, 138, 0.35) !important;
+    }
+    html.newyear-theme #btn-toggle-newyear {
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%) !important;
+      border-color: #38bdf8 !important;
+      color: #0284c7 !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22), 0 4px 12px -4px rgba(14, 165, 233, 0.45) !important;
+    }
+    html.dark.newyear-theme #btn-toggle-newyear {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.45) 0%, rgba(30, 64, 175, 0.50) 100%) !important;
+      border-color: rgba(56, 189, 248, 0.7) !important;
+      color: #bae6fd !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.20), 0 4px 14px -4px rgba(56, 189, 248, 0.45) !important;
+    }
+    #newyear-garland {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      z-index: 46;
+      pointer-events: none;
+      overflow: hidden;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+      border-top: 2px solid rgba(15, 118, 110, 0.38);
+    }
+    html.newyear-theme #newyear-garland {
+      display: flex;
+    }
+    .ny-bulb {
+      width: 6px;
+      height: 9px;
+      border-radius: 50% 50% 60% 60%;
+      margin-top: 1px;
+      opacity: 0.92;
+      animation: nyBulbGlow 3.2s ease-in-out infinite;
+    }
+    .ny-bulb:nth-child(4n+1) { background: #fbbf24; box-shadow: 0 2px 8px rgba(251, 191, 36, 0.85); animation-delay: 0s; }
+    .ny-bulb:nth-child(4n+2) { background: #38bdf8; box-shadow: 0 2px 8px rgba(56, 189, 248, 0.85); animation-delay: 0.8s; }
+    .ny-bulb:nth-child(4n+3) { background: #fb7185; box-shadow: 0 2px 8px rgba(251, 113, 133, 0.85); animation-delay: 1.6s; }
+    .ny-bulb:nth-child(4n)   { background: #34d399; box-shadow: 0 2px 8px rgba(52, 211, 153, 0.85); animation-delay: 2.4s; }
+    @keyframes nyBulbGlow {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    #newyear-snow-canvas {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 45;
+      pointer-events: none;
+    }
+    html.newyear-theme #newyear-snow-canvas {
+      display: block;
+    }
+    @media (max-width: 639px) {
+      .ny-bulb:nth-child(even) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ny-bulb { animation: none !important; }
+      #newyear-snow-canvas { display: none !important; }
     }
   </style>
 </head>
@@ -1582,7 +1678,7 @@
         </nav>
 
         <!-- Right Side Controls: Сверху Погода, ниже Рассвет/Закат, ниже Время (МСК и Местное) -->
-        <div class="flex items-center gap-2 relative">
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 relative max-w-full">
           <div class="relative">
           <!-- Инфоблок в стиле Linear (Погода + Рассвет/Закат + Капсула часов) -->
           <button id="weather-widget-btn" type="button" class="max-w-full px-3 py-1.5 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-slate-800/95 hover:border-indigo-300/80 dark:hover:border-indigo-500/50 hover:bg-white dark:hover:bg-slate-800 text-left transition shadow-sm flex flex-col gap-1" title="Кликните для деталей, обновления и смены города">
@@ -1681,6 +1777,9 @@
           </div>
           </div>
 
+          <button id="btn-toggle-newyear" type="button" aria-label="Новогодняя тема" aria-pressed="false" title="Новогодняя тема (вкл / выкл)" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sky-500 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:border-sky-300 dark:hover:border-sky-700 transition shadow-sm shrink-0">
+            <span class="text-sm leading-none">❄️</span>
+          </button>
           <button id="btn-open-reminders-modal" type="button" aria-label="Напоминания" title="Напоминания со звуковым уведомлением" class="relative inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-violet-50 dark:hover:bg-violet-950/50 hover:border-violet-300 dark:hover:border-violet-700 transition shadow-sm shrink-0">
             <span class="text-sm leading-none">🔔</span>
             <span id="reminders-count-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-black bg-rose-500 text-white flex items-center justify-center shadow-sm">0</span>
@@ -8679,6 +8778,7 @@
           'tetrika_call_notes_size_v1',
           'tetrika_onb_schedule_view_v1',
           'tetrika_onb_theme_v1',
+          'tetrika_onb_newyear_v1',
           'tetrika_onb_confetti_milestone_v1',
           'tetrika_onb_banner_compact_v1',
           'tetrika_onb_daily_goal_v1',
@@ -13006,6 +13106,7 @@
             { cat: 'Вкладка', icon: '🎯', title: 'План на месяц и KPI', sub: 'Выполнение, МВУ, РЕФ', run: () => document.querySelector('#main-tabs-nav .script-tab[data-tab="plan"]')?.click() },
             { cat: 'Вкладка', icon: '📅', title: 'График смен и Зарплата', sub: 'Календарь и доход', run: () => document.querySelector('#main-tabs-nav .script-tab[data-tab="schedule"]')?.click() },
             { cat: 'Действие', icon: '🌓', title: 'Сменить тему (Светлая / Тёмная)', sub: 'Оформление', run: () => document.getElementById('btn-theme-desktop')?.click() },
+            { cat: 'Действие', icon: '❄️', title: 'Новогодняя тема (вкл / выкл)', sub: 'Снег, гирлянда и зимний стиль', run: () => document.getElementById('btn-toggle-newyear')?.click() },
             { cat: 'Действие', icon: '☁️', title: 'Облачная синхронизация', sub: 'Открыть Supabase', run: () => document.getElementById('btn-open-cloud-modal')?.click() },
             { cat: 'Действие', icon: '📚', title: 'Шпаргалка: Школьные предметы, МВУ и оборудование', sub: '1–4, 5–9, 10–11 классы', run: () => window.openCheatsheetModal && window.openCheatsheetModal('all') },
             { cat: 'Действие', icon: '🕔', title: 'Калькулятор часовых поясов (±МСК)', sub: 'Пересчёт времени клиента', run: () => document.querySelector('.btn-calc-tz-trigger')?.click() },
@@ -13582,6 +13683,142 @@
       if (closeBtn) {
         closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
       }
+    })();
+  </script>
+
+  <!-- Новогодняя гирлянда и мягкий GPU-снегопад -->
+  <div id="newyear-garland" aria-hidden="true">
+    <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+    <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+    <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+    <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+    <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+  </div>
+  <canvas id="newyear-snow-canvas" aria-hidden="true"></canvas>
+
+  <script id="newyear-theme-script">
+    (function initNewYearTheme() {
+      const NY_KEY = 'tetrika_onb_newyear_v1';
+      const btn = document.getElementById('btn-toggle-newyear');
+      const canvas = document.getElementById('newyear-snow-canvas');
+      if (!btn || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      let rafId = null;
+      let flakes = [];
+      let w = 0;
+      let h = 0;
+
+      const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isEnabled = () => document.documentElement.classList.contains('newyear-theme');
+
+      function syncBtnAria() {
+        const on = isEnabled();
+        btn.setAttribute('aria-pressed', String(on));
+        btn.title = on ? 'Выключить новогоднюю тему' : 'Включить новогоднюю тему';
+      }
+
+      function resizeSnow() {
+        const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initFlakes() {
+        const count = w < 640 ? 28 : 52;
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.2 + Math.random() * 2.4,
+          vy: 0.45 + Math.random() * 0.95,
+          vx: (Math.random() - 0.5) * 0.35,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.5
+        }));
+      }
+
+      function stopSnow() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (ctx) ctx.clearRect(0, 0, w, h);
+      }
+
+      function tickSnow() {
+        if (!isEnabled() || document.hidden || prefersReduced()) {
+          stopSnow();
+          return;
+        }
+        if (!ctx) return;
+        ctx.clearRect(0, 0, w, h);
+        const dark = document.documentElement.classList.contains('dark');
+        const colorRgb = dark ? '224, 242, 254' : '125, 211, 252';
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.phase += 0.015;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.phase) * 0.32;
+          if (f.y > h + 6) {
+            f.y = -6;
+            f.x = Math.random() * w;
+          }
+          if (f.x > w + 6) f.x = -6;
+          else if (f.x < -6) f.x = w + 6;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + colorRgb + ', ' + f.alpha.toFixed(2) + ')';
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(tickSnow);
+      }
+
+      function startSnowIfNeeded() {
+        if (!isEnabled() || document.hidden || prefersReduced()) {
+          stopSnow();
+          return;
+        }
+        resizeSnow();
+        if (!flakes.length) initFlakes();
+        if (!rafId) rafId = requestAnimationFrame(tickSnow);
+      }
+
+      btn.addEventListener('click', () => {
+        const next = !isEnabled();
+        document.documentElement.classList.toggle('newyear-theme', next);
+        try { localStorage.setItem(NY_KEY, next ? '1' : '0'); } catch (e) {}
+        syncBtnAria();
+        if (next) {
+          startSnowIfNeeded();
+          if (typeof showToast === 'function') showToast('❄️ Новогодняя тема включена');
+        } else {
+          stopSnow();
+          if (typeof showToast === 'function') showToast('Новогодняя тема выключена');
+        }
+      });
+
+      let nyResizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (!isEnabled()) return;
+        clearTimeout(nyResizeTimer);
+        nyResizeTimer = setTimeout(() => {
+          resizeSnow();
+          initFlakes();
+        }, 150);
+      }, { passive: true });
+      window.addEventListener('storage', (e) => {
+        if (e.key !== NY_KEY && e.key !== null) return;
+        const next = localStorage.getItem(NY_KEY) === '1';
+        document.documentElement.classList.toggle('newyear-theme', next);
+        syncBtnAria();
+        startSnowIfNeeded();
+      });
+      document.addEventListener('visibilitychange', startSnowIfNeeded);
+
+      syncBtnAria();
+      startSnowIfNeeded();
     })();
   </script>
 </body>
