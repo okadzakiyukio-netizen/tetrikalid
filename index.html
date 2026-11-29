@@ -975,10 +975,13 @@
     }
 
     html.dark.newyear-theme #header-brand-logo::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23bae6fd' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%23334155' stop-opacity='0.78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,16 C8,7 22,2 38,6 C50,9 58,1 76,5 C90,8 100,11 108,16 C100,17 90,15 76,16 C60,17 44,15 28,16 C16,17 8,17 2,16 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f0f9ff' stop-opacity='0.95'/%3E%3Cstop offset='65%25' stop-color='%23bae6fd' stop-opacity='0.90'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,16 C8,7 22,2 38,6 C50,9 58,1 76,5 C90,8 100,11 108,16 C100,17 90,15 76,16 C60,17 44,15 28,16 C16,17 8,17 2,16 Z' fill='url(%23g)'/%3E%3Cpath d='M6,13 C13,6 24,3 38,6 C50,9 58,2 76,5 C88,8 97,10 104,14' fill='none' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
       filter: drop-shadow(0 2px 4px rgba(56, 189, 248, 0.25));
     }
 
+    html.newyear-theme #left-sidebar {
+      padding-top: 8px;
+    }
     /* Объёмные аккуратные сугробики на уголках карточек, баннеров и окон (без растягивания и без резкого белого в тёмной теме) */
     html.newyear-theme article.searchable-block,
     html.newyear-theme #left-sidebar > div,
@@ -997,10 +1000,10 @@
     html.newyear-theme #weather-popover::before {
       content: '';
       position: absolute;
-      top: -9px;
+      top: -7px;
       left: 18px;
-      width: 96px;
-      height: 16px;
+      width: 92px;
+      height: 14px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23dbeafe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,16 C8,7 22,2 38,6 C50,9 58,1 76,5 C90,8 100,11 108,16 C100,17 90,15 76,16 C60,17 44,15 28,16 C16,17 8,17 2,16 Z' fill='url(%23g)'/%3E%3C/svg%3E") no-repeat left bottom / contain;
       filter: drop-shadow(0 2px 3px rgba(14, 116, 144, 0.16));
       pointer-events: none;
@@ -1013,7 +1016,7 @@
     html.dark.newyear-theme #cloud-modal > div::before,
     html.dark.newyear-theme #reminders-modal > div::before,
     html.dark.newyear-theme #weather-popover::before {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23bae6fd' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%23334155' stop-opacity='0.78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,16 C8,7 22,2 38,6 C50,9 58,1 76,5 C90,8 100,11 108,16 C100,17 90,15 76,16 C60,17 44,15 28,16 C16,17 8,17 2,16 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f0f9ff' stop-opacity='0.95'/%3E%3Cstop offset='65%25' stop-color='%23bae6fd' stop-opacity='0.90'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,16 C8,7 22,2 38,6 C50,9 58,1 76,5 C90,8 100,11 108,16 C100,17 90,15 76,16 C60,17 44,15 28,16 C16,17 8,17 2,16 Z' fill='url(%23g)'/%3E%3Cpath d='M6,13 C13,6 24,3 38,6 C50,9 58,2 76,5 C88,8 97,10 104,14' fill='none' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
       filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.25));
     }
     /* Вторая небольшая шапочка справа на широких баннерах скриптов */
@@ -1030,7 +1033,7 @@
       z-index: 4;
     }
     html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23bae6fd' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%23334155' stop-opacity='0.78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,16 C8,7 22,2 38,6 C50,9 58,1 76,5 C90,8 100,11 108,16 C100,17 90,15 76,16 C60,17 44,15 28,16 C16,17 8,17 2,16 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f0f9ff' stop-opacity='0.95'/%3E%3Cstop offset='65%25' stop-color='%23bae6fd' stop-opacity='0.90'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,16 C8,7 22,2 38,6 C50,9 58,1 76,5 C90,8 100,11 108,16 C100,17 90,15 76,16 C60,17 44,15 28,16 C16,17 8,17 2,16 Z' fill='url(%23g)'/%3E%3Cpath d='M6,13 C13,6 24,3 38,6 C50,9 58,2 76,5 C88,8 97,10 104,14' fill='none' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
     }
 
     @media (max-width: 639px) {
@@ -5772,6 +5775,7 @@
         return c === '-' || c === '−';
       }
 
+      let trackerVisibleDaysLimit = 3;
       function renderTrackerAll() {
         if (typeof renderWeeklyRecordsChart === 'function') renderWeeklyRecordsChart();
         const todayStr = getTodayDateStr();
@@ -5890,10 +5894,13 @@
           byDateMap.get(r.date).push(r);
         }
         const groupedDates = Array.from(byDateMap.keys()).sort().reverse();
+        const isSearchingTracker = Boolean(trackerSearchEl && trackerSearchEl.value.trim());
+        const visibleDates = isSearchingTracker ? groupedDates : groupedDates.slice(0, trackerVisibleDaysLimit);
+        const hiddenDaysCount = groupedDates.length - visibleDates.length;
         const tableFrag = document.createDocumentFragment();
         let rowCounter = 1;
 
-        groupedDates.forEach((dateKey) => {
+        visibleDates.forEach((dateKey) => {
           const dayItems = byDateMap.get(dateKey) || [];
           const dayLeadsCount = dayItems.filter((r) => !isExcludedLeadRecord(r)).length;
           const daySubjectsTotal = dayItems.reduce((acc, r) => acc + (Number(r.qty) || 1), 0);
@@ -5978,7 +5985,28 @@
             tableFrag.appendChild(tr);
           });
         });
+
+        if (hiddenDaysCount > 0) {
+          const hiddenRecsCount = groupedDates.slice(visibleDates.length).reduce((s, d) => s + (byDateMap.get(d) || []).length, 0);
+          const moreTr = document.createElement('tr');
+          moreTr.innerHTML =
+            '<td colspan="9" class="py-3 px-4 text-center bg-slate-50/70 dark:bg-slate-800/30">' +
+              '<div class="flex flex-wrap items-center justify-center gap-2">' +
+                '<button type="button" data-tracker-load-more="5" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">Показать ещё (+5 дней)</button>' +
+                '<button type="button" data-tracker-load-more="all" class="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">Показать все (ещё ' + hiddenDaysCount + ' дн. / ' + hiddenRecsCount + ' зап.)</button>' +
+              '</div>' +
+            '</td>';
+          tableFrag.appendChild(moreTr);
+        }
         tbody.appendChild(tableFrag);
+
+        tbody.querySelectorAll('[data-tracker-load-more]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const step = btn.getAttribute('data-tracker-load-more');
+            trackerVisibleDaysLimit = step === 'all' ? 9999 : (trackerVisibleDaysLimit + (parseInt(step, 10) || 5));
+            renderTrackerAll();
+          });
+        });
 
         tbody.querySelectorAll('[data-copy-phone]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -6034,6 +6062,7 @@
 
       document.querySelectorAll('.period-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
+          trackerVisibleDaysLimit = 3;
           activePeriod = btn.getAttribute('data-period');
           if (filterDateFromEl) filterDateFromEl.value = '';
           if (filterDateToEl) filterDateToEl.value = '';
@@ -6061,6 +6090,7 @@
 
       const btnResetPeriodEl = document.getElementById('btn-reset-period');
       if (btnResetPeriodEl) btnResetPeriodEl.addEventListener('click', () => {
+        trackerVisibleDaysLimit = 3;
         activePeriod = 'all';
         filterDateFromEl.value = '';
         filterDateToEl.value = '';
