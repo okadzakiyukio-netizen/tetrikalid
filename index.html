@@ -386,7 +386,7 @@
       will-change: transform, opacity;
     }
     @media (prefers-reduced-motion: reduce) {
-      *:not(.ny-flake):not(.ny-flake-inner):not(.ny-santa-sleigh):not(.ny-santa-sleigh-inner):not(.ny-snowman-group):not(.ny-snowman-hat), *::before, *::after {
+      *:not(.ny-flake):not(.ny-flake-inner):not(.ny-santa-sleigh):not(.ny-santa-sleigh-inner):not(.ny-snowman-group):not(.ny-snowman-hat):not(.ny-star):not(.ny-aurora):not(.ny-shooting-star):not(.ny-orn-halo):not(.ny-star-halo):not(.ny-moon), *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -1108,6 +1108,11 @@
     html:not(.newyear-theme) #ny-snowman-bubble {
       display: none !important;
     }
+    #ny-snowman-bubble.is-right-side {
+      left: auto;
+      right: 24px;
+      bottom: 138px;
+    }
     #ny-snowman-bubble.is-visible {
       opacity: 1;
       transform: translateY(0) scale(1);
@@ -1118,6 +1123,11 @@
         bottom: 92px;
         font-size: 11px;
       }
+      #ny-snowman-bubble.is-right-side {
+        left: auto;
+        right: 18px;
+        bottom: 96px;
+      }
     }
     @media (max-width: 639px) {
       #ny-snowman-bubble {
@@ -1125,30 +1135,30 @@
       }
     }
 
-    /* === ТОЛЬКО ДЕЛИКАТНЫЕ СТЕКЛЯННЫЕ СОСУЛЬКИ (без белых сугробов и полос) === */
+    /* === ПЛАВНЫЕ ХРУСТАЛЬНЫЕ СОСУЛЬКИ-КАПЛИ (без острых зубцов и сугробов) === */
     html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
     html.newyear-theme article.searchable-block:nth-of-type(2n)::after {
       content: '';
       position: absolute;
-      top: -1px;
+      top: 0;
       right: 26px;
-      width: 66px;
-      height: 15px;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%2016%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27il2%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.96%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23e0f2fe%27%20stop-opacity%3D%270.88%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%237dd3fc%27%20stop-opacity%3D%270.45%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M0%2C0%20L72%2C0%20L72%2C2%20L60%2C2%20L58%2C9%20L56%2C2%20L38%2C2%20L35%2C14%20L32%2C2%20L16%2C2%20L14%2C10%20L12%2C2%20L0%2C2%20Z%27%20fill%3D%27url%28%23il2%29%27%2F%3E%0A%3C%2Fsvg%3E") no-repeat right top / contain;
-      filter: drop-shadow(0 1.5px 2.5px rgba(14, 165, 233, 0.22));
+      width: 74px;
+      height: 22px;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2096%2028%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27igL%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.95%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2745%25%27%20stop-color%3D%27%23bae6fd%27%20stop-opacity%3D%270.82%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.45%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M4%2C2%20C10%2C1%2014%2C3%2017%2C12%20C18%2C16%2020%2C16%2021%2C12%20C24%2C4%2028%2C2%2035%2C2%20C41%2C2%2044%2C5%2047%2C20%20C48%2C25%2050%2C25%2051%2C20%20C54%2C6%2058%2C3%2064%2C3%20C69%2C3%2072%2C5%2074%2C14%20C75%2C18%2077%2C18%2078%2C14%20C80%2C6%2084%2C2%2092%2C2%20C94%2C2%2094%2C0%2091%2C0%20L5%2C0%20C2%2C0%202%2C2%204%2C2%20Z%27%20fill%3D%27url%28%23igL%29%27%2F%3E%0A%20%20%3Cpath%20d%3D%27M48.5%2C5%20C48.2%2C11%2048.2%2C16%2048.8%2C20%20M18.5%2C5%20C18.3%2C8%2018.4%2C10%2018.8%2C12%20M75.5%2C5%20C75.4%2C9%2075.5%2C11%2075.8%2C14%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.1%27%20stroke-opacity%3D%270.9%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%2F%3E%0A%3C%2Fsvg%3E") no-repeat right top / contain;
+      filter: drop-shadow(0 2px 3px rgba(14, 165, 233, 0.24));
       pointer-events: none;
       z-index: 6;
     }
     html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after {
-      top: -1px;
+      top: 0;
       right: 126px;
-      width: 72px;
-      height: 16px;
+      width: 82px;
+      height: 24px;
     }
     html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
     html.dark.newyear-theme article.searchable-block:nth-of-type(2n)::after {
-      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%2016%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27id2%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f0f9ff%27%20stop-opacity%3D%270.92%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23bae6fd%27%20stop-opacity%3D%270.72%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.28%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M0%2C0%20L72%2C0%20L72%2C2%20L60%2C2%20L58%2C9%20L56%2C2%20L38%2C2%20L35%2C14%20L32%2C2%20L16%2C2%20L14%2C10%20L12%2C2%20L0%2C2%20Z%27%20fill%3D%27url%28%23id2%29%27%2F%3E%0A%3C%2Fsvg%3E");
-      filter: drop-shadow(0 2px 5px rgba(56, 189, 248, 0.42));
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2096%2028%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27igD%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f0f9ff%27%20stop-opacity%3D%270.92%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2748%25%27%20stop-color%3D%27%237dd3fc%27%20stop-opacity%3D%270.72%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.28%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M4%2C2%20C10%2C1%2014%2C3%2017%2C12%20C18%2C16%2020%2C16%2021%2C12%20C24%2C4%2028%2C2%2035%2C2%20C41%2C2%2044%2C5%2047%2C20%20C48%2C25%2050%2C25%2051%2C20%20C54%2C6%2058%2C3%2064%2C3%20C69%2C3%2072%2C5%2074%2C14%20C75%2C18%2077%2C18%2078%2C14%20C80%2C6%2084%2C2%2092%2C2%20C94%2C2%2094%2C0%2091%2C0%20L5%2C0%20C2%2C0%202%2C2%204%2C2%20Z%27%20fill%3D%27url%28%23igD%29%27%2F%3E%0A%20%20%3Cpath%20d%3D%27M48.5%2C5%20C48.2%2C11%2048.2%2C16%2048.8%2C20%20M18.5%2C5%20C18.3%2C8%2018.4%2C10%2018.8%2C12%20M75.5%2C5%20C75.4%2C9%2075.5%2C11%2075.8%2C14%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.1%27%20stroke-opacity%3D%270.92%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%2F%3E%0A%3C%2Fsvg%3E");
+      filter: drop-shadow(0 2px 6px rgba(56, 189, 248, 0.45));
     }
 
 
@@ -1196,10 +1206,134 @@
     html.dark #newyear-bg-scene .ny-star-halo {
       opacity: 0.92;
       filter: blur(11px);
+      animation: nyOrnBreathe 5.4s ease-in-out infinite alternate !important;
     }
     html.dark #newyear-bg-scene .ny-orn-halo {
       opacity: 0.88;
       filter: blur(5.5px);
+      animation: nyOrnBreathe 4.6s ease-in-out infinite alternate !important;
+    }
+    html.dark #newyear-bg-scene .ny-orn-halo:nth-of-type(even) {
+      animation-duration: 6.1s !important;
+      animation-delay: -2.1s !important;
+    }
+    html.dark #newyear-bg-scene .ny-orn-halo:nth-of-type(3n) {
+      animation-duration: 5.2s !important;
+      animation-delay: -3.4s !important;
+    }
+    @keyframes nyOrnBreathe {
+      0%   { opacity: 0.56; }
+      100% { opacity: 0.98; }
+    }
+
+    /* === НОЧНОЕ ЗИМНЕЕ НЕБО (только в тёмной новогодней теме: звёзды, северное сияние, луна, падающая звезда) === */
+    #ny-night-sky {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    html.dark.newyear-theme #ny-night-sky {
+      display: block;
+    }
+    /* Лёгкое северное сияние по верхнему краю неба */
+    .ny-aurora {
+      position: absolute;
+      top: -40px;
+      left: -10%;
+      width: 120%;
+      height: 280px;
+      background:
+        radial-gradient(ellipse 46% 62% at 24% 28%, rgba(16, 185, 129, 0.16), transparent 72%),
+        radial-gradient(ellipse 42% 58% at 54% 20%, rgba(56, 189, 248, 0.14), transparent 74%),
+        radial-gradient(ellipse 44% 58% at 80% 30%, rgba(168, 85, 247, 0.14), transparent 72%);
+      opacity: 0.72;
+      will-change: transform, opacity;
+      animation: nyAuroraDrift 18s ease-in-out infinite alternate !important;
+    }
+    @keyframes nyAuroraDrift {
+      0%   { transform: translate3d(-2.5%, 0, 0) scaleY(1); opacity: 0.58; }
+      50%  { transform: translate3d(1.5%, 8px, 0) scaleY(1.06); opacity: 0.85; }
+      100% { transform: translate3d(3%, -4px, 0) scaleY(0.96); opacity: 0.64; }
+    }
+    /* Мерцающие звёзды с плавным дыханием */
+    .ny-star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #f8fafc;
+      box-shadow: 0 0 6px 1px rgba(186, 230, 253, 0.65);
+      will-change: opacity, transform;
+      animation-name: nyStarBreathe;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+    .ny-star.ny-star-warm {
+      background: #fef9c3;
+      box-shadow: 0 0 6px 1px rgba(253, 224, 71, 0.65);
+    }
+    @keyframes nyStarBreathe {
+      0%   { opacity: 0.14; transform: scale(0.82); }
+      100% { opacity: 0.92; transform: scale(1.12); }
+    }
+    /* Золотой полумесяц в правом верхнем углу ночного неба */
+    .ny-moon {
+      position: absolute;
+      top: 126px;
+      right: 26px;
+      width: 38px;
+      height: 38px;
+      opacity: 0.90;
+      filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.75)) drop-shadow(0 0 18px rgba(250, 204, 21, 0.45));
+      transition: transform 0.28s ease, filter 0.28s ease;
+    }
+    .ny-moon.is-pulsing {
+      transform: scale(1.18) rotate(-8deg);
+      filter: drop-shadow(0 0 14px rgba(254, 240, 138, 0.98)) drop-shadow(0 0 28px rgba(250, 204, 21, 0.8));
+    }
+    @media (max-width: 1279px) {
+      .ny-moon { display: none; }
+    }
+    /* Редкая падающая звезда (раз в ~60 сек или при клике на луну) */
+    .ny-shooting-star {
+      position: absolute;
+      top: 9vh;
+      right: 14vw;
+      width: 120px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, rgba(186, 230, 253, 0.72) 68%, #ffffff 100%);
+      box-shadow: 0 0 8px rgba(186, 230, 253, 0.85);
+      visibility: hidden;
+      opacity: 0;
+      transform: rotate(-24deg);
+      pointer-events: none;
+    }
+    .ny-shooting-star::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -1.5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px 2px rgba(254, 240, 138, 0.95);
+    }
+    .ny-shooting-star.is-streaking {
+      visibility: visible;
+      will-change: transform, opacity;
+      animation-name: nyMeteorStreak;
+      animation-timing-function: cubic-bezier(0.16, 0.6, 0.3, 1);
+      animation-fill-mode: forwards;
+    }
+    @keyframes nyMeteorStreak {
+      0%   { transform: translate3d(0, 0, 0) rotate(-24deg) scaleX(0.45); opacity: 0; }
+      14%  { opacity: 0.95; }
+      80%  { opacity: 0.75; }
+      100% { transform: translate3d(-46vw, 21vw, 0) rotate(-24deg) scaleX(1.1); opacity: 0; }
     }
     html.dark #newyear-bg-scene .ny-star-glow {
       fill: #ffffff;
@@ -14360,6 +14494,18 @@
     })();
   </script>
 
+  <!-- Ночное зимнее небо (только в тёмной новогодней теме) -->
+  <div id="ny-night-sky" aria-hidden="true">
+    <div class="ny-aurora"></div>
+    <div id="ny-stars-layer"></div>
+    <div id="ny-shooting-star" class="ny-shooting-star"></div>
+    <svg id="ny-moon" class="ny-moon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28.5,7.2 C21.8,7.8 16.5,13.4 16.5,20.3 C16.5,27.6 22.4,33.5 29.7,33.5 C32.3,33.5 34.7,32.7 36.7,31.4 C34.1,35.4 29.5,38 24.3,38 C16.1,38 9.5,31.4 9.5,23.2 C9.5,15.0 16.1,8.4 24.3,8.4 C25.8,8.4 27.2,8.6 28.5,7.2 Z" fill="#fef08a"/>
+      <circle cx="14.5" cy="11.5" r="1.2" fill="#ffffff" opacity="0.85"/>
+      <circle cx="33.5" cy="14.5" r="1" fill="#fef9c3" opacity="0.8"/>
+    </svg>
+  </div>
+
   <!-- Уютный новогодний фон: снеговик, ёлочки и подарки по нижним углам -->
   <div id="newyear-bg-scene" aria-hidden="true">
     <!-- Левый угол: ёлочка, снеговик в красном шарфе и подарки -->
@@ -14666,11 +14812,78 @@
         layer.appendChild(frag);
       }
 
+      let starsBuilt = false;
+      function buildNightStars() {
+        if (starsBuilt) return;
+        const starsLayer = document.getElementById('ny-stars-layer');
+        if (!starsLayer) return;
+        starsBuilt = true;
+        const frag = document.createDocumentFragment();
+        // 24 крошечные звёздочки по верхним и боковым краям ночного неба
+        const coords = [
+          [4,10],[11,16],[18,9],[26,14],[34,8],[44,12],[56,9],[66,15],[75,8],[84,13],[92,10],[96,20],
+          [3,26],[7,40],[5,56],[9,68],[2,76],[95,34],[91,48],[96,60],[93,72],[14,28],[86,25],[79,19]
+        ];
+        coords.forEach(([x, y], idx) => {
+          const st = document.createElement('span');
+          st.className = 'ny-star' + (idx % 4 === 0 ? ' ny-star-warm' : '');
+          const sz = (1.6 + (idx % 3) * 0.75).toFixed(1) + 'px';
+          st.style.width = sz;
+          st.style.height = sz;
+          st.style.left = x + '%';
+          st.style.top = y + '%';
+          st.style.setProperty('animation-duration', (4.2 + (idx % 5) * 0.75).toFixed(2) + 's', 'important');
+          st.style.setProperty('animation-delay', (-(idx * 0.65)).toFixed(2) + 's', 'important');
+          frag.appendChild(st);
+        });
+        starsLayer.appendChild(frag);
+      }
+
+      const shootingStarEl = document.getElementById('ny-shooting-star');
+      const moonEl = document.getElementById('ny-moon');
+      let meteorBusy = false;
+      let meteorClearTimer = null;
+
+      function launchShootingStar() {
+        if (meteorBusy || !shootingStarEl) return;
+        if (!isEnabled() || !document.documentElement.classList.contains('dark')) return;
+        meteorBusy = true;
+        shootingStarEl.classList.remove('is-streaking');
+        // Лёгкая вариация точки старта по верхнему правому небу
+        shootingStarEl.style.top = (7 + Math.random() * 11).toFixed(1) + 'vh';
+        shootingStarEl.style.right = (10 + Math.random() * 18).toFixed(1) + 'vw';
+        void shootingStarEl.offsetWidth;
+        shootingStarEl.style.setProperty('animation-duration', '1.35s', 'important');
+        shootingStarEl.classList.add('is-streaking');
+        clearTimeout(meteorClearTimer);
+        meteorClearTimer = setTimeout(() => {
+          shootingStarEl.classList.remove('is-streaking');
+          meteorBusy = false;
+        }, 1450);
+      }
+
+      // Автоматическая редкая падающая звезда раз в ~60 секунд в тёмной новогодней теме
+      setInterval(() => {
+        if (!document.hidden && isEnabled() && document.documentElement.classList.contains('dark')) {
+          launchShootingStar();
+        }
+      }, 60000);
+
+      function isPointOnMoon(x, y) {
+        if (!moonEl || !isEnabled() || !document.documentElement.classList.contains('dark')) return false;
+        const r = moonEl.getBoundingClientRect();
+        if (!r || r.width < 10 || r.height < 10) return false;
+        return x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
+      }
+
       function syncNewYearUI() {
         const on = isEnabled();
         btn.setAttribute('aria-pressed', String(on));
         btn.title = on ? 'Выключить новогоднюю тему' : 'Включить новогоднюю тему';
-        if (on) buildGpuFlakes();
+        if (on) {
+          buildGpuFlakes();
+          buildNightStars();
+        }
       }
 
       btn.addEventListener('click', (e) => {
@@ -14823,53 +15036,31 @@
         } catch (e) { return; }
         const now = ctx.currentTime + 0.015;
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.16, now);
+        master.gain.setValueAtTime(0.14, now);
         master.connect(ctx.destination);
 
-        // 1. Короткий хруст снега (55ms)
-        const crunchLen = Math.floor(ctx.sampleRate * 0.055);
-        const crunchBuf = ctx.createBuffer(1, crunchLen, ctx.sampleRate);
-        const cd = crunchBuf.getChannelData(0);
-        for (let i = 0; i < crunchLen; i++) {
-          const env = Math.sin((i / crunchLen) * Math.PI);
-          cd[i] = (Math.random() * 2 - 1) * env * 0.65;
-        }
-        const nSrc = ctx.createBufferSource();
-        nSrc.buffer = crunchBuf;
-        const bp = ctx.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(2400, now);
-        bp.Q.setValueAtTime(1.6, now);
-        const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.22, now);
-        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-        nSrc.connect(bp);
-        bp.connect(ng);
-        ng.connect(master);
-        nSrc.start(now);
-
-        // 2. Игривый прыгающий деревянный «поп» ксилофона (G5 -> B5 -> D6)
-        const notes = [
-          { t: 0.03, f: 784.0,  d: 0.13 },
-          { t: 0.10, f: 987.8,  d: 0.14 },
-          { t: 0.17, f: 1174.7, d: 0.22 }
+        // Чистый хрустальный перезвон арфы (C6 -> E6 -> G6 -> C7, без шума и резкости)
+        const chord = [
+          { t: 0.00, f: 1046.5, d: 0.36 },
+          { t: 0.05, f: 1318.5, d: 0.38 },
+          { t: 0.10, f: 1568.0, d: 0.42 },
+          { t: 0.16, f: 2093.0, d: 0.48 }
         ];
-        notes.forEach((n) => {
+        chord.forEach((n) => {
           const t0 = now + n.t;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(n.f * 0.96, t0);
-          osc.frequency.exponentialRampToValueAtTime(n.f, t0 + 0.025);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(n.f, t0);
           g.gain.setValueAtTime(0.0001, t0);
-          g.gain.exponentialRampToValueAtTime(0.28, t0 + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.014);
           g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
           osc.connect(g);
           g.connect(master);
           osc.start(t0);
-          osc.stop(t0 + n.d + 0.02);
+          osc.stop(t0 + n.d + 0.03);
         });
-        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 750);
+        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 850);
       }
 
       function triggerSnowmanHop() {
@@ -14880,6 +15071,9 @@
         snowmanGroup.classList.add('is-hopping');
         playSnowmanChime();
         if (snowmanBubble) {
+          const sb = document.getElementById('left-sidebar');
+          const hasSidebar = !!(sb && !sb.classList.contains('hidden'));
+          snowmanBubble.classList.toggle('is-right-side', hasSidebar);
           snowmanBubble.textContent = snowmanWishes[snowmanWishIdx % snowmanWishes.length];
           snowmanWishIdx += 1;
           snowmanBubble.classList.add('is-visible');
@@ -14907,12 +15101,18 @@
           if (e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"]')) return;
           if (isPointOnSnowman(e.clientX, e.clientY)) {
             triggerSnowmanHop();
+          } else if (isPointOnMoon(e.clientX, e.clientY)) {
+            if (moonEl) {
+              moonEl.classList.add('is-pulsing');
+              setTimeout(() => moonEl.classList.remove('is-pulsing'), 420);
+            }
+            launchShootingStar();
           }
         });
         document.addEventListener('mousemove', (e) => {
           if (!isEnabled()) return;
           const overCard = e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"]');
-          if (!overCard && isPointOnSnowman(e.clientX, e.clientY)) {
+          if (!overCard && (isPointOnSnowman(e.clientX, e.clientY) || isPointOnMoon(e.clientX, e.clientY))) {
             document.body.style.cursor = 'pointer';
           } else if (document.body.style.cursor === 'pointer') {
             document.body.style.cursor = '';
