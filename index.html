@@ -386,7 +386,7 @@
       will-change: transform, opacity;
     }
     @media (prefers-reduced-motion: reduce) {
-      *:not(.ny-flake):not(.ny-flake-inner), *::before, *::after {
+      *:not(.ny-flake):not(.ny-flake-inner):not(.ny-santa-sleigh):not(.ny-santa-sleigh-inner), *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -1087,7 +1087,110 @@
     }
     html.dark #newyear-bg-scene .ny-corner-left,
     html.dark #newyear-bg-scene .ny-corner-right {
-      opacity: 0.48;
+      opacity: 0.58;
+    }
+    /* Тёплое свечение игрушек и звёзд на ёлках в тёмной теме */
+    html.dark #newyear-bg-scene .ny-orn-red {
+      fill: #ff6b6b;
+      filter: drop-shadow(0 0 3.5px rgba(248, 113, 113, 0.95)) drop-shadow(0 0 8px rgba(239, 68, 68, 0.78));
+    }
+    html.dark #newyear-bg-scene .ny-orn-gold {
+      fill: #fde047;
+      filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.98)) drop-shadow(0 0 9px rgba(251, 191, 36, 0.82));
+    }
+    html.dark #newyear-bg-scene .ny-orn-blue {
+      fill: #7dd3fc;
+      filter: drop-shadow(0 0 3.5px rgba(125, 211, 252, 0.95)) drop-shadow(0 0 8px rgba(56, 189, 248, 0.80));
+    }
+
+    /* Пасхалка: пролёт Деда Мороза на санках с оленем (100% GPU, без calc() и без фоновой нагрузки в простое) */
+    #ny-santa-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 44;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #ny-santa-sleigh {
+      position: absolute;
+      top: 15vh;
+      left: -280px;
+      width: 250px;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+    }
+    #ny-santa-sleigh.is-flying {
+      visibility: visible;
+      will-change: transform, opacity;
+      animation-name: nySleighFly;
+      animation-timing-function: cubic-bezier(0.25, 0.08, 0.25, 1);
+      animation-fill-mode: forwards;
+    }
+    .ny-santa-sleigh-inner {
+      display: block;
+      position: relative;
+    }
+    #ny-santa-sleigh.is-flying .ny-santa-sleigh-inner {
+      will-change: transform;
+      animation-name: nySleighBob;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+    .ny-santa-hoho {
+      position: absolute;
+      top: -18px;
+      left: 52px;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #dc2626;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      white-space: nowrap;
+    }
+    html.dark .ny-santa-hoho {
+      background: rgba(15, 23, 42, 0.92);
+      color: #fde047;
+      border-color: rgba(251, 191, 36, 0.4);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    @keyframes nySleighFly {
+      0%   { transform: translate3d(0, 40px, 0) rotate(-5deg); opacity: 0; }
+      7%   { opacity: 0.96; }
+      50%  { transform: translate3d(72vw, -24px, 0) rotate(-2deg); opacity: 0.96; }
+      92%  { opacity: 0.94; }
+      100% { transform: translate3d(145vw, 18px, 0) rotate(3deg); opacity: 0; }
+    }
+    @keyframes nySleighFlyMobile {
+      0%   { transform: translate3d(0, 24px, 0) rotate(-5deg); opacity: 0; }
+      7%   { opacity: 0.96; }
+      50%  { transform: translate3d(95vw, -16px, 0) rotate(-2deg); opacity: 0.96; }
+      92%  { opacity: 0.94; }
+      100% { transform: translate3d(195vw, 12px, 0) rotate(3deg); opacity: 0; }
+    }
+    @media (max-width: 639px) {
+      #ny-santa-sleigh {
+        top: 18vh;
+        left: -180px;
+        width: 165px;
+      }
+      #ny-santa-sleigh.is-flying {
+        animation-name: nySleighFlyMobile;
+      }
+      .ny-santa-hoho {
+        left: 28px;
+        font-size: 10px;
+        padding: 1px 7px;
+      }
+    }
+    @keyframes nySleighBob {
+      0%   { transform: translate3d(0, -4px, 0); }
+      100% { transform: translate3d(0, 5px, 0); }
     }
     @media (max-width: 1279px) {
       #newyear-bg-scene .ny-corner-left,
@@ -1833,7 +1936,7 @@
         <!-- Brand & Title -->
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div id="header-brand-logo" class="w-9 h-9 min-w-[36px] max-w-[36px] aspect-square rounded-lg bg-indigo-600 text-white font-black text-sm flex items-center justify-center select-none shadow-sm shrink-0" style="width: 36px; height: 36px; min-width: 36px; min-height: 36px; aspect-ratio: 1/1;">
+            <div id="header-brand-logo" class="w-9 h-9 min-w-[36px] max-w-[36px] aspect-square rounded-lg bg-indigo-600 text-white font-black text-sm flex items-center justify-center select-none shadow-sm shrink-0 cursor-pointer active:scale-95 transition-transform" style="width: 36px; height: 36px; min-width: 36px; min-height: 36px; aspect-ratio: 1/1;">
               ТЛ
             </div>
             <div class="flex flex-col">
@@ -13969,15 +14072,15 @@
       <polygon points="53,58 12,118 94,118" fill="#059669"/>
       <polygon points="53,86 8,144 98,144" fill="#10b981"/>
       <!-- Звезда на ёлке -->
-      <polygon points="53,20 56,28 65,28 58,33 60,41 53,36 46,41 48,33 41,28 50,28" fill="#fbbf24"/>
+      <polygon class="ny-orn-gold" points="53,20 56,28 65,28 58,33 60,41 53,36 46,41 48,33 41,28 50,28" fill="#fbbf24"/>
       <!-- Игрушки на ёлке -->
-      <circle cx="44" cy="76" r="3.5" fill="#ef4444"/>
-      <circle cx="64" cy="84" r="3.5" fill="#fbbf24"/>
-      <circle cx="38" cy="108" r="3.8" fill="#38bdf8"/>
-      <circle cx="68" cy="112" r="3.5" fill="#ef4444"/>
-      <circle cx="52" cy="128" r="3.8" fill="#fbbf24"/>
-      <circle cx="30" cy="134" r="3.2" fill="#f43f5e"/>
-      <circle cx="76" cy="134" r="3.2" fill="#38bdf8"/>
+      <circle class="ny-orn-red" cx="44" cy="76" r="3.5" fill="#ef4444"/>
+      <circle class="ny-orn-gold" cx="64" cy="84" r="3.5" fill="#fbbf24"/>
+      <circle class="ny-orn-blue" cx="38" cy="108" r="3.8" fill="#38bdf8"/>
+      <circle class="ny-orn-red" cx="68" cy="112" r="3.5" fill="#ef4444"/>
+      <circle class="ny-orn-gold" cx="52" cy="128" r="3.8" fill="#fbbf24"/>
+      <circle class="ny-orn-red" cx="30" cy="134" r="3.2" fill="#f43f5e"/>
+      <circle class="ny-orn-blue" cx="76" cy="134" r="3.2" fill="#38bdf8"/>
       <!-- Подарок 1 (красный с золотым бантом) -->
       <rect x="76" y="142" width="28" height="24" rx="4" fill="#dc2626"/>
       <rect x="87" y="142" width="6" height="24" fill="#fbbf24"/>
@@ -14020,12 +14123,12 @@
       <polygon points="198,28 164,86 232,86" fill="#065f46"/>
       <polygon points="198,54 158,114 238,114" fill="#047857"/>
       <polygon points="198,82 152,140 244,140" fill="#059669"/>
-      <polygon points="198,14 201,22 210,22 203,27 205,35 198,30 191,35 193,27 186,22 195,22" fill="#fbbf24"/>
-      <circle cx="188" cy="72" r="3.5" fill="#fbbf24"/>
-      <circle cx="210" cy="80" r="3.5" fill="#ef4444"/>
-      <circle cx="182" cy="106" r="3.8" fill="#38bdf8"/>
-      <circle cx="214" cy="112" r="3.5" fill="#fbbf24"/>
-      <circle cx="196" cy="126" r="3.8" fill="#ef4444"/>
+      <polygon class="ny-orn-gold" points="198,14 201,22 210,22 203,27 205,35 198,30 191,35 193,27 186,22 195,22" fill="#fbbf24"/>
+      <circle class="ny-orn-gold" cx="188" cy="72" r="3.5" fill="#fbbf24"/>
+      <circle class="ny-orn-red" cx="210" cy="80" r="3.5" fill="#ef4444"/>
+      <circle class="ny-orn-blue" cx="182" cy="106" r="3.8" fill="#38bdf8"/>
+      <circle class="ny-orn-gold" cx="214" cy="112" r="3.5" fill="#fbbf24"/>
+      <circle class="ny-orn-red" cx="196" cy="126" r="3.8" fill="#ef4444"/>
       <!-- Подарки -->
       <rect x="148" y="140" width="30" height="26" rx="4" fill="#7c3aed"/>
       <rect x="160" y="140" width="6" height="26" fill="#fde047"/>
@@ -14045,6 +14148,68 @@
     <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
   </div>
   <div id="newyear-snow-layer" aria-hidden="true"></div>
+
+  <!-- Пасхалка: Дед Мороз на санках с оленем (3 клика по ТЛ) -->
+  <div id="ny-santa-stage" aria-hidden="true">
+  <div id="ny-santa-sleigh" class="ny-santa-sleigh">
+    <div class="ny-santa-sleigh-inner">
+      <div class="ny-santa-hoho">Хо-хо-хо! 🎅</div>
+      <svg viewBox="0 0 280 105" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-md">
+        <!-- Искры шлейфа за санями -->
+        <circle cx="16" cy="64" r="2.2" fill="#fde047" opacity="0.75"/>
+        <circle cx="28" cy="54" r="1.6" fill="#bae6fd" opacity="0.7"/>
+        <circle cx="8" cy="74" r="1.5" fill="#fde047" opacity="0.5"/>
+        <circle cx="36" cy="76" r="2" fill="#fde047" opacity="0.65"/>
+        <!-- Мешок с подарками -->
+        <ellipse cx="64" cy="52" rx="18" ry="15" fill="#991b1b"/>
+        <rect x="50" y="42" width="11" height="10" rx="2" fill="#2563eb" transform="rotate(-12 50 42)"/>
+        <rect x="54" y="41" width="2.5" height="10" fill="#fde047" transform="rotate(-12 54 41)"/>
+        <rect x="64" y="39" width="10" height="10" rx="2" fill="#10b981" transform="rotate(8 64 39)"/>
+        <!-- Дед Мороз -->
+        <path d="M84,60 C84,45 96,40 106,44 C112,47 114,55 113,64 L84,64 Z" fill="#dc2626"/>
+        <circle cx="99" cy="36" r="8.5" fill="#fed7aa"/>
+        <!-- Борода -->
+        <path d="M92,38 C92,48 107,48 107,38 C104,42 95,42 92,38 Z" fill="#ffffff"/>
+        <circle cx="102" cy="34.5" r="1.2" fill="#1e293b"/>
+        <!-- Колпак Деда Мороза -->
+        <path d="M90,32 C92,20 103,18 110,25 C106,25 103,27 101,31 Z" fill="#ef4444"/>
+        <circle cx="111" cy="25.5" r="2.8" fill="#ffffff"/>
+        <rect x="89" y="30" width="17" height="4" rx="2" fill="#ffffff"/>
+        <!-- Сани -->
+        <path d="M44,58 C48,74 64,78 96,78 L124,78 C132,78 138,70 138,60 L122,60 C118,65 106,66 94,66 L58,66 C52,66 48,62 44,58 Z" fill="#b91c1c"/>
+        <path d="M48,62 C52,70 64,73 96,73 L124,73 C129,73 133,69 134,63" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Полозья -->
+        <path d="M36,84 L134,84 C144,84 150,77 148,70" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="66" y1="77" x2="66" y2="84" stroke="#fbbf24" stroke-width="2.6"/>
+        <line x1="112" y1="77" x2="112" y2="84" stroke="#fbbf24" stroke-width="2.6"/>
+        <!-- Поводья -->
+        <path d="M108,52 C140,62 178,56 218,48" stroke="#fde047" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <!-- Олень в прыжке -->
+        <!-- Тело -->
+        <ellipse cx="206" cy="58" rx="22" ry="11" fill="#92400e" transform="rotate(-8 206 58)"/>
+        <!-- Ноги -->
+        <path d="M188,63 L174,77" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M196,65 L186,81" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M220,60 L236,71" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M225,56 L243,63" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Хвостик -->
+        <circle cx="183" cy="55" r="3" fill="#fef3c7"/>
+        <!-- Шея и голова -->
+        <path d="M220,52 L231,37 L240,42 L229,57 Z" fill="#92400e"/>
+        <ellipse cx="241" cy="39" rx="9" ry="6" fill="#92400e" transform="rotate(-10 241 39)"/>
+        <!-- Красный ошейник с бубенцом -->
+        <path d="M221,49 L232,53" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="231" cy="54" r="2.6" fill="#fde047"/>
+        <!-- Глаз и светящийся красный нос Рудольфа -->
+        <circle cx="242" cy="37" r="1.3" fill="#0f172a"/>
+        <circle cx="250" cy="39" r="3" fill="#ef4444"/>
+        <!-- Рога -->
+        <path d="M236,33 L232,20 M234,26 L227,23 M234,24 L240,20" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+        <path d="M240,32 L244,19 M242,25 L249,22" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  </div>
 
   <script id="newyear-theme-script">
     (function initNewYearTheme() {
@@ -14105,12 +14270,153 @@
 
       window.addEventListener('storage', (e) => {
         if (e.key !== NY_KEY && e.key !== null) return;
-        const next = localStorage.getItem(NY_KEY) === '1';
+        let next = false;
+        try { next = localStorage.getItem(NY_KEY) === '1'; } catch (err) {}
         document.documentElement.classList.toggle('newyear-theme', next);
         syncNewYearUI();
       });
 
       syncNewYearUI();
+
+      // Пасхалка: 3 нажатия на логотип ТЛ -> негромкое «Хо-хо-хо», колокольчики и пролёт Деда Мороза на санках
+      const logoEl = document.getElementById('header-brand-logo');
+      const sleighEl = document.getElementById('ny-santa-sleigh');
+      const sleighInner = sleighEl ? sleighEl.querySelector('.ny-santa-sleigh-inner') : null;
+      let tlClicks = 0;
+      let tlTimer = null;
+      let sleighFlying = false;
+
+      function playSantaEasterEggSound() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        let ctx;
+        try {
+          ctx = new AudioCtx();
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        } catch (e) {
+          return;
+        }
+        const now = ctx.currentTime + 0.04;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.22, now);
+        master.connect(ctx.destination);
+
+        // 1. Звон оленьих колокольчиков (мягкие металлические бубенцы, нарастают и стихают)
+        const bellTimes = [0.05, 0.28, 0.52, 0.78, 1.05, 1.32, 1.62, 1.94, 2.28, 2.65, 3.05, 3.48, 3.92];
+        const bellFreqs = [3135, 3520, 4186, 4698, 5274];
+        bellTimes.forEach((offset, idx) => {
+          const t = now + offset;
+          const envScale = Math.sin(Math.min(1, offset / 4.2) * Math.PI);
+          const vol = Math.max(0.015, 0.055 * envScale);
+          for (let h = 0; h < 2; h++) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(bellFreqs[(idx + h * 2) % bellFreqs.length] * (h === 1 ? 1.18 : 1), t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+            osc.connect(g);
+            g.connect(master);
+            osc.start(t);
+            osc.stop(t + 0.26);
+          }
+        });
+
+        // 2. Тёплый негромкий смех «Хо — Хо — Хо!» (баритональный формантный синтез гласной «О» + мягкий выдох «Х»)
+        const laughSyllables = [
+          { t: 0.42, f0: 148, fEnd: 122, dur: 0.28 },
+          { t: 0.86, f0: 136, fEnd: 112, dur: 0.28 },
+          { t: 1.32, f0: 126, fEnd: 96,  dur: 0.36 }
+        ];
+        // Буфер короткого мягкого шума для придыхания «Х»
+        const noiseLen = Math.floor(ctx.sampleRate * 0.09);
+        const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+        const nd = noiseBuf.getChannelData(0);
+        for (let i = 0; i < noiseLen; i++) nd[i] = (Math.random() * 2 - 1) * 0.4;
+
+        laughSyllables.forEach((s) => {
+          const t0 = now + s.t;
+          // Придыхание «Х»
+          const nSrc = ctx.createBufferSource();
+          nSrc.buffer = noiseBuf;
+          const nFilt = ctx.createBiquadFilter();
+          nFilt.type = 'bandpass';
+          nFilt.frequency.setValueAtTime(1150, t0);
+          nFilt.Q.setValueAtTime(1.4, t0);
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.0001, t0);
+          nGain.gain.exponentialRampToValueAtTime(0.11, t0 + 0.025);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.085);
+          nSrc.connect(nFilt);
+          nFilt.connect(nGain);
+          nGain.connect(master);
+          nSrc.start(t0);
+
+          // Гласная «О» через два формантных фильтра (F1=440Hz, F2=820Hz)
+          const osc = ctx.createOscillator();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(s.f0, t0 + 0.03);
+          osc.frequency.exponentialRampToValueAtTime(s.fEnd, t0 + s.dur);
+
+          const f1 = ctx.createBiquadFilter();
+          f1.type = 'bandpass';
+          f1.frequency.setValueAtTime(440, t0);
+          f1.Q.setValueAtTime(4.5, t0);
+
+          const f2 = ctx.createBiquadFilter();
+          f2.type = 'bandpass';
+          f2.frequency.setValueAtTime(820, t0);
+          f2.Q.setValueAtTime(5.5, t0);
+
+          const vGain = ctx.createGain();
+          vGain.gain.setValueAtTime(0.0001, t0 + 0.02);
+          vGain.gain.exponentialRampToValueAtTime(0.32, t0 + 0.08);
+          vGain.gain.exponentialRampToValueAtTime(0.0001, t0 + s.dur);
+
+          osc.connect(f1);
+          osc.connect(f2);
+          f1.connect(vGain);
+          f2.connect(vGain);
+          vGain.connect(master);
+          osc.start(t0 + 0.02);
+          osc.stop(t0 + s.dur + 0.04);
+        });
+
+        setTimeout(() => {
+          try { ctx.close(); } catch (e) {}
+        }, 5200);
+      }
+
+      function launchSantaEasterEgg() {
+        if (sleighFlying || !sleighEl) return;
+        sleighFlying = true;
+        playSantaEasterEggSound();
+
+        sleighEl.classList.remove('is-flying');
+        void sleighEl.offsetWidth;
+        sleighEl.style.setProperty('animation-duration', '5.6s', 'important');
+        if (sleighInner) sleighInner.style.setProperty('animation-duration', '0.75s', 'important');
+        sleighEl.classList.add('is-flying');
+
+        setTimeout(() => {
+          sleighEl.classList.remove('is-flying');
+          sleighFlying = false;
+        }, 5800);
+      }
+
+      if (logoEl) {
+        logoEl.addEventListener('click', () => {
+          tlClicks += 1;
+          clearTimeout(tlTimer);
+          if (tlClicks >= 3) {
+            tlClicks = 0;
+            launchSantaEasterEgg();
+          } else {
+            tlTimer = setTimeout(() => { tlClicks = 0; }, 1400);
+          }
+        });
+      }
     })();
   </script>
 </body>
