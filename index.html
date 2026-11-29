@@ -1457,7 +1457,8 @@
     @media (max-width: 639px) {
       .ny-bulb:nth-child(even) { display: none; }
       .ny-flake:nth-child(n+12) { display: none; }
-      html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after { display: none; }
+      html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
+      html.newyear-theme article.searchable-block:nth-of-type(2n)::after { display: none; }
     }
   </style>
 </head>
@@ -14499,7 +14500,7 @@
     <div class="ny-aurora"></div>
     <div id="ny-stars-layer"></div>
     <div id="ny-shooting-star" class="ny-shooting-star"></div>
-    <svg id="ny-moon" class="ny-moon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg id="ny-moon" class="ny-moon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="Запустить падающую звезду">
       <path d="M28.5,7.2 C21.8,7.8 16.5,13.4 16.5,20.3 C16.5,27.6 22.4,33.5 29.7,33.5 C32.3,33.5 34.7,32.7 36.7,31.4 C34.1,35.4 29.5,38 24.3,38 C16.1,38 9.5,31.4 9.5,23.2 C9.5,15.0 16.1,8.4 24.3,8.4 C25.8,8.4 27.2,8.6 28.5,7.2 Z" fill="#fef08a"/>
       <circle cx="14.5" cy="11.5" r="1.2" fill="#ffffff" opacity="0.85"/>
       <circle cx="33.5" cy="14.5" r="1" fill="#fef9c3" opacity="0.8"/>
@@ -15063,17 +15064,25 @@
         setTimeout(() => { try { ctx.close(); } catch (e) {} }, 850);
       }
 
+      function isSnowmanInteractiveAllowed() {
+        const tr = document.getElementById('section-tracker');
+        const pl = document.getElementById('section-plan');
+        const sc = document.getElementById('section-schedule');
+        if (tr && !tr.classList.contains('hidden')) return false;
+        if (pl && !pl.classList.contains('hidden')) return false;
+        if (sc && !sc.classList.contains('hidden')) return false;
+        return true;
+      }
+
       function triggerSnowmanHop() {
-        if (!snowmanGroup || !isEnabled()) return;
+        if (!snowmanGroup || !isEnabled() || !isSnowmanInteractiveAllowed()) return;
         clearTimeout(snowmanHopTimer);
         snowmanGroup.classList.remove('is-hopping');
         void snowmanGroup.getBoundingClientRect();
         snowmanGroup.classList.add('is-hopping');
         playSnowmanChime();
         if (snowmanBubble) {
-          const sb = document.getElementById('left-sidebar');
-          const hasSidebar = !!(sb && !sb.classList.contains('hidden'));
-          snowmanBubble.classList.toggle('is-right-side', hasSidebar);
+          snowmanBubble.classList.remove('is-right-side');
           snowmanBubble.textContent = snowmanWishes[snowmanWishIdx % snowmanWishes.length];
           snowmanWishIdx += 1;
           snowmanBubble.classList.add('is-visible');
@@ -15088,17 +15097,42 @@
       }
 
       function isPointOnSnowman(x, y) {
-        if (!snowmanGroup || !isEnabled()) return false;
+        if (!snowmanGroup || !isEnabled() || !isSnowmanInteractiveAllowed()) return false;
         const r = snowmanGroup.getBoundingClientRect();
         if (!r || r.width < 10 || r.height < 10) return false;
         return x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
       }
 
+      if (moonEl) {
+        const triggerMoon = (e) => {
+          if (e) e.stopPropagation();
+          moonEl.classList.add('is-pulsing');
+          setTimeout(() => moonEl.classList.remove('is-pulsing'), 420);
+          launchShootingStar();
+        };
+        moonEl.addEventListener('click', triggerMoon);
+        moonEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerMoon(e);
+          }
+        });
+      }
+
       if (snowmanGroup) {
-        // Ловим клик по координатам снеговика на свободном фоне (даже если контейнер сетки z-[1] выше фона z-0)
+        const tabsNavForSnowman = document.getElementById('main-tabs-nav');
+        const mobileNavForSnowman = document.getElementById('mobile-bottom-nav');
+        const hideBubbleOnNonScript = () => {
+          if (snowmanBubble && !isSnowmanInteractiveAllowed()) {
+            snowmanBubble.classList.remove('is-visible');
+          }
+        };
+        if (tabsNavForSnowman) tabsNavForSnowman.addEventListener('click', () => setTimeout(hideBubbleOnNonScript, 20));
+        if (mobileNavForSnowman) mobileNavForSnowman.addEventListener('click', () => setTimeout(hideBubbleOnNonScript, 20));
+
         document.addEventListener('click', (e) => {
           if (!isEnabled()) return;
-          if (e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"]')) return;
+          if (e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"], #ny-moon')) return;
           if (isPointOnSnowman(e.clientX, e.clientY)) {
             triggerSnowmanHop();
           } else if (isPointOnMoon(e.clientX, e.clientY)) {
@@ -15110,8 +15144,11 @@
           }
         });
         document.addEventListener('mousemove', (e) => {
-          if (!isEnabled()) return;
-          const overCard = e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"]');
+          if (!isEnabled()) {
+            if (document.body.style.cursor === 'pointer') document.body.style.cursor = '';
+            return;
+          }
+          const overCard = e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"], #ny-moon');
           if (!overCard && (isPointOnSnowman(e.clientX, e.clientY) || isPointOnMoon(e.clientX, e.clientY))) {
             document.body.style.cursor = 'pointer';
           } else if (document.body.style.cursor === 'pointer') {
