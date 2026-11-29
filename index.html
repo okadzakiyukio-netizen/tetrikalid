@@ -851,7 +851,7 @@
         radial-gradient(circle at 14% 85%, rgba(56, 189, 248, 0.26), transparent 40%),
         linear-gradient(112deg, #064e3b 0%, #0f4c81 52%, #7f1d1d 100%) !important;
       border: 1px solid rgba(251, 191, 36, 0.45) !important;
-      box-shadow: 0 12px 30px -12px rgba(6, 78, 59, 0.55), inset 0 1px 0 rgba(254, 240, 138, 0.48) !important;
+      box-shadow: 0 6px 16px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(254, 240, 138, 0.48) !important;
     }
     /* Чистый аккуратный дизайн активной кнопки ❄️ (без тройной обводки) */
     html.newyear-theme #btn-toggle-newyear {
@@ -1273,6 +1273,44 @@
       }
     }
 
+    /* Новогодние столбики-леденцы на графике зарплаты */
+    html.newyear-theme .ny-salary-bar-base {
+      background: repeating-linear-gradient(
+        135deg,
+        #ef4444 0px,
+        #ef4444 7px,
+        #ffffff 7px,
+        #ffffff 14px
+      ) !important;
+      box-shadow: inset 3px 0 5px rgba(255, 255, 255, 0.45), inset -3px 0 6px rgba(153, 27, 27, 0.25);
+    }
+    html.newyear-theme .ny-salary-bar-bonus {
+      background: repeating-linear-gradient(
+        135deg,
+        #10b981 0px,
+        #10b981 6px,
+        #fef08a 6px,
+        #fef08a 12px
+      ) !important;
+      box-shadow: inset 2px 0 4px rgba(255, 255, 255, 0.45), inset -2px 0 4px rgba(6, 78, 59, 0.22);
+    }
+
+    /* Маленькие праздничные стикеры (подарки и леденцы) в Плане, Фиксации и Графике */
+    .ny-section-sticker {
+      display: none;
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.16));
+      opacity: 0.92;
+    }
+    html.newyear-theme .ny-section-sticker {
+      display: block;
+    }
+    @media (max-width: 639px) {
+      .ny-section-sticker { display: none !important; }
+    }
+
     /* Уютный новогодний фон (ёлочки, снеговик и подарки по нижним углам, за контентом, не мешает работе) */
     #newyear-bg-scene {
       display: none;
@@ -1582,7 +1620,7 @@
 
     @media (max-width: 639px) {
       .ny-bulb:nth-child(even) { display: none; }
-      .ny-flake:nth-child(n+15) { display: none; }
+      .ny-flake:nth-child(n+23) { display: none; }
       html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
       html.newyear-theme article.searchable-block:nth-of-type(2n)::after { display: none; }
     }
@@ -3657,7 +3695,10 @@
       <!-- =================================================================== -->
       <!-- SECTION: ПЛАН НА МЕСЯЦ ПО ЗАПИСЯМ (ИНТЕРАКТИВНЫЙ МОДУЛЬ)             -->
       <!-- =================================================================== -->
-      <section id="section-plan" data-script-section="plan" class="space-y-6 hidden">
+      <section id="section-plan" data-script-section="plan" class="relative space-y-6 hidden">
+      <div class="ny-section-sticker w-7 h-7 -top-2 -left-2 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-6 h-8 top-12 -right-2 rotate-12" aria-hidden="true"><svg viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><path d="M11,36 L11,14 C11,8 16,5 21,6 C25,7 27,11 26,15" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/><path d="M11,36 L11,14 C11,8 16,5 21,6 C25,7 27,11 26,15" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="5 5"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 bottom-4 -left-2 rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
         <!-- Header Banner -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3">
@@ -3847,7 +3888,10 @@
       <!-- =================================================================== -->
       <!-- SECTION 0: ФИКСАЦИЯ ЗАПИСЕЙ И ТАБЛИЦА ПЕРЕЗВОНОВ (ЕДИНЫЙ СТИЛЬ)     -->
       <!-- =================================================================== -->
-      <section id="section-tracker" data-script-section="tracker" class="space-y-6">
+      <section id="section-tracker" data-script-section="tracker" class="relative space-y-6">
+      <div class="ny-section-sticker w-6 h-8 -top-2 -left-2 -rotate-12" aria-hidden="true"><svg viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><path d="M11,36 L11,14 C11,8 16,5 21,6 C25,7 27,11 26,15" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/><path d="M11,36 L11,14 C11,8 16,5 21,6 C25,7 27,11 26,15" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="5 5"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 top-16 -right-2 rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 bottom-8 -left-2 -rotate-6" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 
         <!-- Sleek, Uncluttered Dashboard Header Bar -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
@@ -4190,7 +4234,10 @@
       <!-- =================================================================== -->
       <!-- SECTION 5: ГРАФИК СМЕН (КАЛЕНДАРЬ, ПЕРЕРЫВЫ, НОРМА И ФАКТ ЧАСОВ)     -->
       <!-- =================================================================== -->
-      <section id="section-schedule" data-script-section="schedule" class="hidden space-y-6">
+      <section id="section-schedule" data-script-section="schedule" class="relative hidden space-y-6">
+      <div class="ny-section-sticker w-7 h-7 -top-2 -left-2 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#2563eb"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#3b82f6"/><rect x="15.5" y="10" width="5" height="21" fill="#e0f2fe"/><rect x="6" y="19" width="24" height="4" fill="#e0f2fe"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="ny-section-sticker w-6 h-8 top-14 -right-2 rotate-12" aria-hidden="true"><svg viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><path d="M11,36 L11,14 C11,8 16,5 21,6 C25,7 27,11 26,15" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/><path d="M11,36 L11,14 C11,8 16,5 21,6 C25,7 27,11 26,15" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="5 5"/></svg></div>
+      <div class="ny-section-sticker w-7 h-7 bottom-6 -right-2 -rotate-12" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="6" y="13" width="24" height="18" rx="3" fill="#dc2626"/><rect x="4.5" y="10" width="27" height="5" rx="2" fill="#ef4444"/><rect x="15.5" y="10" width="5" height="21" fill="#fde047"/><rect x="6" y="19" width="24" height="4" fill="#fde047"/><path d="M18,10 C13,4 9,7 14,10 M18,10 C23,4 27,7 22,10" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg></div>
         <!-- Header Bar -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3.5">
@@ -6221,19 +6268,49 @@
               ctx.fill();
             }
 
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, isHover ? 5.2 : (isToday ? 4.5 : 3.6), 0, Math.PI * 2);
-            ctx.fillStyle = isHover ? '#6366f1' : (isToday ? '#7c3aed' : (isDark ? '#0f172a' : '#ffffff'));
-            ctx.fill();
-            ctx.lineWidth = 2.2;
-            ctx.strokeStyle = isToday ? '#7c3aed' : (isDark ? '#818cf8' : '#4f46e5');
-            ctx.stroke();
+            const isNY = document.documentElement.classList.contains('newyear-theme');
+            if (isToday && isNY) {
+              const r = isHover ? 7.2 : 6.4;
+              // Петелька и золотой колпачок ёлочной игрушки
+              ctx.beginPath();
+              ctx.arc(p.x, p.y - r - 3, 2, 0, Math.PI * 2);
+              ctx.lineWidth = 1.2;
+              ctx.strokeStyle = '#fbbf24';
+              ctx.stroke();
+              ctx.fillStyle = '#fbbf24';
+              ctx.fillRect(p.x - 2.6, p.y - r - 1.8, 5.2, 2.4);
+              // Глянцевый красный шарик с бликом
+              const bGrad = ctx.createRadialGradient(p.x - r * 0.35, p.y - r * 0.35, 1, p.x, p.y, r);
+              bGrad.addColorStop(0, '#fecaca');
+              bGrad.addColorStop(0.38, '#ef4444');
+              bGrad.addColorStop(1, '#991b1b');
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+              ctx.fillStyle = bGrad;
+              ctx.fill();
+              ctx.lineWidth = 1;
+              ctx.strokeStyle = 'rgba(254, 202, 202, 0.85)';
+              ctx.stroke();
+              // Блик на шарике
+              ctx.beginPath();
+              ctx.arc(p.x - r * 0.32, p.y - r * 0.32, r * 0.22, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(255,255,255,0.85)';
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, isHover ? 5.2 : (isToday ? 4.5 : 3.6), 0, Math.PI * 2);
+              ctx.fillStyle = isHover ? '#6366f1' : (isToday ? '#7c3aed' : (isDark ? '#0f172a' : '#ffffff'));
+              ctx.fill();
+              ctx.lineWidth = 2.2;
+              ctx.strokeStyle = isToday ? '#7c3aed' : (isDark ? '#818cf8' : '#4f46e5');
+              ctx.stroke();
+            }
 
             // Value above point
             ctx.font = '700 11px Inter, system-ui, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillStyle = isHover || isToday ? (isDark ? '#a5b4fc' : '#4f46e5') : (isDark ? '#cbd5e1' : '#334155');
-            ctx.fillText(String(p.d.val), p.x, p.y - 10);
+            ctx.fillStyle = (isToday && isNY) ? (isDark ? '#fca5a5' : '#dc2626') : (isHover || isToday ? (isDark ? '#a5b4fc' : '#4f46e5') : (isDark ? '#cbd5e1' : '#334155'));
+            ctx.fillText(String(p.d.val), p.x, p.y - ((isToday && isNY) ? 15 : 10));
 
             // Date & weekday below
             ctx.font = (isToday ? '800 ' : '600 ') + '10.5px Inter, system-ui, sans-serif';
@@ -13275,9 +13352,9 @@
                 '</div>' +
                 '<div class="w-full max-w-[44px] flex flex-col justify-end rounded-t-lg overflow-hidden shadow-sm border border-slate-200/70 dark:border-slate-700/70 bg-slate-100/60 dark:bg-slate-800/50 transition-transform">' +
                   (bonusPx > 0
-                    ? '<div style="height:' + bonusPx + 'px" class="w-full bg-emerald-500 dark:bg-emerald-500 transition-all duration-300"></div>'
+                    ? '<div style="height:' + bonusPx + 'px" class="ny-salary-bar-bonus w-full bg-emerald-500 dark:bg-emerald-500 transition-all duration-300"></div>'
                     : '') +
-                  '<div style="height:' + basePx + 'px" class="w-full bg-indigo-500 dark:bg-indigo-600 transition-all duration-300"></div>' +
+                  '<div style="height:' + basePx + 'px" class="ny-salary-bar-base w-full bg-indigo-500 dark:bg-indigo-600 transition-all duration-300"></div>' +
                 '</div>' +
                 '<div class="mt-2 text-[10px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 text-center truncate max-w-full">' + item.label + '</div>' +
                 '<div class="text-[9px] text-slate-400 text-center hidden sm:block">' +
@@ -14956,12 +15033,12 @@
         if (built) return;
         built = true;
         const frag = document.createDocumentFragment();
-        // 28 аккуратных мелких белых снежинок (на телефоне CSS оставляет 14) — чистый GPU-композитор
-        const count = 28;
+        // 44 аккуратных мелких белых снежинок (на телефоне CSS оставляет 22) — чистый GPU-композитор
+        const count = 44;
         for (let i = 0; i < count; i++) {
           const outer = document.createElement('span');
           outer.className = 'ny-flake';
-          outer.style.left = (((i * 3.55 + (i % 4) * 1.35) % 96) + 2).toFixed(1) + '%';
+          outer.style.left = (((i * 2.27 + (i % 5) * 1.15) % 96) + 2).toFixed(1) + '%';
           const fallDur = (13 + (i % 6) * 2.4).toFixed(1) + 's';
           const fallDelay = (-(i * 1.6)).toFixed(2) + 's';
           outer.style.setProperty('animation-duration', fallDur, 'important');
@@ -14970,7 +15047,7 @@
           const inner = document.createElement('span');
           inner.className = 'ny-flake-inner';
           inner.textContent = glyphs[i % glyphs.length];
-          inner.style.fontSize = (8 + (i % 3) * 1.4) + 'px';
+          inner.style.fontSize = (7.5 + (i % 4) * 1.1) + 'px';
           inner.style.setProperty('animation-duration', (3.8 + (i % 4) * 0.9).toFixed(1) + 's', 'important');
           inner.style.setProperty('animation-delay', (-(i * 0.8)).toFixed(2) + 's', 'important');
 
@@ -15051,6 +15128,10 @@
         if (on) {
           buildGpuFlakes();
           buildNightStars();
+        }
+        const trSec = document.getElementById('section-tracker');
+        if (trSec && !trSec.classList.contains('hidden') && typeof renderWeeklyRecordsChart === 'function') {
+          setTimeout(renderWeeklyRecordsChart, 20);
         }
       }
 
@@ -15190,6 +15271,7 @@
       let snowmanBubbleTimer = null;
       let snowmanHopTimer = null;
       let lastSnowmanChimeTs = 0;
+      let activeSnowmanAudioCtx = null;
 
       function playSnowmanChime() {
         const nowMs = Date.now();
@@ -15197,9 +15279,14 @@
         lastSnowmanChimeTs = nowMs;
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
+        if (activeSnowmanAudioCtx) {
+          try { activeSnowmanAudioCtx.close(); } catch (e) {}
+          activeSnowmanAudioCtx = null;
+        }
         let ctx;
         try {
           ctx = new AudioCtx();
+          activeSnowmanAudioCtx = ctx;
           if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         } catch (e) { return; }
         const now = ctx.currentTime + 0.015;
@@ -15228,7 +15315,7 @@
           osc.start(t0);
           osc.stop(t0 + n.d + 0.03);
         });
-        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 850);
+        setTimeout(() => { try { if (activeSnowmanAudioCtx === ctx) activeSnowmanAudioCtx = null; ctx.close(); } catch (e) {} }, 850);
       }
 
       function isSnowmanInteractiveAllowed() {
@@ -15359,6 +15446,94 @@
         });
       }
 
+      let lastMoonSoundTs = 0;
+      let activeMoonAudioCtx = null;
+
+      function playMysticShootingStarSound() {
+        const nowMs = Date.now();
+        if (nowMs - lastMoonSoundTs < 500) return;
+        lastMoonSoundTs = nowMs;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (activeMoonAudioCtx) {
+          try { activeMoonAudioCtx.close(); } catch (e) {}
+          activeMoonAudioCtx = null;
+        }
+        let ctx;
+        try {
+          ctx = new AudioCtx();
+          activeMoonAudioCtx = ctx;
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        } catch (e) { return; }
+
+        const now = ctx.currentTime + 0.02;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.13, now);
+        master.connect(ctx.destination);
+
+        // 1. Мягкий космический шлейф пролетающей звезды (нисходящий шёпот)
+        const swooshLen = Math.floor(ctx.sampleRate * 0.85);
+        const swooshBuf = ctx.createBuffer(1, swooshLen, ctx.sampleRate);
+        const sd = swooshBuf.getChannelData(0);
+        for (let i = 0; i < swooshLen; i++) {
+          const env = Math.sin((i / swooshLen) * Math.PI) * Math.pow(1 - i / swooshLen, 0.8);
+          sd[i] = (Math.random() * 2 - 1) * env * 0.45;
+        }
+        const nSrc = ctx.createBufferSource();
+        nSrc.buffer = swooshBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(2200, now);
+        bp.frequency.exponentialRampToValueAtTime(420, now + 0.82);
+        bp.Q.setValueAtTime(2.6, now);
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.16, now);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.84);
+        nSrc.connect(bp);
+        bp.connect(ng);
+        ng.connect(master);
+        nSrc.start(now);
+
+        // 2. Мистический мерцающий небесный перелив (Emaj9 / Lydian shimmer: E5 - B5 - F#6 - D#6)
+        const mysticNotes = [
+          { t: 0.00, f: 659.25, d: 1.15 }, // E5
+          { t: 0.09, f: 987.77, d: 1.20 }, // B5
+          { t: 0.19, f: 1479.98, d: 1.25 }, // F#6
+          { t: 0.30, f: 1244.51, d: 1.35 }  // D#6
+        ];
+        mysticNotes.forEach((n) => {
+          const t0 = now + n.t;
+          const osc = ctx.createOscillator();
+          const sub = ctx.createOscillator();
+          const g = ctx.createGain();
+          const sg = ctx.createGain();
+
+          osc.type = 'sine';
+          sub.type = 'sine';
+          osc.frequency.setValueAtTime(n.f, t0);
+          sub.frequency.setValueAtTime(n.f * 1.004, t0); // лёгкое мистическое биение (detune)
+
+          sg.gain.setValueAtTime(0.45, t0);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
+
+          osc.connect(g);
+          sub.connect(sg);
+          sg.connect(g);
+          g.connect(master);
+
+          osc.start(t0);
+          sub.start(t0);
+          osc.stop(t0 + n.d + 0.04);
+          sub.stop(t0 + n.d + 0.04);
+        });
+
+        setTimeout(() => {
+          try { if (activeMoonAudioCtx === ctx) activeMoonAudioCtx = null; ctx.close(); } catch (e) {}
+        }, 1850);
+      }
+
       if (moonEl) {
         const triggerMoon = (e) => {
           if (e) {
@@ -15367,6 +15542,7 @@
           }
           moonEl.classList.add('is-pulsing');
           setTimeout(() => moonEl.classList.remove('is-pulsing'), 420);
+          playMysticShootingStarSound();
           launchShootingStar();
         };
         moonEl.addEventListener('click', triggerMoon);
