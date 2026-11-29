@@ -1125,62 +1125,30 @@
       }
     }
 
-    /* === ЧИСТЫЙ СНЕЖНЫЙ КРАЙ ПО КОНТУРУ КАРТОЧЕК (без растянутых SVG и «нашлёпок») === */
-    html.newyear-theme article.searchable-block::before,
-    html.newyear-theme #left-sidebar > div::before,
-    html.newyear-theme #weather-popover::before {
+    /* === ТОЛЬКО ДЕЛИКАТНЫЕ СТЕКЛЯННЫЕ СОСУЛЬКИ (без белых сугробов и полос) === */
+    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
+    html.newyear-theme article.searchable-block:nth-of-type(2n)::after {
       content: '';
       position: absolute;
       top: -1px;
-      left: 6px;
-      right: 6px;
-      height: 5px;
-      border-radius: 12px 12px 4px 4px;
-      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 65%, rgba(186, 230, 253, 0.55) 100%);
-      box-shadow: 0 2px 5px rgba(14, 116, 144, 0.14);
-      pointer-events: none;
-      z-index: 6;
-    }
-    html.dark.newyear-theme article.searchable-block::before,
-    html.dark.newyear-theme #left-sidebar > div::before,
-    html.dark.newyear-theme #weather-popover::before {
-      background: linear-gradient(180deg, rgba(248, 250, 252, 0.92) 0%, rgba(226, 232, 240, 0.78) 65%, rgba(148, 163, 184, 0.30) 100%);
-      box-shadow: 0 2px 7px rgba(56, 189, 248, 0.22);
-    }
-
-    /* На широких цветных баннерах скриптов: чуть более пушистая ровная снежная кромка + пара деликатных сосулек */
-    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: 8px;
-      right: 8px;
-      height: 7px;
-      border-radius: 14px 14px 6px 6px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 70%, rgba(186, 230, 253, 0.75) 100%);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
-      pointer-events: none;
-      z-index: 6;
-    }
-    html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before {
-      background: linear-gradient(180deg, rgba(248, 250, 252, 0.94) 0%, rgba(226, 232, 240, 0.82) 70%, rgba(148, 163, 184, 0.35) 100%);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
-    }
-    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after {
-      content: '';
-      position: absolute;
-      top: 4px;
-      right: 126px;
-      width: 68px;
+      right: 26px;
+      width: 66px;
       height: 15px;
       background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%2016%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27il2%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.96%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23e0f2fe%27%20stop-opacity%3D%270.88%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%237dd3fc%27%20stop-opacity%3D%270.45%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M0%2C0%20L72%2C0%20L72%2C2%20L60%2C2%20L58%2C9%20L56%2C2%20L38%2C2%20L35%2C14%20L32%2C2%20L16%2C2%20L14%2C10%20L12%2C2%20L0%2C2%20Z%27%20fill%3D%27url%28%23il2%29%27%2F%3E%0A%3C%2Fsvg%3E") no-repeat right top / contain;
-      filter: drop-shadow(0 1.5px 2px rgba(14, 165, 233, 0.20));
+      filter: drop-shadow(0 1.5px 2.5px rgba(14, 165, 233, 0.22));
       pointer-events: none;
       z-index: 6;
     }
-    html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after {
+    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after {
+      top: -1px;
+      right: 126px;
+      width: 72px;
+      height: 16px;
+    }
+    html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
+    html.dark.newyear-theme article.searchable-block:nth-of-type(2n)::after {
       background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%2016%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27id2%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f0f9ff%27%20stop-opacity%3D%270.92%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23bae6fd%27%20stop-opacity%3D%270.72%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.28%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M0%2C0%20L72%2C0%20L72%2C2%20L60%2C2%20L58%2C9%20L56%2C2%20L38%2C2%20L35%2C14%20L32%2C2%20L16%2C2%20L14%2C10%20L12%2C2%20L0%2C2%20Z%27%20fill%3D%27url%28%23id2%29%27%2F%3E%0A%3C%2Fsvg%3E");
-      filter: drop-shadow(0 2px 5px rgba(56, 189, 248, 0.40));
+      filter: drop-shadow(0 2px 5px rgba(56, 189, 248, 0.42));
     }
 
 
@@ -13514,8 +13482,51 @@
         checkLockVis();
       })();
 
-      // === 3. GPU CANVAS КОНФЕТТИ ПРИ 100% ПЛАНА ===
+      // === 3. GPU CANVAS КОНФЕТТИ / НОВОГОДНИЙ САЛЮТ ПРИ 100%, 110%, 120%... ПЛАНА ===
       let confettiRafId = null;
+      let activeFireworkAudioCtx = null;
+      function playFireworkPopSound() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (activeFireworkAudioCtx) {
+          try { activeFireworkAudioCtx.close(); } catch (e) {}
+          activeFireworkAudioCtx = null;
+        }
+        let ac;
+        try {
+          ac = new AudioCtx();
+          activeFireworkAudioCtx = ac;
+          if (ac.state === 'suspended') ac.resume().catch(() => {});
+        } catch (e) { return; }
+        const now = ac.currentTime + 0.02;
+        const master = ac.createGain();
+        master.gain.setValueAtTime(0.14, now);
+        master.connect(ac.destination);
+        const burstLen = Math.floor(ac.sampleRate * 0.24);
+        const buf = ac.createBuffer(1, burstLen, ac.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < burstLen; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / burstLen, 2.2);
+        }
+        [0.42, 0.88, 1.38, 1.92, 2.45].forEach((off) => {
+          const t = now + off;
+          const srcN = ac.createBufferSource();
+          srcN.buffer = buf;
+          const lp = ac.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(620, t);
+          lp.frequency.exponentialRampToValueAtTime(160, t + 0.22);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.45, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.23);
+          srcN.connect(lp);
+          lp.connect(g);
+          g.connect(master);
+          srcN.start(t);
+        });
+        setTimeout(() => { try { if (activeFireworkAudioCtx === ac) activeFireworkAudioCtx = null; ac.close(); } catch (e) {} }, 3400);
+      }
+
       window.fireGpuConfetti = function () {
         const canvas = document.getElementById('gpu-confetti-canvas');
         if (!canvas) return;
@@ -13523,15 +13534,158 @@
         if (!ctx) return;
         if (confettiRafId) { cancelAnimationFrame(confettiRafId); confettiRafId = null; }
         const dpr = Math.min(2, window.devicePixelRatio || 1);
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         canvas.classList.remove('hidden');
 
+        // При включённой новогодней теме — настоящий праздничный САЛЮТ вместо хлопушки
+        if (document.documentElement.classList.contains('newyear-theme')) {
+          playFireworkPopSound();
+          const isDarkTheme = document.documentElement.classList.contains('dark');
+          const speedScale = W < 640 ? 0.65 : 1;
+          const palettes = isDarkTheme ? [
+            ['#fde047', '#f59e0b', '#ffffff'],
+            ['#fb7185', '#ef4444', '#fef08a'],
+            ['#38bdf8', '#7dd3fc', '#ffffff'],
+            ['#34d399', '#10b981', '#fef9c3'],
+            ['#c084fc', '#f472b6', '#ffffff']
+          ] : [
+            ['#d97706', '#f59e0b', '#ea580c'],
+            ['#dc2626', '#e11d48', '#f59e0b'],
+            ['#0284c7', '#2563eb', '#0ea5e9'],
+            ['#059669', '#0d9488', '#d97706'],
+            ['#7c3aed', '#db2777', '#2563eb']
+          ];
+          const rockets = [
+            { delay: 0,  x: W * 0.22, targetY: H * 0.24, pal: palettes[0] },
+            { delay: 22, x: W * 0.76, targetY: H * 0.22, pal: palettes[1] },
+            { delay: 46, x: W * 0.50, targetY: H * 0.18, pal: palettes[2] },
+            { delay: 72, x: W * 0.34, targetY: H * 0.30, pal: palettes[3] },
+            { delay: 96, x: W * 0.66, targetY: H * 0.27, pal: palettes[4] },
+            { delay: 118, x: W * 0.50, targetY: H * 0.22, pal: palettes[0] }
+          ].map((r) => ({
+            delay: r.delay,
+            x: r.x,
+            y: H + 10,
+            px: r.x,
+            py: H + 10,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: -(H - r.targetY) / 28,
+            targetY: r.targetY,
+            pal: r.pal,
+            exploded: false
+          }));
+
+          const sparks = [];
+          let frame = 0;
+
+          const spawnBurst = (cx, cy, pal) => {
+            const count = 44;
+            for (let i = 0; i < count; i++) {
+              const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+              const speed = (2.2 + Math.random() * 5.6) * speedScale;
+              sparks.push({
+                x: cx,
+                y: cy,
+                px: cx,
+                py: cy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                color: pal[i % pal.length],
+                size: 1.8 + Math.random() * 1.8,
+                life: 1,
+                decay: 0.013 + Math.random() * 0.010
+              });
+            }
+          };
+
+          const tickFireworks = () => {
+            frame++;
+            ctx.clearRect(0, 0, W, H);
+            let activeCount = 0;
+
+            for (const r of rockets) {
+              if (r.exploded) continue;
+              activeCount++;
+              if (frame < r.delay) continue;
+              r.px = r.x;
+              r.py = r.y;
+              r.x += r.vx;
+              r.y += r.vy;
+              r.vy *= 0.975;
+
+              ctx.save();
+              ctx.strokeStyle = isDarkTheme ? '#fde047' : '#d97706';
+              ctx.lineWidth = 2.5;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(r.px, r.py);
+              ctx.lineTo(r.x, r.y);
+              ctx.stroke();
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+
+              if (r.y <= r.targetY || r.vy > -1.5) {
+                r.exploded = true;
+                spawnBurst(r.x, r.y, r.pal);
+              }
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const s = sparks[i];
+              s.px = s.x;
+              s.py = s.y;
+              s.x += s.vx;
+              s.y += s.vy;
+              s.vy += 0.085;
+              s.vx *= 0.972;
+              s.vy *= 0.972;
+              s.life -= s.decay;
+              if (s.life <= 0) {
+                sparks.splice(i, 1);
+                continue;
+              }
+              activeCount++;
+              const twinkle = s.life < 0.35 ? (0.55 + Math.random() * 0.45) : 1;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, s.life * twinkle);
+              ctx.strokeStyle = s.color;
+              ctx.lineWidth = s.size;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(s.px, s.py);
+              ctx.lineTo(s.x, s.y);
+              ctx.stroke();
+              ctx.fillStyle = isDarkTheme ? '#ffffff' : s.color;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.size * 0.55, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+
+            if (activeCount > 0 && frame < 360) {
+              confettiRafId = requestAnimationFrame(tickFireworks);
+            } else {
+              confettiRafId = null;
+              ctx.clearRect(0, 0, W, H);
+              canvas.classList.add('hidden');
+            }
+          };
+          confettiRafId = requestAnimationFrame(tickFireworks);
+          return;
+        }
+
+        // Обычная тема: классическая хлопушка конфетти
         const colors = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#38bdf8', '#a855f7'];
         const particles = Array.from({ length: 75 }, () => ({
-          x: window.innerWidth * (0.25 + Math.random() * 0.5),
-          y: window.innerHeight * 0.28,
+          x: W * (0.25 + Math.random() * 0.5),
+          y: H * 0.28,
           vx: (Math.random() - 0.5) * 14,
           vy: -6 - Math.random() * 10,
           size: 5 + Math.random() * 5,
@@ -13542,7 +13696,7 @@
         }));
 
         const tick = () => {
-          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          ctx.clearRect(0, 0, W, H);
           let alive = 0;
           for (const p of particles) {
             p.x += p.vx;
@@ -13585,7 +13739,7 @@
           if (milestone > lastMilestone) {
             try { localStorage.setItem(CONFETTI_MILESTONE_KEY, curYm + ':' + milestone); } catch (e) {}
             window.fireGpuConfetti();
-            if (typeof showToast === 'function') showToast('🎉 План выполнен на ' + milestone + '%!');
+            if (typeof showToast === 'function') showToast((document.documentElement.classList.contains('newyear-theme') ? '🎆 Салют! ' : '🎉 ') + 'План выполнен на ' + milestone + '%!');
           }
         }).observe(planPctEl, { childList: true, characterData: true, subtree: true });
       }
@@ -14667,21 +14821,55 @@
           ctx = new AudioCtx();
           if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         } catch (e) { return; }
-        const now = ctx.currentTime + 0.02;
-        [1046.5, 1318.5].forEach((freq, i) => {
+        const now = ctx.currentTime + 0.015;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.16, now);
+        master.connect(ctx.destination);
+
+        // 1. Короткий хруст снега (55ms)
+        const crunchLen = Math.floor(ctx.sampleRate * 0.055);
+        const crunchBuf = ctx.createBuffer(1, crunchLen, ctx.sampleRate);
+        const cd = crunchBuf.getChannelData(0);
+        for (let i = 0; i < crunchLen; i++) {
+          const env = Math.sin((i / crunchLen) * Math.PI);
+          cd[i] = (Math.random() * 2 - 1) * env * 0.65;
+        }
+        const nSrc = ctx.createBufferSource();
+        nSrc.buffer = crunchBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(2400, now);
+        bp.Q.setValueAtTime(1.6, now);
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.22, now);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        nSrc.connect(bp);
+        bp.connect(ng);
+        ng.connect(master);
+        nSrc.start(now);
+
+        // 2. Игривый прыгающий деревянный «поп» ксилофона (G5 -> B5 -> D6)
+        const notes = [
+          { t: 0.03, f: 784.0,  d: 0.13 },
+          { t: 0.10, f: 987.8,  d: 0.14 },
+          { t: 0.17, f: 1174.7, d: 0.22 }
+        ];
+        notes.forEach((n) => {
+          const t0 = now + n.t;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.09);
-          g.gain.setValueAtTime(0.0001, now + i * 0.09);
-          g.gain.exponentialRampToValueAtTime(0.06, now + i * 0.09 + 0.012);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.24);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.f * 0.96, t0);
+          osc.frequency.exponentialRampToValueAtTime(n.f, t0 + 0.025);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.28, t0 + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
           osc.connect(g);
-          g.connect(ctx.destination);
-          osc.start(now + i * 0.09);
-          osc.stop(now + i * 0.09 + 0.26);
+          g.connect(master);
+          osc.start(t0);
+          osc.stop(t0 + n.d + 0.02);
         });
-        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 700);
+        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 750);
       }
 
       function triggerSnowmanHop() {
