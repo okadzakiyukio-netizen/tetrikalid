@@ -800,8 +800,8 @@
       background-color: #e6f2ff !important;
       background-image:
         radial-gradient(ellipse 75% 38% at 50% 6%, rgba(255, 255, 255, 0.65), transparent 72%),
-        radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.16), transparent 36%),
-        radial-gradient(circle at 90% 10%, rgba(186, 230, 253, 0.35), transparent 38%),
+        radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.08), transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(186, 230, 253, 0.14), transparent 32%),
         radial-gradient(rgba(2, 132, 199, 0.10) 1.2px, transparent 1.2px) !important;
       background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
     }
@@ -1020,9 +1020,9 @@
     #ny-frost-corners .ny-frost-tr {
       position: absolute;
       top: 0;
-      width: 210px;
-      height: 250px;
-      opacity: 0.78;
+      width: 115px;
+      height: 135px;
+      opacity: 0.32;
       pointer-events: none;
     }
     #ny-frost-corners .ny-frost-tl { left: 0; }
@@ -1070,22 +1070,23 @@
     }
     .ny-day-cloud {
       position: absolute;
-      left: -220px;
       pointer-events: none;
+      filter: blur(0.8px);
       will-change: transform;
-      animation-name: nyCloudDrift;
-      animation-timing-function: linear;
+      animation-name: nyCloudFloat;
+      animation-timing-function: ease-in-out;
       animation-iteration-count: infinite;
+      animation-direction: alternate;
     }
-    .ny-day-cloud {
-      filter: blur(1.2px);
+    .ny-day-cloud-1 { top: 274px; right: 10px; width: 78px; opacity: 0.78; animation-duration: 9s !important; }
+    .ny-day-cloud-2 { top: 236px; left: 10px;  width: 72px; opacity: 0.68; animation-duration: 11s !important; animation-delay: -4s !important; }
+    .ny-day-cloud-3 { top: 378px; right: 16px; width: 64px; opacity: 0.64; animation-duration: 13s !important; animation-delay: -7s !important; }
+    @keyframes nyCloudFloat {
+      0%   { transform: translate3d(-10px, 0, 0); }
+      100% { transform: translate3d(10px, -4px, 0); }
     }
-    .ny-day-cloud-1 { top: 148px; width: 185px; opacity: 0.65; animation-duration: 54s !important; animation-delay: -12s !important; }
-    .ny-day-cloud-2 { top: 238px; width: 145px; opacity: 0.52; animation-duration: 70s !important; animation-delay: -34s !important; }
-    .ny-day-cloud-3 { top: 326px; width: 160px; opacity: 0.56; animation-duration: 62s !important; animation-delay: -22s !important; }
-    @keyframes nyCloudDrift {
-      0%   { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(138vw, 0, 0); }
+    @media (max-width: 1340px) {
+      .ny-day-cloud { display: none; }
     }
     @media (max-width: 639px) {
       #ny-day-sky { display: none !important; }
@@ -1096,9 +1097,9 @@
       display: none;
       position: fixed;
       top: 220px;
-      right: 17px;
-      width: 42px;
-      height: 42px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
       z-index: 41;
       pointer-events: auto;
       cursor: pointer;
@@ -1115,9 +1116,8 @@
       outline: none !important;
       box-shadow: none !important;
     }
-    #ny-sun:hover,
-    #ny-sun.is-beaming {
-      transform: scale(1.14) rotate(22deg);
+    #ny-sun:hover {
+      transform: scale(1.12) rotate(12deg);
       filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.95)) drop-shadow(0 0 28px rgba(253, 224, 71, 0.85));
     }
     @media (max-width: 1023px) {
@@ -1127,13 +1127,13 @@
     /* Тёплый «утренний» персиково-золотой импульс по верхнему небу при клике на солнце */
     #ny-sun-wave {
       position: fixed;
-      top: 185px;
-      left: 0;
-      right: 0;
-      height: 220px;
+      top: 130px;
+      left: -8%;
+      right: -8%;
+      height: 300px;
       z-index: 0;
-      background: radial-gradient(ellipse 86% 92% at 68% 0%, rgba(254, 215, 170, 0.62) 0%, rgba(253, 224, 71, 0.34) 44%, transparent 76%);
-      filter: blur(18px);
+      background: radial-gradient(ellipse 68% 72% at 72% 38%, rgba(254, 215, 170, 0.58) 0%, rgba(253, 224, 71, 0.28) 42%, transparent 72%);
+      filter: blur(22px);
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
@@ -1142,25 +1142,28 @@
     html.dark #ny-sun-wave {
       display: none !important;
     }
-    #ny-sun.is-beaming {
-      animation: nySunWink 0.65s ease-in-out !important;
+    #ny-sun > g {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    #ny-sun.is-beaming > g {
+      animation: nySunWink 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
     @keyframes nySunWink {
       0%   { transform: scale(1) rotate(0deg); }
-      35%  { transform: scale(1.22) rotate(18deg); filter: drop-shadow(0 0 18px rgba(245, 158, 11, 1)) drop-shadow(0 0 32px rgba(253, 224, 71, 0.95)); }
-      70%  { transform: scale(0.96) rotate(8deg); }
+      45%  { transform: scale(1.16) rotate(22deg); }
       100% { transform: scale(1) rotate(0deg); }
     }
     #ny-sun-wave.is-sweeping {
       visibility: visible;
       will-change: opacity, transform;
-      animation: nyMorningPulse 1.55s ease-in-out forwards !important;
+      animation: nyMorningPulse 1.85s cubic-bezier(0.37, 0, 0.63, 1) forwards !important;
     }
     @keyframes nyMorningPulse {
-      0%   { opacity: 0; transform: scaleY(0.86); }
-      30%  { opacity: 1; transform: scaleY(1.06); }
-      70%  { opacity: 0.78; transform: scaleY(1); }
-      100% { opacity: 0; transform: scaleY(0.95); }
+      0%   { opacity: 0; transform: scale(0.92); }
+      28%  { opacity: 0.95; transform: scale(1.03); }
+      65%  { opacity: 0.62; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.98); }
     }
 
     /* Солнечные блики-искринки на снегу и ёлках (только в светлой теме) */
@@ -1579,7 +1582,7 @@
 
     @media (max-width: 639px) {
       .ny-bulb:nth-child(even) { display: none; }
-      .ny-flake:nth-child(n+10) { display: none; }
+      .ny-flake:nth-child(n+15) { display: none; }
       html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
       html.newyear-theme article.searchable-block:nth-of-type(2n)::after { display: none; }
     }
@@ -14804,13 +14807,13 @@
       <defs>
         <radialGradient id="frMist1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(50) scale(235)">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
-          <stop offset="40%" stop-color="#bae6fd" stop-opacity="0.34"/>
-          <stop offset="78%" stop-color="#7dd3fc" stop-opacity="0.10"/>
+          <stop offset="40%" stop-color="#e0f2fe" stop-opacity="0.18"/>
+          <stop offset="78%" stop-color="#bae6fd" stop-opacity="0.04"/>
           <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect width="210" height="250" fill="url(#frMist1)"/>
-      <g stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.05" stroke-linecap="round">
+      <g stroke="#7dd3fc" stroke-opacity="0.42" stroke-width="1.05" stroke-linecap="round">
         <g class="ny-frost-crystal" transform="translate(24 148)">
           <line x1="-8" y1="0" x2="8" y2="0"/>
           <line x1="0" y1="-8" x2="0" y2="8"/>
@@ -14836,13 +14839,13 @@
       <defs>
         <radialGradient id="frMist2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(50) scale(235)">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
-          <stop offset="40%" stop-color="#bae6fd" stop-opacity="0.34"/>
-          <stop offset="78%" stop-color="#7dd3fc" stop-opacity="0.10"/>
+          <stop offset="40%" stop-color="#e0f2fe" stop-opacity="0.18"/>
+          <stop offset="78%" stop-color="#bae6fd" stop-opacity="0.04"/>
           <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect width="210" height="250" fill="url(#frMist2)"/>
-      <g stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.05" stroke-linecap="round">
+      <g stroke="#7dd3fc" stroke-opacity="0.42" stroke-width="1.05" stroke-linecap="round">
         <g class="ny-frost-crystal" transform="translate(24 148)">
           <line x1="-8" y1="0" x2="8" y2="0"/>
           <line x1="0" y1="-8" x2="0" y2="8"/>
@@ -14953,12 +14956,12 @@
         if (built) return;
         built = true;
         const frag = document.createDocumentFragment();
-        // Всего 15 аккуратных мелких снежинок (на телефоне CSS оставляет 9) — чистый GPU-композитор
-        const count = 15;
+        // 28 аккуратных мелких белых снежинок (на телефоне CSS оставляет 14) — чистый GPU-композитор
+        const count = 28;
         for (let i = 0; i < count; i++) {
           const outer = document.createElement('span');
           outer.className = 'ny-flake';
-          outer.style.left = (((i * 4.9 + (i % 3) * 1.9) % 94) + 3).toFixed(1) + '%';
+          outer.style.left = (((i * 3.55 + (i % 4) * 1.35) % 96) + 2).toFixed(1) + '%';
           const fallDur = (13 + (i % 6) * 2.4).toFixed(1) + 's';
           const fallDelay = (-(i * 1.6)).toFixed(2) + 's';
           outer.style.setProperty('animation-duration', fallDur, 'important');
@@ -15331,7 +15334,7 @@
         sunWaveTimer = setTimeout(() => {
           sunWaveEl.classList.remove('is-sweeping');
           sunWaveBusy = false;
-        }, 1600);
+        }, 1900);
       }
 
       if (sunEl) {
@@ -15343,7 +15346,7 @@
           sunEl.classList.remove('is-beaming');
           void sunEl.offsetWidth;
           sunEl.classList.add('is-beaming');
-          setTimeout(() => sunEl.classList.remove('is-beaming'), 680);
+          setTimeout(() => sunEl.classList.remove('is-beaming'), 760);
           playMorningSunChord();
           launchSunWave();
         };
