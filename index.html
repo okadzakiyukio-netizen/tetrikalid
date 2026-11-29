@@ -794,87 +794,128 @@
       box-shadow: 0 0 0 2.5px rgba(129, 140, 248, 0.28);
     }
   
-    /* === НОВОГОДНЯЯ ТЕМА (❄️ переключатель в шапке) === */
+    /* === НОВОГОДНЯЯ ТЕМА (❄️ переключатель в шапке — яркая, уютная, 60 FPS) === */
     html.newyear-theme body {
-      background-color: #f0f7ff !important;
+      background-color: #eaf4ff !important;
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 10%, rgba(251, 191, 36, 0.12), transparent 34%),
-        radial-gradient(rgba(14, 116, 144, 0.08) 1px, transparent 1px) !important;
-      background-size: 100% 100%, 100% 100%, 24px 24px !important;
+        radial-gradient(circle at 10% 6%, rgba(14, 165, 233, 0.18), transparent 36%),
+        radial-gradient(circle at 90% 8%, rgba(220, 38, 38, 0.10), transparent 34%),
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14), transparent 42%),
+        radial-gradient(rgba(2, 132, 199, 0.11) 1.2px, transparent 1.2px) !important;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
     }
     html.dark.newyear-theme body {
-      background-color: #061022 !important;
+      background-color: #050d1f !important;
       background-image:
-        radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.16), transparent 38%),
-        radial-gradient(circle at 85% 12%, rgba(251, 191, 36, 0.10), transparent 34%),
-        radial-gradient(rgba(186, 230, 253, 0.10) 1px, transparent 1px) !important;
-      background-size: 100% 100%, 100% 100%, 26px 26px !important;
+        radial-gradient(circle at 12% 6%, rgba(56, 189, 248, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 10%, rgba(239, 68, 68, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.14), transparent 44%),
+        radial-gradient(rgba(186, 230, 253, 0.14) 1.2px, transparent 1.2px) !important;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px !important;
     }
     html.newyear-theme header {
-      border-bottom-color: rgba(125, 211, 252, 0.55) !important;
-      box-shadow: 0 4px 20px -10px rgba(14, 165, 233, 0.28) !important;
+      padding-top: 10px !important;
+      background: linear-gradient(180deg, rgba(240, 249, 255, 0.96) 0%, rgba(255, 255, 255, 0.94) 100%) !important;
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+      box-shadow: 0 6px 24px -10px rgba(14, 165, 233, 0.35), inset 0 -1px 0 rgba(251, 191, 36, 0.28) !important;
     }
     html.dark.newyear-theme header {
-      background-color: rgba(8, 20, 40, 0.88) !important;
-      border-bottom-color: rgba(56, 189, 248, 0.28) !important;
+      background: linear-gradient(180deg, rgba(9, 24, 48, 0.95) 0%, rgba(11, 20, 38, 0.92) 100%) !important;
+      border-bottom-color: rgba(56, 189, 248, 0.35) !important;
+      box-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(251, 191, 36, 0.25) !important;
     }
+    /* Праздничный инеевый блик сверху карточек */
+    html.newyear-theme article.searchable-block,
+    html.newyear-theme #left-sidebar > div,
+    html.newyear-theme #section-tracker .rounded-2xl.bg-white,
+    html.newyear-theme #section-plan .rounded-2xl.bg-white,
+    html.newyear-theme #section-schedule .rounded-2xl.bg-white {
+      border-color: rgba(125, 211, 252, 0.65) !important;
+      box-shadow: inset 0 2.5px 0 rgba(186, 230, 253, 0.85), 0 8px 24px -14px rgba(14, 116, 144, 0.22) !important;
+    }
+    html.dark.newyear-theme article.searchable-block,
+    html.dark.newyear-theme #left-sidebar > div,
+    html.dark.newyear-theme #section-tracker .rounded-2xl.dark\:bg-slate-900,
+    html.dark.newyear-theme #section-plan .rounded-2xl.dark\:bg-slate-900,
+    html.dark.newyear-theme #section-schedule .rounded-2xl.dark\:bg-slate-900 {
+      border-color: rgba(56, 189, 248, 0.30) !important;
+      box-shadow: inset 0 2px 0 rgba(125, 211, 252, 0.25), 0 14px 32px -14px rgba(0, 0, 0, 0.72) !important;
+    }
+    /* Новогодние баннеры скриптов: глубокий хвойно-сапфирово-рубиновый с золотой рамкой и снежинками */
     html.newyear-theme section[data-script-section] > div.bg-gradient-to-r {
-      background-image: linear-gradient(110deg, #0f3d4c 0%, #1d4ed8 52%, #312e81 100%) !important;
-      box-shadow: 0 10px 26px -12px rgba(14, 116, 144, 0.55), inset 0 1px 0 rgba(254, 240, 138, 0.35) !important;
+      background-image:
+        radial-gradient(circle at 86% 24%, rgba(254, 240, 138, 0.24), transparent 34%),
+        radial-gradient(circle at 14% 85%, rgba(56, 189, 248, 0.26), transparent 40%),
+        linear-gradient(112deg, #064e3b 0%, #0f4c81 52%, #7f1d1d 100%) !important;
+      border: 1px solid rgba(251, 191, 36, 0.45) !important;
+      box-shadow: 0 12px 30px -12px rgba(6, 78, 59, 0.55), inset 0 1px 0 rgba(254, 240, 138, 0.48) !important;
     }
+    /* Активная кнопка ❄️ */
     html.newyear-theme #btn-toggle-newyear {
-      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%) !important;
-      border-color: #38bdf8 !important;
-      color: #0284c7 !important;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22), 0 4px 12px -4px rgba(14, 165, 233, 0.45) !important;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%) !important;
+      border-color: #fbbf24 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 2.5px rgba(251, 191, 36, 0.32), 0 6px 16px -4px rgba(14, 165, 233, 0.65) !important;
     }
-    html.dark.newyear-theme #btn-toggle-newyear {
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.45) 0%, rgba(30, 64, 175, 0.50) 100%) !important;
-      border-color: rgba(56, 189, 248, 0.7) !important;
-      color: #bae6fd !important;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.20), 0 4px 14px -4px rgba(56, 189, 248, 0.45) !important;
+    /* Праздничный бейдж «🎄» на логотипе ТЛ */
+    html.newyear-theme header .w-9.h-9.rounded-xl.bg-gradient-to-br {
+      background-image: linear-gradient(135deg, #dc2626 0%, #059669 100%) !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 6px 14px -4px rgba(220, 38, 38, 0.5) !important;
+      position: relative;
     }
+    /* Новогодняя гирлянда с хвойной нитью и светящимися огоньками */
     #newyear-garland {
       display: none;
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 14px;
+      height: 22px;
       z-index: 46;
       pointer-events: none;
       overflow: hidden;
       justify-content: space-around;
       align-items: flex-start;
-      padding: 0 8px;
-      border-top: 2px solid rgba(15, 118, 110, 0.38);
+      padding: 0 6px;
+      background: linear-gradient(180deg, rgba(6, 78, 59, 0.22) 0%, transparent 100%);
+      border-top: 2.5px solid #047857;
     }
     html.newyear-theme #newyear-garland {
       display: flex;
     }
     .ny-bulb {
-      width: 6px;
-      height: 9px;
-      border-radius: 50% 50% 60% 60%;
-      margin-top: 1px;
-      opacity: 0.92;
-      animation: nyBulbGlow 3.2s ease-in-out infinite;
+      position: relative;
+      width: 9px;
+      height: 13px;
+      border-radius: 45% 45% 55% 55%;
+      margin-top: 2px;
+      opacity: 0.96;
+      animation: nyBulbGlow 2.8s ease-in-out infinite;
     }
-    .ny-bulb:nth-child(4n+1) { background: #fbbf24; box-shadow: 0 2px 8px rgba(251, 191, 36, 0.85); animation-delay: 0s; }
-    .ny-bulb:nth-child(4n+2) { background: #38bdf8; box-shadow: 0 2px 8px rgba(56, 189, 248, 0.85); animation-delay: 0.8s; }
-    .ny-bulb:nth-child(4n+3) { background: #fb7185; box-shadow: 0 2px 8px rgba(251, 113, 133, 0.85); animation-delay: 1.6s; }
-    .ny-bulb:nth-child(4n)   { background: #34d399; box-shadow: 0 2px 8px rgba(52, 211, 153, 0.85); animation-delay: 2.4s; }
+    .ny-bulb::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 2px;
+      width: 5px;
+      height: 3.5px;
+      border-radius: 1px;
+      background: #065f46;
+    }
+    .ny-bulb:nth-child(4n+1) { background: #fbbf24; box-shadow: 0 2px 12px 2px rgba(251, 191, 36, 0.9); animation-delay: 0s; }
+    .ny-bulb:nth-child(4n+2) { background: #ef4444; box-shadow: 0 2px 12px 2px rgba(239, 68, 68, 0.9); animation-delay: 0.7s; }
+    .ny-bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 2px 12px 2px rgba(56, 189, 248, 0.9); animation-delay: 1.4s; }
+    .ny-bulb:nth-child(4n)   { background: #10b981; box-shadow: 0 2px 12px 2px rgba(16, 185, 129, 0.9); animation-delay: 2.1s; }
     @keyframes nyBulbGlow {
-      0%, 100% { opacity: 0.95; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.88); }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.86); }
     }
     #newyear-snow-canvas {
       display: none;
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
       z-index: 45;
       pointer-events: none;
     }
@@ -883,10 +924,6 @@
     }
     @media (max-width: 639px) {
       .ny-bulb:nth-child(even) { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ny-bulb { animation: none !important; }
-      #newyear-snow-canvas { display: none !important; }
     }
   </style>
 </head>
@@ -13708,8 +13745,8 @@
       let w = 0;
       let h = 0;
 
-      const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isEnabled = () => document.documentElement.classList.contains('newyear-theme');
+      const glyphs = ['❄', '❅', '❆'];
 
       function syncBtnAria() {
         const on = isEnabled();
@@ -13719,24 +13756,31 @@
 
       function resizeSnow() {
         const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-        w = window.innerWidth;
-        h = window.innerHeight;
+        w = window.innerWidth || document.documentElement.clientWidth || 1280;
+        h = window.innerHeight || document.documentElement.clientHeight || 800;
         canvas.width = Math.max(1, Math.floor(w * dpr));
         canvas.height = Math.max(1, Math.floor(h * dpr));
         if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
       function initFlakes() {
-        const count = w < 640 ? 28 : 52;
-        flakes = Array.from({ length: count }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 1.2 + Math.random() * 2.4,
-          vy: 0.45 + Math.random() * 0.95,
-          vx: (Math.random() - 0.5) * 0.35,
-          phase: Math.random() * Math.PI * 2,
-          alpha: 0.35 + Math.random() * 0.5
-        }));
+        const count = w < 640 ? 34 : 68;
+        flakes = Array.from({ length: count }, (_, idx) => {
+          const isCrystal = idx % 3 === 0;
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            isCrystal: isCrystal,
+            glyph: glyphs[idx % glyphs.length],
+            size: isCrystal ? (11 + Math.random() * 8) : (2.6 + Math.random() * 3.4),
+            vy: isCrystal ? (0.55 + Math.random() * 0.85) : (0.7 + Math.random() * 1.15),
+            vx: (Math.random() - 0.5) * 0.45,
+            phase: Math.random() * Math.PI * 2,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.018,
+            alpha: isCrystal ? (0.58 + Math.random() * 0.34) : (0.52 + Math.random() * 0.38)
+          };
+        });
       }
 
       function stopSnow() {
@@ -13748,35 +13792,54 @@
       }
 
       function tickSnow() {
-        if (!isEnabled() || document.hidden || prefersReduced()) {
+        if (!isEnabled() || document.hidden) {
           stopSnow();
           return;
         }
         if (!ctx) return;
         ctx.clearRect(0, 0, w, h);
         const dark = document.documentElement.classList.contains('dark');
-        const colorRgb = dark ? '224, 242, 254' : '125, 211, 252';
+        const fillRgb = dark ? '240, 249, 255' : '14, 165, 233';
+        const strokeRgb = dark ? '125, 211, 252' : '255, 255, 255';
+
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
-          f.phase += 0.015;
+          f.phase += 0.016;
           f.y += f.vy;
-          f.x += f.vx + Math.sin(f.phase) * 0.32;
-          if (f.y > h + 6) {
-            f.y = -6;
+          f.x += f.vx + Math.sin(f.phase) * 0.45;
+          if (f.y > h + 16) {
+            f.y = -14;
             f.x = Math.random() * w;
           }
-          if (f.x > w + 6) f.x = -6;
-          else if (f.x < -6) f.x = w + 6;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + colorRgb + ', ' + f.alpha.toFixed(2) + ')';
-          ctx.fill();
+          if (f.x > w + 16) f.x = -14;
+          else if (f.x < -16) f.x = w + 14;
+
+          if (f.isCrystal) {
+            f.rot += f.vrot;
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.font = Math.round(f.size) + 'px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'rgba(' + fillRgb + ', ' + f.alpha.toFixed(2) + ')';
+            ctx.fillText(f.glyph, 0, 0);
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(' + fillRgb + ', ' + f.alpha.toFixed(2) + ')';
+            ctx.fill();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(' + strokeRgb + ', ' + (f.alpha * 0.65).toFixed(2) + ')';
+            ctx.stroke();
+          }
         }
         rafId = requestAnimationFrame(tickSnow);
       }
 
       function startSnowIfNeeded() {
-        if (!isEnabled() || document.hidden || prefersReduced()) {
+        if (!isEnabled() || document.hidden) {
           stopSnow();
           return;
         }
@@ -13791,8 +13854,9 @@
         try { localStorage.setItem(NY_KEY, next ? '1' : '0'); } catch (e) {}
         syncBtnAria();
         if (next) {
+          flakes = [];
           startSnowIfNeeded();
-          if (typeof showToast === 'function') showToast('❄️ Новогодняя тема включена');
+          if (typeof showToast === 'function') showToast('🎄 Новогодняя тема включена!');
         } else {
           stopSnow();
           if (typeof showToast === 'function') showToast('Новогодняя тема выключена');
