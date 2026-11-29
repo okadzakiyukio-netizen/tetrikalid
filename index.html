@@ -830,12 +830,13 @@
     html.newyear-theme:not(.dark) #section-tracker .rounded-2xl.bg-white,
     html.newyear-theme:not(.dark) #section-plan .rounded-2xl.bg-white,
     html.newyear-theme:not(.dark) #section-schedule .rounded-2xl.bg-white {
-      background-color: rgba(255, 255, 255, 0.93) !important;
-      border-color: rgba(125, 211, 252, 0.72) !important;
+      background-color: rgba(248, 252, 255, 0.92) !important;
+      background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.90) 58%, rgba(224, 242, 254, 0.88) 100%) !important;
+      border-color: rgba(125, 211, 252, 0.88) !important;
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-        inset 0 3px 10px -4px rgba(56, 189, 248, 0.28),
-        0 8px 24px -14px rgba(14, 116, 144, 0.18) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 8px 16px -8px rgba(56, 189, 248, 0.42),
+        0 8px 24px -12px rgba(14, 116, 144, 0.22) !important;
     }
     html.dark.newyear-theme article.searchable-block,
     html.dark.newyear-theme #left-sidebar > div,
@@ -1044,8 +1045,9 @@
       opacity: 0.92;
       filter: drop-shadow(0 0 2.5px rgba(254, 240, 138, 0.95));
     }
-    html.dark #newyear-bg-scene .ny-sun-sparkle {
-      opacity: 0;
+    html.dark #newyear-bg-scene .ny-sun-sparkle,
+    html.dark #newyear-bg-scene .ny-bullfinch {
+      display: none;
     }
 
     /* Интерактивный снеговик в левом углу */
@@ -1123,107 +1125,62 @@
       }
     }
 
-    /* === 1. СПЛОШНОЙ СНЕЖНЫЙ КРАЙ ПО ВСЕЙ ШИРИНЕ (баннеры скриптов и 1-й тип карточек) === */
-    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before,
-    html.newyear-theme article.searchable-block:nth-of-type(3n+1)::before {
-      content: '';
-      position: absolute;
-      top: -4px;
-      left: 10px;
-      right: 10px;
-      height: 13px;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%2018%27%20preserveAspectRatio%3D%27none%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27gl%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2768%25%27%20stop-color%3D%27%23f1f5f9%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23dbeafe%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M2%2C10%20C12%2C2%2042%2C2%2078%2C4%20C122%2C6%20164%2C1%20212%2C4%20C264%2C7%20318%2C2%20362%2C4%20C382%2C5%20394%2C5%20398%2C10%20C399%2C12%20394%2C13%20386%2C12%20C368%2C10%20356%2C15%20334%2C13%20C312%2C11%20294%2C9%20268%2C13%20C244%2C16%20226%2C10%20198%2C11%20C172%2C12%20154%2C16%20128%2C12%20C104%2C9%2084%2C14%2060%2C12%20C38%2C10%2018%2C14%206%2C12%20C2%2C11%201%2C11%202%2C10%20Z%27%20fill%3D%27url%28%23gl%29%27%2F%3E%0A%3C%2Fsvg%3E") no-repeat center top / 100% 100%;
-      filter: drop-shadow(0 2px 2.5px rgba(14, 116, 144, 0.14));
-      pointer-events: none;
-      z-index: 6;
-    }
-    html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before,
-    html.dark.newyear-theme article.searchable-block:nth-of-type(3n+1)::before {
-      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%2018%27%20preserveAspectRatio%3D%27none%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27gd%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f8fafc%27%20stop-opacity%3D%270.94%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2765%25%27%20stop-color%3D%27%23e2e8f0%27%20stop-opacity%3D%270.88%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2394a3b8%27%20stop-opacity%3D%270.78%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M2%2C10%20C12%2C2%2042%2C2%2078%2C4%20C122%2C6%20164%2C1%20212%2C4%20C264%2C7%20318%2C2%20362%2C4%20C382%2C5%20394%2C5%20398%2C10%20C399%2C12%20394%2C13%20386%2C12%20C368%2C10%20356%2C15%20334%2C13%20C312%2C11%20294%2C9%20268%2C13%20C244%2C16%20226%2C10%20198%2C11%20C172%2C12%20154%2C16%20128%2C12%20C104%2C9%2084%2C14%2060%2C12%20C38%2C10%2018%2C14%206%2C12%20C2%2C11%201%2C11%202%2C10%20Z%27%20fill%3D%27url%28%23gd%29%27%2F%3E%0A%3C%2Fsvg%3E");
-      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
-    }
-
-    /* === 2. УГЛОВЫЕ СНЕЖНЫЕ «ПОДУШКИ» ПО СКРУГЛЕНИЮ rounded-2xl (сайдбар, поповер и 2-й тип карточек) === */
+    /* === ЧИСТЫЙ СНЕЖНЫЙ КРАЙ ПО КОНТУРУ КАРТОЧЕК (без растянутых SVG и «нашлёпок») === */
+    html.newyear-theme article.searchable-block::before,
     html.newyear-theme #left-sidebar > div::before,
-    html.newyear-theme #weather-popover::before,
-    html.newyear-theme article.searchable-block:nth-of-type(3n+2)::before {
+    html.newyear-theme #weather-popover::before {
       content: '';
       position: absolute;
-      top: -2px;
-      left: -1px;
-      width: 92px;
-      height: 28px;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2096%2030%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27cl%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2772%25%27%20stop-color%3D%27%23f8fafc%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23dbeafe%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M1%2C21%20C1%2C9%209%2C1%2022%2C1%20C38%2C1%2054%2C2%2072%2C3%20C84%2C4%2093%2C5%2094%2C8%20C94%2C10%2088%2C11%2080%2C10%20C70%2C9%2063%2C14%2053%2C13%20C42%2C12%2036%2C9%2026%2C12%20C17%2C15%2014%2C22%209%2C25%20C5%2C27%201%2C26%201%2C21%20Z%27%20fill%3D%27url%28%23cl%29%27%2F%3E%0A%3C%2Fsvg%3E") no-repeat left top / 100% 100%;
-      filter: drop-shadow(0 2px 2.5px rgba(14, 116, 144, 0.14));
+      top: -1px;
+      left: 6px;
+      right: 6px;
+      height: 5px;
+      border-radius: 12px 12px 4px 4px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 65%, rgba(186, 230, 253, 0.55) 100%);
+      box-shadow: 0 2px 5px rgba(14, 116, 144, 0.14);
       pointer-events: none;
       z-index: 6;
     }
+    html.dark.newyear-theme article.searchable-block::before,
     html.dark.newyear-theme #left-sidebar > div::before,
-    html.dark.newyear-theme #weather-popover::before,
-    html.dark.newyear-theme article.searchable-block:nth-of-type(3n+2)::before {
-      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2096%2030%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27cd%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f8fafc%27%20stop-opacity%3D%270.95%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2768%25%27%20stop-color%3D%27%23e2e8f0%27%20stop-opacity%3D%270.88%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2394a3b8%27%20stop-opacity%3D%270.78%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M1%2C21%20C1%2C9%209%2C1%2022%2C1%20C38%2C1%2054%2C2%2072%2C3%20C84%2C4%2093%2C5%2094%2C8%20C94%2C10%2088%2C11%2080%2C10%20C70%2C9%2063%2C14%2053%2C13%20C42%2C12%2036%2C9%2026%2C12%20C17%2C15%2014%2C22%209%2C25%20C5%2C27%201%2C26%201%2C21%20Z%27%20fill%3D%27url%28%23cd%29%27%2F%3E%0A%3C%2Fsvg%3E");
-      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
-    }
-    /* Первая карточка сайдбара — плотно на кромке без обрезки и без сдвига вниз */
-    html.newyear-theme #left-sidebar > div:first-child::before {
-      top: -1px;
-      height: 25px;
-    }
-    /* Зеркальная угловая подушка справа (2-я карточка сайдбара и 2-й тип карточек этапов) */
-    html.newyear-theme #left-sidebar > div:nth-child(2)::before,
-    html.newyear-theme article.searchable-block:nth-of-type(3n+2)::before {
-      left: auto;
-      right: -1px;
-      transform: scaleX(-1);
+    html.dark.newyear-theme #weather-popover::before {
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.92) 0%, rgba(226, 232, 240, 0.78) 65%, rgba(148, 163, 184, 0.30) 100%);
+      box-shadow: 0 2px 7px rgba(56, 189, 248, 0.22);
     }
 
-    /* === 3. МОРОЗНЫЙ ИНЕЙ + КРОШЕЧНЫЕ СТЕКЛЯННЫЕ СОСУЛЬКИ === */
-    /* На 3-м типе карточек этапов: ледяная кромка с 3 сосульками */
-    html.newyear-theme article.searchable-block:nth-of-type(3n)::before {
-      content: '';
-      position: absolute;
-      top: -3px;
-      left: 22px;
-      width: 88px;
-      height: 17px;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2096%2024%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27il%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.95%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%23bae6fd%27%20stop-opacity%3D%270.85%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.55%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M2%2C2%20Q48%2C4%2094%2C2%20Q94%2C5%2086%2C5%20L78%2C5%20L75%2C14%20L72%2C5%20L49%2C5%20L45%2C21%20L41%2C5%20L24%2C5%20L21%2C15%20L18%2C5%20L8%2C5%20Q2%2C5%202%2C2%20Z%27%20fill%3D%27url%28%23il%29%27%2F%3E%0A%20%20%3Cpath%20d%3D%27M45%2C5%20L45%2C18%20M21%2C5%20L21%2C12%20M75%2C5%20L75%2C11%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%270.9%27%20stroke-opacity%3D%270.85%27%20stroke-linecap%3D%27round%27%2F%3E%0A%3C%2Fsvg%3E") no-repeat left top / 100% 100%;
-      filter: drop-shadow(0 2px 3px rgba(14, 165, 233, 0.22));
-      pointer-events: none;
-      z-index: 6;
-    }
-    /* Пара сосулек справа на баннерах скриптов, слева на 2-м типе карточек и справа на 3-й карточке сайдбара */
-    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
-    html.newyear-theme article.searchable-block:nth-of-type(3n+2)::after,
-    html.newyear-theme #left-sidebar > div:nth-child(3)::after {
+    /* На широких цветных баннерах скриптов: чуть более пушистая ровная снежная кромка + пара деликатных сосулек */
+    html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before {
       content: '';
       position: absolute;
       top: -2px;
-      right: 78px;
-      width: 64px;
-      height: 15px;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2096%2024%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27il%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.95%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%23bae6fd%27%20stop-opacity%3D%270.85%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.55%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M2%2C2%20Q48%2C4%2094%2C2%20Q94%2C5%2086%2C5%20L78%2C5%20L75%2C14%20L72%2C5%20L49%2C5%20L45%2C21%20L41%2C5%20L24%2C5%20L21%2C15%20L18%2C5%20L8%2C5%20Q2%2C5%202%2C2%20Z%27%20fill%3D%27url%28%23il%29%27%2F%3E%0A%20%20%3Cpath%20d%3D%27M45%2C5%20L45%2C18%20M21%2C5%20L21%2C12%20M75%2C5%20L75%2C11%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%270.9%27%20stroke-opacity%3D%270.85%27%20stroke-linecap%3D%27round%27%2F%3E%0A%3C%2Fsvg%3E") no-repeat right top / 100% 100%;
-      filter: drop-shadow(0 2px 3px rgba(14, 165, 233, 0.22));
+      left: 8px;
+      right: 8px;
+      height: 7px;
+      border-radius: 14px 14px 6px 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 70%, rgba(186, 230, 253, 0.75) 100%);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
       pointer-events: none;
       z-index: 6;
     }
-    html.newyear-theme article.searchable-block:nth-of-type(3n+2)::after {
-      top: -3px;
-      right: auto;
-      left: 24px;
-      width: 72px;
-      height: 16px;
+    html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::before {
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.94) 0%, rgba(226, 232, 240, 0.82) 70%, rgba(148, 163, 184, 0.35) 100%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
     }
     html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after {
-      top: 5px;
-      right: 120px;
-      width: 82px;
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 126px;
+      width: 68px;
+      height: 15px;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%2016%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27il2%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.96%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23e0f2fe%27%20stop-opacity%3D%270.88%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%237dd3fc%27%20stop-opacity%3D%270.45%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M0%2C0%20L72%2C0%20L72%2C2%20L60%2C2%20L58%2C9%20L56%2C2%20L38%2C2%20L35%2C14%20L32%2C2%20L16%2C2%20L14%2C10%20L12%2C2%20L0%2C2%20Z%27%20fill%3D%27url%28%23il2%29%27%2F%3E%0A%3C%2Fsvg%3E") no-repeat right top / contain;
+      filter: drop-shadow(0 1.5px 2px rgba(14, 165, 233, 0.20));
+      pointer-events: none;
+      z-index: 6;
     }
-    html.dark.newyear-theme article.searchable-block:nth-of-type(3n)::before,
-    html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
-    html.dark.newyear-theme article.searchable-block:nth-of-type(3n+2)::after,
-    html.dark.newyear-theme #left-sidebar > div:nth-child(3)::after {
-      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2096%2024%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27id%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f0f9ff%27%20stop-opacity%3D%270.92%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%237dd3fc%27%20stop-opacity%3D%270.78%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.35%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M2%2C2%20Q48%2C4%2094%2C2%20Q94%2C5%2086%2C5%20L78%2C5%20L75%2C14%20L72%2C5%20L49%2C5%20L45%2C21%20L41%2C5%20L24%2C5%20L21%2C15%20L18%2C5%20L8%2C5%20Q2%2C5%202%2C2%20Z%27%20fill%3D%27url%28%23id%29%27%2F%3E%0A%20%20%3Cpath%20d%3D%27M45%2C5%20L45%2C18%20M21%2C5%20L21%2C12%20M75%2C5%20L75%2C11%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%270.9%27%20stroke-opacity%3D%270.9%27%20stroke-linecap%3D%27round%27%2F%3E%0A%3C%2Fsvg%3E");
-      filter: drop-shadow(0 2px 6px rgba(56, 189, 248, 0.45));
+    html.dark.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after {
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%2016%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27id2%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f0f9ff%27%20stop-opacity%3D%270.92%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23bae6fd%27%20stop-opacity%3D%270.72%27%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.28%27%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20d%3D%27M0%2C0%20L72%2C0%20L72%2C2%20L60%2C2%20L58%2C9%20L56%2C2%20L38%2C2%20L35%2C14%20L32%2C2%20L16%2C2%20L14%2C10%20L12%2C2%20L0%2C2%20Z%27%20fill%3D%27url%28%23id2%29%27%2F%3E%0A%3C%2Fsvg%3E");
+      filter: drop-shadow(0 2px 5px rgba(56, 189, 248, 0.40));
     }
 
 
@@ -14284,16 +14241,16 @@
       <rect x="87" y="142" width="6" height="24" fill="#fbbf24"/>
       <rect x="76" y="151" width="28" height="5" fill="#fbbf24"/>
       <path d="M90,142 C84,135 78,139 85,142 M90,142 C96,135 102,139 95,142" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-      <!-- Снегирь с красной грудкой на ветке ёлки -->
-      <g class="ny-bullfinch">
-        <path d="M77,89 L70,94 L73,95 L79,91 Z" fill="#1e293b"/>
-        <ellipse cx="83" cy="87" rx="7.5" ry="5.8" fill="#ef4444"/>
-        <path d="M78,83 C82,81 87,82 90,85 C87,88 81,88 77,86 Z" fill="#64748b"/>
-        <path d="M80,85.5 L86,85.5" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
-        <circle cx="88.5" cy="82.5" r="3.6" fill="#1e293b"/>
-        <circle cx="89.6" cy="81.8" r="0.85" fill="#ffffff"/>
-        <polygon points="91.8,82.2 95,83.4 91.6,84.4" fill="#334155"/>
-        <path d="M82,92 L81,95 M85,92 L86,95" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+      <!-- Снегирь с яркой красной грудкой на левой ветке ёлки (всегда на виду в светлой теме) -->
+      <g class="ny-bullfinch" transform="translate(-44, -2) scale(1.12)">
+        <path d="M77,89 L69,94 L72,96 L79,91 Z" fill="#0f172a"/>
+        <ellipse cx="83" cy="87" rx="8" ry="6.2" fill="#ef4444"/>
+        <path d="M78,83 C82,80.5 87,81.5 90,85 C87,88 81,88 77,86 Z" fill="#64748b"/>
+        <path d="M80,85.5 L86.5,85.5" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="88.5" cy="82.2" r="3.8" fill="#0f172a"/>
+        <circle cx="89.7" cy="81.5" r="0.9" fill="#ffffff"/>
+        <polygon points="92,81.8 95.8,83.2 91.8,84.4" fill="#334155"/>
+        <path d="M82,92.5 L81,96 M85,92.5 L86,96" stroke="#334155" stroke-width="1.1" stroke-linecap="round"/>
       </g>
       <!-- Солнечные блики-искринки на снегу (светлая тема) -->
       <path class="ny-sun-sparkle" d="M24,160 L25.6,164 L29.5,165.5 L25.6,167 L24,171 L22.4,167 L18.5,165.5 L22.4,164 Z" fill="#ffffff"/>
@@ -14367,47 +14324,80 @@
   </div>
   <div id="ny-snowman-bubble" aria-hidden="true">Хорошей смены! ⛄</div>
 
-  <!-- Морозные кружевные узоры по верхним углам экрана (светлая тема) -->
+  <!-- Мягкий морозный иней по верхним углам окна (только в светлой теме) -->
   <div id="ny-frost-corners" aria-hidden="true">
-    <svg class="ny-frost-tl" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="ny-frost-tl" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="frg1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(45) scale(155)">
-          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
-          <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.22"/>
+        <radialGradient id="frMist1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(45) scale(175)">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+          <stop offset="35%" stop-color="#e0f2fe" stop-opacity="0.48"/>
+          <stop offset="70%" stop-color="#bae6fd" stop-opacity="0.14"/>
           <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <path d="M0,0 L150,0 C110,16 68,42 42,76 C22,102 10,126 0,150 Z" fill="url(#frg1)"/>
-      <g stroke="#7dd3fc" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round">
-        <path d="M2,2 C28,12 52,28 74,50 M26,12 L40,6 M44,22 L58,14 M58,34 L72,28 M34,19 L28,34 M50,30 L42,46"/>
-        <path d="M2,18 C16,38 26,62 32,92 M14,38 L26,44 M22,58 L35,62 M16,52 L6,64 M26,74 L14,84"/>
-        <path d="M18,2 C46,10 78,12 112,8 M54,8 L66,18 M82,10 L92,20"/>
+      <rect width="180" height="180" fill="url(#frMist1)"/>
+      <g stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round">
+        <!-- Деликатный кристалл 1 -->
+        <g transform="translate(26 26)">
+          <line x1="-10" y1="0" x2="10" y2="0"/>
+          <line x1="0" y1="-10" x2="0" y2="10"/>
+          <line x1="-7" y1="-7" x2="7" y2="7"/>
+          <line x1="7" y1="-7" x2="-7" y2="7"/>
+          <circle cx="0" cy="0" r="2.2" fill="#ffffff" fill-opacity="0.85" stroke="none"/>
+        </g>
+        <!-- Деликатный кристалл 2 -->
+        <g transform="translate(64 18) scale(0.65)">
+          <line x1="-9" y1="0" x2="9" y2="0"/>
+          <line x1="0" y1="-9" x2="0" y2="9"/>
+          <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
+          <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
+        </g>
+        <!-- Деликатный кристалл 3 -->
+        <g transform="translate(20 68) scale(0.55)">
+          <line x1="-9" y1="0" x2="9" y2="0"/>
+          <line x1="0" y1="-9" x2="0" y2="9"/>
+          <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
+          <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
+        </g>
       </g>
-      <g stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.9" stroke-linecap="round">
-        <path d="M16,16 L24,24 M24,16 L16,24 M20,14 L20,26 M14,20 L26,20"/>
-        <path d="M44,10 L48,14 M48,10 L44,14"/>
-        <path d="M12,48 L16,52 M16,48 L12,52"/>
-      </g>
+      <circle cx="48" cy="40" r="1.5" fill="#ffffff" fill-opacity="0.8"/>
+      <circle cx="88" cy="14" r="1.2" fill="#ffffff" fill-opacity="0.7"/>
+      <circle cx="14" cy="94" r="1.2" fill="#ffffff" fill-opacity="0.7"/>
     </svg>
-    <svg class="ny-frost-tr" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="ny-frost-tr" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="frg2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(45) scale(155)">
-          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
-          <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.22"/>
+        <radialGradient id="frMist2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(45) scale(175)">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+          <stop offset="35%" stop-color="#e0f2fe" stop-opacity="0.48"/>
+          <stop offset="70%" stop-color="#bae6fd" stop-opacity="0.14"/>
           <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <path d="M0,0 L150,0 C110,16 68,42 42,76 C22,102 10,126 0,150 Z" fill="url(#frg2)"/>
-      <g stroke="#7dd3fc" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round">
-        <path d="M2,2 C28,12 52,28 74,50 M26,12 L40,6 M44,22 L58,14 M58,34 L72,28 M34,19 L28,34 M50,30 L42,46"/>
-        <path d="M2,18 C16,38 26,62 32,92 M14,38 L26,44 M22,58 L35,62 M16,52 L6,64 M26,74 L14,84"/>
-        <path d="M18,2 C46,10 78,12 112,8 M54,8 L66,18 M82,10 L92,20"/>
+      <rect width="180" height="180" fill="url(#frMist2)"/>
+      <g stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round">
+        <g transform="translate(26 26)">
+          <line x1="-10" y1="0" x2="10" y2="0"/>
+          <line x1="0" y1="-10" x2="0" y2="10"/>
+          <line x1="-7" y1="-7" x2="7" y2="7"/>
+          <line x1="7" y1="-7" x2="-7" y2="7"/>
+          <circle cx="0" cy="0" r="2.2" fill="#ffffff" fill-opacity="0.85" stroke="none"/>
+        </g>
+        <g transform="translate(64 18) scale(0.65)">
+          <line x1="-9" y1="0" x2="9" y2="0"/>
+          <line x1="0" y1="-9" x2="0" y2="9"/>
+          <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
+          <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
+        </g>
+        <g transform="translate(20 68) scale(0.55)">
+          <line x1="-9" y1="0" x2="9" y2="0"/>
+          <line x1="0" y1="-9" x2="0" y2="9"/>
+          <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5"/>
+          <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5"/>
+        </g>
       </g>
-      <g stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.9" stroke-linecap="round">
-        <path d="M16,16 L24,24 M24,16 L16,24 M20,14 L20,26 M14,20 L26,20"/>
-        <path d="M44,10 L48,14 M48,10 L44,14"/>
-        <path d="M12,48 L16,52 M16,48 L12,52"/>
-      </g>
+      <circle cx="48" cy="40" r="1.5" fill="#ffffff" fill-opacity="0.8"/>
+      <circle cx="88" cy="14" r="1.2" fill="#ffffff" fill-opacity="0.7"/>
+      <circle cx="14" cy="94" r="1.2" fill="#ffffff" fill-opacity="0.7"/>
     </svg>
   </div>
 
@@ -14694,27 +14684,52 @@
         setTimeout(() => { try { ctx.close(); } catch (e) {} }, 700);
       }
 
-      if (snowmanGroup) {
-        snowmanGroup.addEventListener('click', (e) => {
-          e.stopPropagation();
-          clearTimeout(snowmanHopTimer);
+      function triggerSnowmanHop() {
+        if (!snowmanGroup || !isEnabled()) return;
+        clearTimeout(snowmanHopTimer);
+        snowmanGroup.classList.remove('is-hopping');
+        void snowmanGroup.getBoundingClientRect();
+        snowmanGroup.classList.add('is-hopping');
+        playSnowmanChime();
+        if (snowmanBubble) {
+          snowmanBubble.textContent = snowmanWishes[snowmanWishIdx % snowmanWishes.length];
+          snowmanWishIdx += 1;
+          snowmanBubble.classList.add('is-visible');
+          clearTimeout(snowmanBubbleTimer);
+          snowmanBubbleTimer = setTimeout(() => {
+            snowmanBubble.classList.remove('is-visible');
+          }, 2600);
+        }
+        snowmanHopTimer = setTimeout(() => {
           snowmanGroup.classList.remove('is-hopping');
-          void snowmanGroup.getBoundingClientRect();
-          snowmanGroup.classList.add('is-hopping');
-          playSnowmanChime();
-          if (snowmanBubble) {
-            snowmanBubble.textContent = snowmanWishes[snowmanWishIdx % snowmanWishes.length];
-            snowmanWishIdx += 1;
-            snowmanBubble.classList.add('is-visible');
-            clearTimeout(snowmanBubbleTimer);
-            snowmanBubbleTimer = setTimeout(() => {
-              snowmanBubble.classList.remove('is-visible');
-            }, 2600);
+        }, 680);
+      }
+
+      function isPointOnSnowman(x, y) {
+        if (!snowmanGroup || !isEnabled()) return false;
+        const r = snowmanGroup.getBoundingClientRect();
+        if (!r || r.width < 10 || r.height < 10) return false;
+        return x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
+      }
+
+      if (snowmanGroup) {
+        // Ловим клик по координатам снеговика на свободном фоне (даже если контейнер сетки z-[1] выше фона z-0)
+        document.addEventListener('click', (e) => {
+          if (!isEnabled()) return;
+          if (e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"]')) return;
+          if (isPointOnSnowman(e.clientX, e.clientY)) {
+            triggerSnowmanHop();
           }
-          snowmanHopTimer = setTimeout(() => {
-            snowmanGroup.classList.remove('is-hopping');
-          }, 680);
         });
+        document.addEventListener('mousemove', (e) => {
+          if (!isEnabled()) return;
+          const overCard = e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"]');
+          if (!overCard && isPointOnSnowman(e.clientX, e.clientY)) {
+            document.body.style.cursor = 'pointer';
+          } else if (document.body.style.cursor === 'pointer') {
+            document.body.style.cursor = '';
+          }
+        }, { passive: true });
       }
     })();
   </script>
