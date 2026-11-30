@@ -857,9 +857,19 @@
     /* Зимний эмбиент и ёлочка смены */
     #ny-ambient-wrap {
       display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 76px;
+      z-index: 42;
     }
-    html.newyear-theme #ny-ambient-wrap:not(.ny-ambient-hidden-by-setting) {
+    html.newyear-theme #ny-ambient-wrap {
       display: inline-flex;
+    }
+    @media (max-width: 1023px) {
+      #ny-ambient-wrap {
+        bottom: 84px;
+        right: 64px;
+      }
     }
     #ny-shift-tree-card {
       display: none;
@@ -1321,10 +1331,13 @@
       0%, 100% { opacity: 0.78; transform: scale(0.96); }
       50%      { opacity: 1; transform: scale(1.06); }
     }
+    .ny-snowman-lantern {
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.92)) drop-shadow(0 0 20px rgba(245, 158, 11, 0.65));
+    }
     .ny-lantern-halo {
       transform-box: fill-box;
       transform-origin: center;
-      animation: nyLanternFlicker 2.6s ease-in-out infinite;
+      animation: nyLanternFlicker 2.4s ease-in-out infinite;
     }
 
     /* Тёмная тема: золотая окантовка столбиков зарплаты и мягкое свечение текущего месяца */
@@ -2577,29 +2590,6 @@
           </div>
           </div>
 
-          <div id="ny-ambient-wrap" class="relative shrink-0">
-            <button id="btn-ny-ambient" type="button" aria-label="Зимний эмбиент" aria-expanded="false" title="Тихий зимний эмбиент (Камин / Метель)" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-amber-500 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-300 dark:hover:border-amber-700 transition shadow-sm">
-              <span id="ny-ambient-icon" class="text-sm leading-none">🔥</span>
-            </button>
-            <div id="ny-ambient-popover" class="hidden absolute right-0 top-full mt-2 w-56 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 space-y-2.5 text-xs">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-slate-800 dark:text-slate-100">Зимний эмбиент</span>
-                <span id="ny-ambient-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Выкл</span>
-              </div>
-              <div class="grid grid-cols-3 gap-1">
-                <button type="button" data-ambient-mode="off" class="ny-ambient-mode-btn py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white transition">Выкл</button>
-                <button type="button" data-ambient-mode="fireplace" class="ny-ambient-mode-btn py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition">🔥 Камин</button>
-                <button type="button" data-ambient-mode="wind" class="ny-ambient-mode-btn py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition">🌬️ Метель</button>
-              </div>
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                  <span>Громкость</span>
-                  <span id="ny-ambient-vol-label" class="font-bold text-slate-700 dark:text-slate-200">35%</span>
-                </div>
-                <input id="ny-ambient-volume" type="range" min="0" max="100" value="35" class="w-full accent-indigo-600 cursor-pointer h-1.5" />
-              </div>
-            </div>
-          </div>
           <button id="btn-toggle-newyear" type="button" aria-label="Новогодняя тема" aria-pressed="false" title="Новогодняя тема (вкл / выкл)" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sky-500 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:border-sky-300 dark:hover:border-sky-700 transition shadow-sm shrink-0">
             <span class="text-sm leading-none">❄️</span>
           </button>
@@ -2632,10 +2622,6 @@
               <button id="btn-open-welcome-modal" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                 <span class="w-4 text-center font-black text-indigo-600 dark:text-indigo-400">?</span>
                 <span>Быстрый гид по сайту</span>
-              </button>
-              <button id="btn-toggle-ambient-setting" type="button" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                <span class="flex items-center gap-2.5"><span class="w-4 text-center">🔥</span><span>Зимний эмбиент</span></span>
-                <span id="ambient-setting-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">Вкл</span>
               </button>
 
             </div>
@@ -4072,6 +4058,53 @@
           </div>
         </div>
 
+        <!-- Новогодняя ёлочка прогресса смены (всегда на виду в ❄️ теме) -->
+        <div id="ny-shift-tree-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm">
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div id="ny-shift-tree-svg-wrap" class="w-24 h-22 shrink-0 cursor-pointer select-none transition-transform duration-200 hover:scale-105" title="Нажмите на ёлочку">
+              <svg viewBox="0 0 200 175" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <ellipse cx="100" cy="160" rx="68" ry="10" fill="#e0f2fe" fill-opacity="0.75"/>
+                <rect x="91" y="138" width="18" height="22" rx="3" fill="#78350f"/>
+                <polygon points="100,48 44,142 156,142" fill="#065f46"/>
+                <polygon points="100,32 54,108 146,108" fill="#047857"/>
+                <polygon points="100,18 66,74 134,74" fill="#059669"/>
+                <path d="M56,122 Q100,136 144,122" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.5" fill="none" stroke-dasharray="3 3"/>
+                <path d="M68,90 Q100,101 132,90" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.5" fill="none" stroke-dasharray="3 3"/>
+                <path d="M80,58 Q100,66 120,58" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.5" fill="none" stroke-dasharray="3 3"/>
+                <circle class="ny-tree-orn" data-step="1" cx="72" cy="130" r="5" fill="#475569" data-lit="#ef4444"/>
+                <circle class="ny-tree-orn" data-step="2" cx="128" cy="130" r="5" fill="#475569" data-lit="#fbbf24"/>
+                <circle class="ny-tree-orn" data-step="3" cx="100" cy="126" r="5" fill="#475569" data-lit="#38bdf8"/>
+                <circle class="ny-tree-orn" data-step="4" cx="78" cy="98" r="4.8" fill="#475569" data-lit="#f472b6"/>
+                <circle class="ny-tree-orn" data-step="5" cx="122" cy="98" r="4.8" fill="#475569" data-lit="#10b981"/>
+                <circle class="ny-tree-orn" data-step="6" cx="100" cy="94" r="4.8" fill="#475569" data-lit="#fbbf24"/>
+                <circle class="ny-tree-orn" data-step="7" cx="84" cy="68" r="4.5" fill="#475569" data-lit="#38bdf8"/>
+                <circle class="ny-tree-orn" data-step="8" cx="116" cy="68" r="4.5" fill="#475569" data-lit="#ef4444"/>
+                <circle class="ny-tree-orn" data-step="9" cx="100" cy="54" r="4.5" fill="#475569" data-lit="#f472b6"/>
+                <circle class="ny-tree-orn" data-step="10" cx="100" cy="39" r="4.2" fill="#475569" data-lit="#fde047"/>
+                <polygon id="ny-tree-star" points="100,4 103.5,12.5 112.5,13 105.5,18.5 108,27 100,22 92,27 94.5,18.5 87.5,13 96.5,12.5" fill="#64748b"/>
+              </svg>
+            </div>
+            <div class="flex-1 w-full space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span>🎄</span>
+                    <span>Ёлочка смены</span>
+                  </h3>
+                  <p id="ny-shift-tree-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Игрушки зажигаются с каждой записью за сегодня</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="ny-shift-tree-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">0 / 45 (0%)</span>
+                  <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                    <span>Норма:</span>
+                    <input id="ny-tree-norm-input" type="number" min="1" max="500" value="45" class="w-14 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-center font-bold text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Two-Column Workspace: Left = Основной блок (Новая запись + Мои записи без ссылок), Right = Таблица перезвонов -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
@@ -4313,54 +4346,7 @@
               </div>
             </div>
 
-            <!-- Новогодняя ёлочка прогресса смены (только в ❄️ теме) -->
-            <div id="ny-shift-tree-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span>🎄</span>
-                    <span>Ёлочка смены</span>
-                  </h3>
-                  <p id="ny-shift-tree-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Игрушки зажигаются с каждой записью за сегодня</p>
-                </div>
-                <span id="ny-shift-tree-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">0 / 45 (0%)</span>
-              </div>
 
-              <div class="flex items-center justify-between gap-3 pt-1">
-                <div id="ny-shift-tree-svg-wrap" class="w-40 h-36 mx-auto cursor-pointer select-none transition-transform duration-200 hover:scale-[1.03]" title="Нажмите на ёлочку">
-                  <svg viewBox="0 0 200 175" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                    <ellipse cx="100" cy="160" rx="68" ry="10" fill="#e0f2fe" fill-opacity="0.75"/>
-                    <rect x="91" y="138" width="18" height="22" rx="3" fill="#78350f"/>
-                    <polygon points="100,48 44,142 156,142" fill="#065f46"/>
-                    <polygon points="100,32 54,108 146,108" fill="#047857"/>
-                    <polygon points="100,18 66,74 134,74" fill="#059669"/>
-                    <path d="M56,122 Q100,136 144,122" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.5" fill="none" stroke-dasharray="3 3"/>
-                    <path d="M68,90 Q100,101 132,90" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.5" fill="none" stroke-dasharray="3 3"/>
-                    <path d="M80,58 Q100,66 120,58" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.5" fill="none" stroke-dasharray="3 3"/>
-                    <!-- 10 огоньков-игрушек (зажигаются по 10% прогресса) -->
-                    <circle class="ny-tree-orn" data-step="1" cx="72" cy="130" r="5" fill="#475569" data-lit="#ef4444"/>
-                    <circle class="ny-tree-orn" data-step="2" cx="128" cy="130" r="5" fill="#475569" data-lit="#fbbf24"/>
-                    <circle class="ny-tree-orn" data-step="3" cx="100" cy="126" r="5" fill="#475569" data-lit="#38bdf8"/>
-                    <circle class="ny-tree-orn" data-step="4" cx="78" cy="98" r="4.8" fill="#475569" data-lit="#f472b6"/>
-                    <circle class="ny-tree-orn" data-step="5" cx="122" cy="98" r="4.8" fill="#475569" data-lit="#10b981"/>
-                    <circle class="ny-tree-orn" data-step="6" cx="100" cy="94" r="4.8" fill="#475569" data-lit="#fbbf24"/>
-                    <circle class="ny-tree-orn" data-step="7" cx="84" cy="68" r="4.5" fill="#475569" data-lit="#38bdf8"/>
-                    <circle class="ny-tree-orn" data-step="8" cx="116" cy="68" r="4.5" fill="#475569" data-lit="#ef4444"/>
-                    <circle class="ny-tree-orn" data-step="9" cx="100" cy="54" r="4.5" fill="#475569" data-lit="#f472b6"/>
-                    <circle class="ny-tree-orn" data-step="10" cx="100" cy="39" r="4.2" fill="#475569" data-lit="#fde047"/>
-                    <!-- Звезда на макушке (горит при 100%) -->
-                    <polygon id="ny-tree-star" points="100,4 103.5,12.5 112.5,13 105.5,18.5 108,27 100,22 92,27 94.5,18.5 87.5,13 96.5,12.5" fill="#64748b"/>
-                  </svg>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px]">
-                <span class="text-slate-500 dark:text-slate-400">Дневная норма (предм.):</span>
-                <div class="flex items-center gap-1.5">
-                  <input id="ny-tree-norm-input" type="number" min="1" max="500" value="45" class="w-16 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-center font-bold text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                </div>
-              </div>
-            </div>
           </div>
 
         </div>
@@ -15085,15 +15071,17 @@
         <ellipse cx="8" cy="2.5" rx="6.5" ry="2.2" fill="#f8fafc"/>
         <ellipse cx="8" cy="2.6" rx="5" ry="1.4" fill="#78350f"/>
       </g>
-      <!-- Маленький тёплый фонарик (тёмная тема) -->
-      <g class="ny-snowman-lantern" transform="translate(201, 149)">
-        <circle class="ny-lantern-halo" cx="9" cy="14" r="14" fill="#fbbf24" fill-opacity="0.24"/>
-        <path d="M5,4 C5,0 13,0 13,4" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
-        <polygon points="3,5 15,5 13,3 5,3" fill="#334155"/>
-        <rect x="4" y="5" width="10" height="14" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-        <rect x="6" y="7" width="6" height="10" rx="1" fill="#fef08a" fill-opacity="0.88"/>
-        <path d="M9,9 C10.6,11.2 10.6,13.5 9,14.5 C7.4,13.5 7.4,11.2 9,9 Z" fill="#f97316"/>
-        <rect x="3" y="19" width="12" height="2.5" rx="1" fill="#334155"/>
+      <!-- Крупный тёплый фонарик со свечением (тёмная тема) -->
+      <g class="ny-snowman-lantern" transform="translate(198, 134) scale(1.48)">
+        <circle class="ny-lantern-halo" cx="9" cy="12" r="19" fill="#fde047" fill-opacity="0.34"/>
+        <circle cx="9" cy="12" r="11" fill="#fbbf24" fill-opacity="0.32"/>
+        <path d="M5,4 C5,0 13,0 13,4" stroke="#cbd5e1" stroke-width="1.6" fill="none"/>
+        <polygon points="2.5,5.5 15.5,5.5 13,3 5,3" fill="#475569"/>
+        <rect x="4" y="5.5" width="10" height="14" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/>
+        <rect x="5.5" y="7" width="7" height="11" rx="1" fill="#fef9c3"/>
+        <path d="M9,8.5 C11,11 11,13.8 9,15 C7,13.8 7,11 9,8.5 Z" fill="#f97316"/>
+        <path d="M9,10.2 C10,11.6 10,13 9,13.8 C8,13 8,11.6 9,10.2 Z" fill="#fef9c3"/>
+        <rect x="2.5" y="19.5" width="13" height="2.8" rx="1" fill="#475569"/>
       </g>
     </svg>
 
@@ -15135,6 +15123,29 @@
       <path class="ny-sun-sparkle" d="M88,166 L89.2,169 L92,170.2 L89.2,171.4 L88,174.4 L86.8,171.4 L84,170.2 L86.8,169 Z" fill="#fef9c3"/>
       <path class="ny-sun-sparkle" d="M198,21 L199.2,24 L202,25.2 L199.2,26.4 L198,29.4 L196.8,26.4 L194,25.2 L196.8,24 Z" fill="#ffffff"/>
     </svg>
+  </div>
+  <div id="ny-ambient-wrap">
+    <button id="btn-ny-ambient" type="button" aria-label="Зимний эмбиент" aria-expanded="false" title="Зимний эмбиент (Камин / Метель)" class="inline-flex items-center justify-center w-10 h-10 rounded-2xl border border-amber-300/70 dark:border-amber-500/40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-amber-500 dark:text-amber-400 hover:scale-105 transition shadow-lg">
+      <span id="ny-ambient-icon" class="text-base leading-none">🔥</span>
+    </button>
+    <div id="ny-ambient-popover" class="hidden absolute right-0 bottom-full mb-2.5 w-56 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 space-y-2.5 text-xs">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-slate-800 dark:text-slate-100">Зимний эмбиент</span>
+        <span id="ny-ambient-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Выкл</span>
+      </div>
+      <div class="grid grid-cols-3 gap-1">
+        <button type="button" data-ambient-mode="off" class="ny-ambient-mode-btn py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white transition">Выкл</button>
+        <button type="button" data-ambient-mode="fireplace" class="ny-ambient-mode-btn py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition">🔥 Камин</button>
+        <button type="button" data-ambient-mode="wind" class="ny-ambient-mode-btn py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition">🌬️ Метель</button>
+      </div>
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <span>Громкость</span>
+          <span id="ny-ambient-vol-label" class="font-bold text-slate-700 dark:text-slate-200">35%</span>
+        </div>
+        <input id="ny-ambient-volume" type="range" min="0" max="100" value="35" class="w-full accent-indigo-600 cursor-pointer h-1.5" />
+      </div>
+    </div>
   </div>
   <div id="ny-snowman-bubble" aria-hidden="true">Хорошей смены! ⛄</div>
 
@@ -15395,8 +15406,7 @@
         }
       }
 
-      // === 2. Тихий зимний эмбиент («Камин / Метель») + отключение в настройках ===
-      const AMB_ENABLED_KEY = 'tetrika_onb_ny_ambient_enabled_v1';
+      // === 2. Тихий зимний эмбиент («Камин / Метель» — без шипения и щелчков) ===
       const AMB_VOL_KEY = 'tetrika_onb_ny_ambient_vol_v1';
       const ambWrap = document.getElementById('ny-ambient-wrap');
       const ambBtn = document.getElementById('btn-ny-ambient');
@@ -15405,11 +15415,7 @@
       const ambStatusBadge = document.getElementById('ny-ambient-status-badge');
       const ambVolSlider = document.getElementById('ny-ambient-volume');
       const ambVolLabel = document.getElementById('ny-ambient-vol-label');
-      const ambSettingBtn = document.getElementById('btn-toggle-ambient-setting');
-      const ambSettingPill = document.getElementById('ambient-setting-pill');
 
-      let ambEnabledInSettings = true;
-      try { ambEnabledInSettings = localStorage.getItem(AMB_ENABLED_KEY) !== '0'; } catch (e) {}
       let ambVol = 35;
       try {
         const savedV = parseInt(localStorage.getItem(AMB_VOL_KEY) || '35', 10);
@@ -15433,12 +15439,12 @@
       }
 
       function getAmbientGainValue() {
-        return (ambVol / 100) * 0.09;
+        return (ambVol / 100) * 0.08;
       }
 
       function startAmbientAudio(mode) {
         stopAmbientAudio();
-        if (mode === 'off' || !isEnabled() || !ambEnabledInSettings) return;
+        if (mode === 'off' || !isEnabled()) return;
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         try {
@@ -15446,88 +15452,74 @@
           if (ambCtx.state === 'suspended') ambCtx.resume().catch(() => {});
         } catch (e) { return; }
 
+        const now = ambCtx.currentTime;
         ambMaster = ambCtx.createGain();
-        ambMaster.gain.setValueAtTime(getAmbientGainValue(), ambCtx.currentTime);
+        ambMaster.gain.setValueAtTime(0.0001, now);
+        ambMaster.gain.linearRampToValueAtTime(getAmbientGainValue(), now + 0.4);
         ambMaster.connect(ambCtx.destination);
 
-        // Мягкий розовый/коричневый шум без резкого шипения
-        const bufSize = ambCtx.sampleRate * 3;
-        const noiseBuf = ambCtx.createBuffer(1, bufSize, ambCtx.sampleRate);
-        const data = noiseBuf.getChannelData(0);
-        let lastOut = 0;
-        for (let i = 0; i < bufSize; i++) {
-          const white = Math.random() * 2 - 1;
-          lastOut = (lastOut + 0.03 * white) / 1.03;
-          data[i] = lastOut * 2.8;
-        }
+        if (mode === 'fireplace') {
+          // Тёплый уютный эмбиент-пад камина (мягкие низкие гармоники + редкие древесные отзвуки, без шума)
+          const droneFreqs = [110.0, 164.81, 220.0];
+          droneFreqs.forEach((f, idx) => {
+            const osc = ambCtx.createOscillator();
+            const g = ambCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(idx === 0 ? 0.22 : 0.10, now);
+            osc.connect(g);
+            g.connect(ambMaster);
+            osc.start(now);
+          });
 
-        const src = ambCtx.createBufferSource();
-        src.buffer = noiseBuf;
-        src.loop = true;
-
-        if (mode === 'wind') {
-          const lp = ambCtx.createBiquadFilter();
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(320, ambCtx.currentTime);
-          lp.Q.setValueAtTime(1.8, ambCtx.currentTime);
-
-          const lfo = ambCtx.createOscillator();
-          const lfoGain = ambCtx.createGain();
-          lfo.frequency.setValueAtTime(0.14, ambCtx.currentTime);
-          lfoGain.gain.setValueAtTime(140, ambCtx.currentTime);
-          lfo.connect(lfoGain);
-          lfoGain.connect(lp.frequency);
-          lfo.start();
-
-          src.connect(lp);
-          lp.connect(ambMaster);
-          src.start();
-        } else if (mode === 'fireplace') {
-          const lp = ambCtx.createBiquadFilter();
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(220, ambCtx.currentTime);
-          const baseGain = ambCtx.createGain();
-          baseGain.gain.setValueAtTime(0.65, ambCtx.currentTime);
-          src.connect(lp);
-          lp.connect(baseGain);
-          baseGain.connect(ambMaster);
-          src.start();
-
-          // Нежные редкие потрескивания поленьев
+          // Мягкие тёплые деревянные потрескивания (резонансные sine-импульсы без белого шума)
           ambCrackleTimer = setInterval(() => {
             if (!ambCtx || !ambMaster || ambCtx.state !== 'running') return;
-            if (Math.random() > 0.65) return;
-            const now = ambCtx.currentTime;
-            const len = Math.floor(ambCtx.sampleRate * 0.025);
-            const cBuf = ambCtx.createBuffer(1, len, ambCtx.sampleRate);
-            const cd = cBuf.getChannelData(0);
-            for (let i = 0; i < len; i++) {
-              cd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
-            }
-            const cSrc = ambCtx.createBufferSource();
-            cSrc.buffer = cBuf;
-            const bp = ambCtx.createBiquadFilter();
-            bp.type = 'bandpass';
-            bp.frequency.setValueAtTime(900 + Math.random() * 1400, now);
-            bp.Q.setValueAtTime(2.5, now);
-            const cg = ambCtx.createGain();
-            cg.gain.setValueAtTime(0.18 + Math.random() * 0.25, now);
-            cSrc.connect(bp);
-            bp.connect(cg);
-            cg.connect(ambMaster);
-            cSrc.start(now);
-          }, 180);
+            if (Math.random() > 0.55) return;
+            const t = ambCtx.currentTime;
+            const osc = ambCtx.createOscillator();
+            const g = ambCtx.createGain();
+            osc.type = 'triangle';
+            const fStart = 180 + Math.random() * 240;
+            osc.frequency.setValueAtTime(fStart, t);
+            osc.frequency.exponentialRampToValueAtTime(75, t + 0.035);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.07 + Math.random() * 0.07, t + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+            osc.connect(g);
+            g.connect(ambMaster);
+            osc.start(t);
+            osc.stop(t + 0.045);
+          }, 260);
+        } else if (mode === 'wind') {
+          // Спокойный атмосферный зимний ветер (плавно дышащий мягкий тон + глубокий низкий шлейф без шипения)
+          const padFreqs = [293.66, 440.0, 587.33]; // D4 - A4 - D5
+          const padGain = ambCtx.createGain();
+          padGain.gain.setValueAtTime(0.18, now);
+
+          const lfo = ambCtx.createOscillator();
+          const lfoG = ambCtx.createGain();
+          lfo.frequency.setValueAtTime(0.14, now);
+          lfoG.gain.setValueAtTime(0.11, now);
+          lfo.connect(lfoG);
+          lfoG.connect(padGain.gain);
+          lfo.start(now);
+
+          padFreqs.forEach((f, idx) => {
+            const osc = ambCtx.createOscillator();
+            const og = ambCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            og.gain.setValueAtTime(idx === 0 ? 0.45 : 0.25, now);
+            osc.connect(og);
+            og.connect(padGain);
+            osc.start(now);
+          });
+          padGain.connect(ambMaster);
         }
       }
 
       function syncAmbientUI() {
-        if (ambWrap) ambWrap.classList.toggle('ny-ambient-hidden-by-setting', !ambEnabledInSettings);
-        if (ambSettingPill) {
-          ambSettingPill.textContent = ambEnabledInSettings ? 'Вкл' : 'Выкл';
-          ambSettingPill.className = ambEnabledInSettings
-            ? 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300'
-            : 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400';
-        }
         if (ambIcon) ambIcon.textContent = ambMode === 'wind' ? '🌬️' : '🔥';
         if (ambStatusBadge) {
           ambStatusBadge.textContent = ambMode === 'fireplace' ? 'Камин' : (ambMode === 'wind' ? 'Метель' : 'Выкл');
@@ -15572,22 +15564,6 @@
           try { localStorage.setItem(AMB_VOL_KEY, String(ambVol)); } catch (e) {}
           if (ambMaster && ambCtx) {
             try { ambMaster.gain.setTargetAtTime(getAmbientGainValue(), ambCtx.currentTime, 0.05); } catch (e) {}
-          }
-        });
-      }
-
-      if (ambSettingBtn) {
-        ambSettingBtn.addEventListener('click', () => {
-          ambEnabledInSettings = !ambEnabledInSettings;
-          try { localStorage.setItem(AMB_ENABLED_KEY, ambEnabledInSettings ? '1' : '0'); } catch (e) {}
-          if (!ambEnabledInSettings) {
-            ambMode = 'off';
-            stopAmbientAudio();
-            if (ambPopover) ambPopover.classList.add('hidden');
-          }
-          syncAmbientUI();
-          if (typeof showToast === 'function') {
-            showToast(ambEnabledInSettings ? '🔥 Кнопка зимнего эмбиента включена' : 'Зимний эмбиент скрыт в настройках');
           }
         });
       }
