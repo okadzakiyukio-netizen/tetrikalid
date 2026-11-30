@@ -1328,15 +1328,18 @@
       animation: none !important;
     }
     @keyframes nyCabinSmokeRise {
-      0%   { opacity: 0; transform: translateY(2px) scale(0.75); }
-      35%  { opacity: 0.45; }
-      100% { opacity: 0; transform: translateY(-14px) translateX(4px) scale(1.35); }
+      0%   { opacity: 0; transform: translateY(2px) scale(0.7); }
+      30%  { opacity: 0.38; }
+      100% { opacity: 0; transform: translateY(-18px) translateX(5px) scale(1.45); }
     }
     .ny-cabin-smoke {
-      animation: nyCabinSmokeRise 3.2s ease-out infinite;
+      animation: nyCabinSmokeRise 7.5s ease-out infinite;
     }
     .ny-cabin-smoke:nth-of-type(2) {
-      animation-delay: -1.6s;
+      animation-delay: -2.5s;
+    }
+    .ny-cabin-smoke:nth-of-type(3) {
+      animation-delay: -5.0s;
     }
 
     /* Интерактивный снеговик в левом углу */
@@ -1799,7 +1802,8 @@
 
     @media (max-width: 639px) {
       .ny-bulb:nth-child(even) { display: none; }
-      .ny-flake:nth-child(n+43) { display: none; }
+      html.newyear-theme:not(.ny-blizzard-active) .ny-flake:nth-child(n+43) { display: none; }
+      html.newyear-theme.ny-blizzard-active .ny-flake:nth-child(n+95) { display: none !important; }
       html.newyear-theme section[data-script-section] > div.bg-gradient-to-r::after,
       html.newyear-theme article.searchable-block:nth-of-type(2n)::after { display: none; }
     }
@@ -2595,50 +2599,17 @@
         <!-- Right Side Controls: Сверху Погода, ниже Рассвет/Закат, ниже Время (МСК и Местное) -->
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 relative max-w-full">
           <div class="relative">
-          <!-- Инфоблок в стиле Linear (Погода + Рассвет/Закат + Капсула часов) -->
-          <button id="weather-widget-btn" type="button" class="max-w-full px-3 py-1.5 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-slate-800/95 hover:border-indigo-300/80 dark:hover:border-indigo-500/50 hover:bg-white dark:hover:bg-slate-800 text-left transition shadow-sm flex flex-col gap-1" title="Кликните для деталей, обновления и смены города">
-            <!-- 1. Погода слева, влажность и город справа -->
-            <div class="flex items-center justify-between gap-3 text-xs leading-none whitespace-nowrap">
-              <div class="flex items-center gap-1.5">
-                <span id="weather-icon" class="text-[13px] leading-none">🌧️</span>
-                <span id="weather-temp" class="font-extrabold text-slate-900 dark:text-white text-[13px] tracking-tight tabular-nums">24°C</span>
-                <span id="weather-rain" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">Дождь</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-400">
-                <span class="inline-flex items-center gap-0.5 text-slate-500 dark:text-slate-400 font-semibold tabular-nums">
-                  <svg class="w-2.5 h-2.5 text-sky-500/80 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-                  <span id="weather-humidity">91%</span>
-                </span>
-                <span class="text-slate-300 dark:text-slate-600 hidden sm:inline">·</span>
-                <span id="weather-location-chip" class="font-medium truncate max-w-[78px] hidden sm:inline">Дананг</span>
-              </div>
-            </div>
-
-            <!-- 2. Рассвет и закат (тонко, без пёстрых эмодзи) -->
-            <div class="flex items-center gap-2.5 text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-none tabular-nums whitespace-nowrap">
-              <span class="inline-flex items-center gap-1">
-                <span class="text-amber-500 font-bold">↑</span>
-                <span id="weather-sunrise-brief">05:47</span>
-              </span>
-              <span class="text-slate-300 dark:text-slate-600">·</span>
-              <span class="inline-flex items-center gap-1">
-                <span class="text-indigo-400 font-bold">↓</span>
-                <span id="weather-sunset-brief">17:14</span>
-              </span>
-            </div>
-
-            <!-- 3. Встроенная капсула часов (МСК | МЕСТН) -->
-            <div class="flex items-center justify-between gap-2 px-2 py-0.5 rounded-lg bg-slate-100/85 dark:bg-slate-900/75 text-[11px] font-sans tabular-nums leading-tight whitespace-nowrap">
-              <span class="flex items-center gap-1" title="Время по Москве (МСК)">
-                <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">МСК</span>
-                <span id="clock-msk-time" class="font-bold text-indigo-600 dark:text-indigo-400 tracking-tight">--:--</span>
-              </span>
-              <span class="w-px h-3 bg-slate-300/70 dark:bg-slate-700 shrink-0"></span>
-              <span class="flex items-center gap-1" title="Ваше местное время">
-                <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">МЕСТН</span>
-                <span id="clock-local-time" class="font-bold text-slate-900 dark:text-slate-100 tracking-tight">--:--</span>
-              </span>
-            </div>
+          <!-- Компактная кнопка часов (по клику открывается полный виджет погоды) -->
+          <button id="weather-widget-btn" type="button" class="max-w-full h-9 px-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-slate-800/95 hover:border-indigo-300/80 dark:hover:border-indigo-500/50 hover:bg-white dark:hover:bg-slate-800 text-left transition shadow-sm inline-flex items-center gap-2 text-[11px] font-sans tabular-nums leading-none whitespace-nowrap" title="Нажмите, чтобы открыть погоду, рассвет/закат и выбор города">
+            <span class="flex items-center gap-1" title="Время по Москве (МСК)">
+              <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">МСК</span>
+              <span id="clock-msk-time" class="font-bold text-indigo-600 dark:text-indigo-400 tracking-tight">--:--</span>
+            </span>
+            <span class="w-px h-3.5 bg-slate-300/70 dark:bg-slate-700 shrink-0"></span>
+            <span class="flex items-center gap-1" title="Ваше местное время">
+              <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">МЕСТН</span>
+              <span id="clock-local-time" class="font-bold text-slate-900 dark:text-slate-100 tracking-tight">--:--</span>
+            </span>
           </button>
 
           <!-- Выпадающее окно детального прогноза и смены города (стиль Linear) -->
@@ -2658,6 +2629,30 @@
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
                 <span>Обновить</span>
               </button>
+            </div>
+
+            <!-- Основная сводка погоды (перенесена внутрь поповера) -->
+            <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+              <div class="flex items-center gap-2">
+                <span id="weather-icon" class="text-xl leading-none">🌧️</span>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span id="weather-temp" class="font-extrabold text-slate-900 dark:text-white text-base tracking-tight tabular-nums">24°C</span>
+                    <span id="weather-rain" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">Дождь</span>
+                  </div>
+                  <div id="weather-location-chip" class="text-[10px] text-slate-400 font-medium truncate max-w-[120px]">Дананг</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold tabular-nums text-[11px]">
+                  <svg class="w-3 h-3 text-sky-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  <span id="weather-humidity">91%</span>
+                </span>
+                <div class="hidden">
+                  <span id="weather-sunrise-brief">05:47</span>
+                  <span id="weather-sunset-brief">17:14</span>
+                </div>
+              </div>
             </div>
 
             <!-- Рассвет и закат -->
@@ -15237,24 +15232,31 @@
       <!-- Снежный холм -->
       <path d="M250,185 L250,142 C202,128 148,136 96,154 C54,168 24,172 0,185 Z" fill="#dbeafe" fill-opacity="0.75"/>
       <path d="M250,185 L250,154 C194,142 138,148 82,166 C48,176 22,180 4,185 Z" fill="#ffffff" fill-opacity="0.88"/>
-      <!-- Уютный ночной домик с тёплым окном и дымком (тёмная тема, кликабелен) -->
-      <g id="ny-cabin-group" transform="translate(10, 114)">
-        <!-- Дымок из трубы -->
-        <circle class="ny-cabin-smoke" cx="40" cy="4" r="3.2" fill="#cbd5e1"/>
-        <circle class="ny-cabin-smoke" cx="42" cy="-2" r="4.0" fill="#e2e8f0"/>
+      <!-- Уютный деревянный ночной домик с тёплым окном и медленным дымком (тёмная тема, кликабелен) -->
+      <g id="ny-cabin-group" transform="translate(2, 112) scale(0.95)">
+        <!-- Медленный дымок из трубы -->
+        <circle class="ny-cabin-smoke" cx="41" cy="5" r="2.8" fill="#cbd5e1"/>
+        <circle class="ny-cabin-smoke" cx="43" cy="2" r="3.4" fill="#e2e8f0"/>
+        <circle class="ny-cabin-smoke" cx="40" cy="4" r="2.5" fill="#f1f5f9"/>
         <!-- Труба -->
-        <rect x="37" y="6" width="6" height="12" rx="1" fill="#475569"/>
-        <!-- Стены и дверь -->
-        <rect x="10" y="24" width="36" height="24" rx="2" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-        <rect x="15" y="34" width="8" height="14" rx="1.5" fill="#451a03"/>
+        <rect x="38" y="8" width="6.5" height="12" rx="1" fill="#78350f"/>
+        <rect x="37" y="7" width="8.5" height="2.5" rx="1" fill="#e0f2fe"/>
+        <!-- Тёплые бревенчатые стены -->
+        <rect x="10" y="25" width="38" height="25" rx="2.5" fill="#92400e" stroke="#78350f" stroke-width="1"/>
+        <line x1="10" y1="31" x2="48" y2="31" stroke="#78350f" stroke-width="0.9" stroke-opacity="0.7"/>
+        <line x1="10" y1="37" x2="48" y2="37" stroke="#78350f" stroke-width="0.9" stroke-opacity="0.7"/>
+        <line x1="10" y1="43" x2="48" y2="43" stroke="#78350f" stroke-width="0.9" stroke-opacity="0.7"/>
+        <!-- Деревянная дверь -->
+        <rect x="14" y="34" width="9" height="16" rx="1.5" fill="#451a03"/>
+        <circle cx="21" cy="42" r="0.9" fill="#fbbf24"/>
         <!-- Заснеженная крыша -->
-        <polygon points="4,26 28,9 52,26" fill="#334155"/>
-        <path d="M4,26 L28,9 L52,26" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <polygon points="5,26 29,9 53,26" fill="#b45309"/>
+        <path d="M4,26 L29,8.5 L54,26" stroke="#f0f9ff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         <!-- Тёплый ореол и светящееся окошко -->
-        <circle class="ny-cabin-halo" cx="34" cy="36" r="16" fill="url(#nyLanternGlowGrad)"/>
-        <rect class="ny-cabin-window-glow" x="28" y="31" width="12" height="10" rx="1.5" fill="#fde047"/>
-        <line x1="34" y1="31" x2="34" y2="41" stroke="#92400e" stroke-width="1.2"/>
-        <line x1="28" y1="36" x2="40" y2="36" stroke="#92400e" stroke-width="1.2"/>
+        <circle class="ny-cabin-halo" cx="35" cy="36" r="18" fill="url(#nyLanternGlowGrad)"/>
+        <rect class="ny-cabin-window-glow" x="29" y="31" width="12" height="10" rx="1.5" fill="#fef08a"/>
+        <line x1="35" y1="31" x2="35" y2="41" stroke="#92400e" stroke-width="1.2"/>
+        <line x1="29" y1="36" x2="41" y2="36" stroke="#92400e" stroke-width="1.2"/>
       </g>
       <!-- Маленькая дальняя ёлочка -->
       <rect x="132" y="138" width="9" height="15" rx="1.5" fill="#78350f"/>
@@ -15481,12 +15483,12 @@
         if (built) return;
         built = true;
         const frag = document.createDocumentFragment();
-        // 84 обычных + 36 дополнительных снежинок для режима «Метель» — чистый GPU-композитор
-        const count = 120;
+        // 84 обычных + 96 дополнительных снежинок для режима «Метель» — чистый GPU-композитор
+        const count = 180;
         for (let i = 0; i < count; i++) {
           const outer = document.createElement('span');
           outer.className = i >= 84 ? 'ny-flake ny-blizzard-flake' : 'ny-flake';
-          outer.style.left = (((i * 1.19 + (i % 7) * 0.85) % 96) + 2).toFixed(1) + '%';
+          outer.style.left = (((i * 0.83 + (i % 9) * 0.67) % 96) + 2).toFixed(1) + '%';
           const fallDur = (13 + (i % 6) * 2.4).toFixed(1) + 's';
           const fallDelay = (-(i * 1.6)).toFixed(2) + 's';
           outer.style.setProperty('animation-duration', fallDur, 'important');
@@ -15587,7 +15589,7 @@
       const AMB_VOL_KEY = 'tetrika_onb_ny_ambient_vol_v1';
       const AMBIENT_TRACKS = {
         fireplace: 'https://actions.google.com/sounds/v1/ambiences/fire.ogg',
-        wind: 'https://actions.google.com/sounds/v1/weather/strong_wind.ogg'
+        wind: 'https://actions.google.com/sounds/v1/weather/rumbling_wind.ogg'
       };
       const ambWrap = document.getElementById('ny-ambient-wrap');
       const ambBtn = document.getElementById('btn-ny-ambient');
@@ -16260,23 +16262,26 @@
         const master = ctx.createGain();
         master.gain.setValueAtTime(0.06, now);
         master.connect(ctx.destination);
-        [0, 0.14].forEach((off) => {
-          const t = now + off;
+        [
+          { off: 0.00, f1: 1650, f2: 2150, f3: 1850, d: 0.17 },
+          { off: 0.28, f1: 1800, f2: 2350, f3: 1950, d: 0.22 }
+        ].forEach((c) => {
+          const t = now + c.off;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(2150, t);
-          osc.frequency.exponentialRampToValueAtTime(3250, t + 0.06);
-          osc.frequency.exponentialRampToValueAtTime(2550, t + 0.10);
+          osc.frequency.setValueAtTime(c.f1, t);
+          osc.frequency.exponentialRampToValueAtTime(c.f2, t + c.d * 0.55);
+          osc.frequency.exponentialRampToValueAtTime(c.f3, t + c.d);
           g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(0.24, t + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+          g.gain.exponentialRampToValueAtTime(0.22, t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + c.d);
           osc.connect(g);
           g.connect(master);
           osc.start(t);
-          osc.stop(t + 0.12);
+          osc.stop(t + c.d + 0.03);
         });
-        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 500);
+        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 850);
       }
 
       function playOwlHoot() {
@@ -16291,7 +16296,7 @@
         const master = ctx.createGain();
         master.gain.setValueAtTime(0.07, now);
         master.connect(ctx.destination);
-        [{ t: 0.00, f1: 420, f2: 365, d: 0.22 }, { t: 0.30, f1: 395, f2: 335, d: 0.42 }].forEach((h) => {
+        [{ t: 0.00, f1: 380, f2: 330, d: 0.44 }, { t: 0.58, f1: 360, f2: 305, d: 0.85 }].forEach((h) => {
           const t = now + h.t;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
@@ -16306,7 +16311,7 @@
           osc.start(t);
           osc.stop(t + h.d + 0.04);
         });
-        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 950);
+        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1750);
       }
 
       function playCabinSwitchSound() {
