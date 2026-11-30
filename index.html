@@ -16332,143 +16332,166 @@
       const bullfinchEl = document.getElementById('ny-bullfinch');
       const owlEl = document.getElementById('ny-owl');
 
-      let activeBirdCtx = null;
-      let activeBirdCloseTimer = null;
+      const BULLFINCH_URLS = [
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Bullfinch_(Pyrrhula_pyrrhula)_(W1CDR0001509_BD14).ogg',
+        'https://actions.google.com/sounds/v1/animals/june_songbirds.ogg'
+      ];
+      const OWL_URLS = [
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Boreal_Owl.ogg',
+        'https://actions.google.com/sounds/v1/animals/owl_hooting.ogg'
+      ];
+
+      let sharedBirdCtx = null;
+      const decodedBirdCache = {};
+      let activeBirdStop = null;
+
+      function getBirdAudioCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!sharedBirdCtx || sharedBirdCtx.state === 'closed') {
+          try { sharedBirdCtx = new AudioCtx(); } catch (e) { return null; }
+        }
+        return sharedBirdCtx;
+      }
+
+      function findFirstSoundOffset(audioBuffer, threshold) {
+        const sr = audioBuffer.sampleRate || 44100;
+        const limit = Math.min(audioBuffer.length, Math.floor(sr * 5));
+        const thr = threshold || 0.02;
+        for (let c = 0; c < audioBuffer.numberOfChannels; c++) {
+          const data = audioBuffer.getChannelData(c);
+          for (let i = 0; i < limit; i++) {
+            if (Math.abs(data[i]) >= thr) {
+              return Math.max(0, (i / sr) - 0.02);
+            }
+          }
+        }
+        return 0;
+      }
+
+      function preloadDecodedBird(key, urls) {
+        if (decodedBirdCache[key] || typeof fetch !== 'function') return;
+        decodedBirdCache[key] = { status: 'loading' };
+        const tryIdx = (idx) => {
+          if (idx >= urls.length) {
+            decodedBirdCache[key] = { status: 'failed' };
+            return;
+          }
+          fetch(urls[idx])
+            .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error('HTTP ' + res.status))))
+            .then((arrBuf) => {
+              const ctx = getBirdAudioCtx();
+              if (!ctx) return Promise.reject(new Error('No AudioContext'));
+              return ctx.decodeAudioData(arrBuf);
+            })
+            .then((audioBuf) => {
+              decodedBirdCache[key] = {
+                status: 'ready',
+                buffer: audioBuf,
+                offset: findFirstSoundOffset(audioBuf, 0.02)
+              };
+            })
+            .catch(() => tryIdx(idx + 1));
+        };
+        tryIdx(0);
+      }
+
+      // Предзагружаем и декодируем реальные записи из интернета заранее, чтобы обрезать тишину в начале
+      setTimeout(() => {
+        preloadDecodedBird('bullfinch', BULLFINCH_URLS);
+        preloadDecodedBird('owl', OWL_URLS);
+      }, 600);
+
       function stopActiveBirdSound() {
-        if (activeBirdCloseTimer) {
-          clearTimeout(activeBirdCloseTimer);
-          activeBirdCloseTimer = null;
+        if (typeof activeBirdStop === 'function') {
+          try { activeBirdStop(); } catch (e) {}
+          activeBirdStop = null;
         }
-        if (activeBirdCtx) {
-          const oldCtx = activeBirdCtx;
-          activeBirdCtx = null;
-          try { oldCtx.close(); } catch (e) {}
+      }
+
+      function playInternetBird(key, urls, targetGain, playSec) {
+        stopActiveBirdSound();
+        const cached = decodedBirdCache[key];
+        const ctx = getBirdAudioCtx();
+
+        if (cached && cached.status === 'ready' && cached.buffer && ctx) {
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          const src = ctx.createBufferSource();
+          src.buffer = cached.buffer;
+          const gainNode = ctx.createGain();
+          const now = ctx.currentTime;
+          const dur = Math.min(playSec, Math.max(0.8, cached.buffer.duration - cached.offset));
+          const fadeOut = Math.min(0.65, dur * 0.35);
+
+          gainNode.gain.setValueAtTime(0.0001, now);
+          gainNode.gain.linearRampToValueAtTime(targetGain, now + 0.04);
+          gainNode.gain.setValueAtTime(targetGain, now + Math.max(0.05, dur - fadeOut));
+          gainNode.gain.linearRampToValueAtTime(0.0001, now + dur);
+
+          src.connect(gainNode);
+          gainNode.connect(ctx.destination);
+          src.start(now, cached.offset, dur);
+
+          let stopped = false;
+          activeBirdStop = () => {
+            if (stopped) return;
+            stopped = true;
+            try {
+              const t = ctx.currentTime;
+              gainNode.gain.cancelScheduledValues(t);
+              gainNode.gain.setValueAtTime(gainNode.gain.value, t);
+              gainNode.gain.linearRampToValueAtTime(0.0001, t + 0.06);
+              src.stop(t + 0.07);
+            } catch (e) {}
+          };
+          return;
         }
+
+        // Фоллбек на <audio>, если буфер ещё не догрузился
+        preloadDecodedBird(key, urls);
+        try {
+          const a = new Audio(urls[0]);
+          a.volume = Math.max(0, Math.min(1, targetGain));
+          let stopTimer = null;
+          let fadeTimer = null;
+          let stopped = false;
+          const cleanup = () => {
+            if (stopped) return;
+            stopped = true;
+            if (stopTimer) clearTimeout(stopTimer);
+            if (fadeTimer) clearInterval(fadeTimer);
+            try { a.pause(); a.src = ''; } catch (e) {}
+          };
+          activeBirdStop = cleanup;
+          a.addEventListener('playing', () => {
+            stopTimer = setTimeout(() => {
+              if (stopped) return;
+              const startV = a.volume;
+              let step = 0;
+              fadeTimer = setInterval(() => {
+                step += 1;
+                if (stopped || step >= 10) {
+                  cleanup();
+                } else {
+                  try { a.volume = Math.max(0, startV * (1 - step / 10)); } catch (e) {}
+                }
+              }, 60);
+            }, Math.round(playSec * 1000));
+          }, { once: true });
+          const p = a.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (typeof showToast === 'function') showToast('Не удалось загрузить звук птицы');
+            });
+          }
+        } catch (e) {}
       }
 
       function playBullfinchChirp() {
-        stopActiveBirdSound();
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        let ctx;
-        try {
-          ctx = new AudioCtx();
-          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-        } catch (e) { return; }
-        activeBirdCtx = ctx;
-
-        const now = ctx.currentTime;
-        const master = ctx.createGain();
-        master.gain.setValueAtTime(0.32, now);
-        master.connect(ctx.destination);
-
-        // Чистый мелодичный посвист снегиря («фью... фью-и», старт 0 мс)
-        const notes = [
-          { start: 0.00, dur: 0.24, f1: 2050, f2: 2480, peak: 0.9 },
-          { start: 0.30, dur: 0.20, f1: 2350, f2: 1920, peak: 0.78 },
-          { start: 0.56, dur: 0.30, f1: 2150, f2: 2620, peak: 0.85 }
-        ];
-        notes.forEach((n) => {
-          const t0 = now + n.start;
-          const t1 = t0 + n.dur;
-          const osc = ctx.createOscillator();
-          const osc2 = ctx.createOscillator();
-          const g = ctx.createGain();
-          const g2 = ctx.createGain();
-          osc.type = 'sine';
-          osc2.type = 'triangle';
-          osc.frequency.setValueAtTime(n.f1, t0);
-          osc.frequency.exponentialRampToValueAtTime(n.f2, t0 + n.dur * 0.75);
-          osc2.frequency.setValueAtTime(n.f1 * 2, t0);
-          osc2.frequency.exponentialRampToValueAtTime(n.f2 * 2, t0 + n.dur * 0.75);
-
-          g.gain.setValueAtTime(0.0001, t0);
-          g.gain.linearRampToValueAtTime(n.peak, t0 + 0.025);
-          g.gain.exponentialRampToValueAtTime(0.0001, t1);
-
-          g2.gain.setValueAtTime(0.0001, t0);
-          g2.gain.linearRampToValueAtTime(n.peak * 0.14, t0 + 0.025);
-          g2.gain.exponentialRampToValueAtTime(0.0001, t1);
-
-          osc.connect(g);
-          osc2.connect(g2);
-          g.connect(master);
-          g2.connect(master);
-          osc.start(t0);
-          osc2.start(t0);
-          osc.stop(t1 + 0.02);
-          osc2.stop(t1 + 0.02);
-        });
-
-        activeBirdCloseTimer = setTimeout(() => {
-          if (activeBirdCtx === ctx) {
-            activeBirdCtx = null;
-            try { ctx.close(); } catch (e) {}
-          }
-        }, 1400);
+        playInternetBird('bullfinch', BULLFINCH_URLS, 0.52, 3.8);
       }
-
       function playOwlHoot() {
-        stopActiveBirdSound();
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        let ctx;
-        try {
-          ctx = new AudioCtx();
-          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-        } catch (e) { return; }
-        activeBirdCtx = ctx;
-
-        const now = ctx.currentTime;
-        const master = ctx.createGain();
-        master.gain.setValueAtTime(0.42, now);
-        master.connect(ctx.destination);
-
-        // Тёплое мягкое уханье ночной совы («хууу... ху-хууу», старт 0 мс, плавное затухание)
-        const hoots = [
-          { start: 0.00, dur: 0.42, f1: 395, f2: 355, peak: 0.92 },
-          { start: 0.56, dur: 0.22, f1: 420, f2: 390, peak: 0.72 },
-          { start: 0.84, dur: 0.62, f1: 405, f2: 335, peak: 0.95 }
-        ];
-        hoots.forEach((h) => {
-          const t0 = now + h.start;
-          const t1 = t0 + h.dur;
-          const osc = ctx.createOscillator();
-          const sub = ctx.createOscillator();
-          const g = ctx.createGain();
-          const gSub = ctx.createGain();
-
-          osc.type = 'sine';
-          sub.type = 'triangle';
-          osc.frequency.setValueAtTime(h.f1, t0);
-          osc.frequency.exponentialRampToValueAtTime(h.f2, t1);
-          sub.frequency.setValueAtTime(h.f1 * 0.5, t0);
-          sub.frequency.exponentialRampToValueAtTime(h.f2 * 0.5, t1);
-
-          g.gain.setValueAtTime(0.0001, t0);
-          g.gain.linearRampToValueAtTime(h.peak, t0 + 0.055);
-          g.gain.exponentialRampToValueAtTime(0.0001, t1);
-
-          gSub.gain.setValueAtTime(0.0001, t0);
-          gSub.gain.linearRampToValueAtTime(h.peak * 0.16, t0 + 0.055);
-          gSub.gain.exponentialRampToValueAtTime(0.0001, t1);
-
-          osc.connect(g);
-          sub.connect(gSub);
-          g.connect(master);
-          gSub.connect(master);
-          osc.start(t0);
-          sub.start(t0);
-          osc.stop(t1 + 0.02);
-          sub.stop(t1 + 0.02);
-        });
-
-        activeBirdCloseTimer = setTimeout(() => {
-          if (activeBirdCtx === ctx) {
-            activeBirdCtx = null;
-            try { ctx.close(); } catch (e) {}
-          }
-        }, 1800);
+        playInternetBird('owl', OWL_URLS, 0.50, 3.6);
       }
 
       function isPointOnEl(el, x, y, extra) {
