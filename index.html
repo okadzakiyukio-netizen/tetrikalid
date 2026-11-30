@@ -1286,44 +1286,12 @@
       display: none;
     }
 
-    /* Снегирь (день): взмах крыла и вылетающие снежинки */
-    #ny-bullfinch {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    #ny-bullfinch.is-chirping {
-      animation: nyBirdHop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #ny-bullfinch.is-chirping .ny-bullfinch-wing {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: nyWingFlap 0.45s ease-in-out;
-    }
-    @keyframes nyBirdHop {
-      0%, 100% { transform: translate(-44px, -2px) scale(1.12); }
-      45%      { transform: translate(-44px, -9px) scale(1.15) rotate(-5deg); }
-    }
-    @keyframes nyWingFlap {
-      0%, 100% { transform: rotate(0deg); }
-      35%      { transform: rotate(-28deg); }
-      70%      { transform: rotate(-10deg); }
-    }
-
-    /* Сова на ветке (ночь): мигание глаз и покачивание */
+    /* Снегирь (день) и сова на ветке (ночь): декоративные */
     #ny-owl {
       display: none;
-      transform-box: fill-box;
-      transform-origin: center bottom;
     }
     html.dark.newyear-theme #ny-owl {
       display: block;
-    }
-    #ny-owl.is-hooting {
-      animation: nyOwlBob 0.55s ease-in-out;
-    }
-    @keyframes nyOwlBob {
-      0%, 100% { transform: translate(-40px, -6px) scale(1.08); }
-      45%      { transform: translate(-40px, -11px) scale(1.12) rotate(4deg); }
     }
     .ny-owl-eyes {
       transform-box: fill-box;
@@ -2639,7 +2607,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
             </button>
-            <div id="header-settings-popover" class="hidden absolute right-0 top-full mt-2 w-56 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 space-y-1 text-xs">
+            <div id="header-settings-popover" class="hidden absolute right-0 top-full mt-2 w-56 max-w-[calc(100vw-2rem)] p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 space-y-1 text-xs">
               <button id="btn-theme-desktop" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                 <svg class="w-4 h-4 shrink-0 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
@@ -2675,7 +2643,7 @@
               </span>
             </button>
                   <!-- Выпадающее окно детального прогноза и смены города -->
-                  <div id="weather-popover" class="hidden fixed inset-x-4 top-28 sm:inset-auto sm:absolute sm:right-0 sm:left-auto sm:top-full sm:mt-2 sm:w-72 max-w-[calc(100vw-2rem)] p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/90 shadow-2xl z-50 space-y-3 text-xs">
+                  <div id="weather-popover" class="hidden fixed inset-x-4 top-28 max-h-[calc(100vh-8rem)] overflow-y-auto sm:max-h-none sm:overflow-visible sm:inset-auto sm:absolute sm:right-0 sm:left-auto sm:top-full sm:mt-2 sm:w-72 max-w-[calc(100vw-2rem)] p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/90 shadow-2xl z-50 space-y-3 text-xs">
                     <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
                       <div class="flex items-center gap-2 min-w-0">
                         <span class="w-7 h-7 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -15189,7 +15157,7 @@
       <g id="ny-bullfinch" class="ny-bullfinch" transform="translate(-44, -2) scale(1.12)">
         <path d="M77,89 L69,94 L72,96 L79,91 Z" fill="#0f172a"/>
         <ellipse cx="83" cy="87" rx="8" ry="6.2" fill="#ef4444"/>
-        <path class="ny-bullfinch-wing" d="M78,83 C82,80.5 87,81.5 90,85 C87,88 81,88 77,86 Z" fill="#64748b"/>
+        <path d="M78,83 C82,80.5 87,81.5 90,85 C87,88 81,88 77,86 Z" fill="#64748b"/>
         <path d="M80,85.5 L86.5,85.5" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
         <circle cx="88.5" cy="82.2" r="3.8" fill="#0f172a"/>
         <circle cx="89.7" cy="81.5" r="0.9" fill="#ffffff"/>
@@ -15337,7 +15305,7 @@
     <button id="btn-ny-ambient" type="button" aria-label="Зимний эмбиент" aria-expanded="false" title="Зимний эмбиент (Камин / Метель)" class="inline-flex items-center justify-center w-10 h-10 rounded-2xl border border-amber-300/70 dark:border-amber-500/40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-amber-500 dark:text-amber-400 hover:scale-105 transition shadow-lg">
       <span id="ny-ambient-icon" class="text-base leading-none">🔥</span>
     </button>
-    <div id="ny-ambient-popover" class="hidden absolute right-0 bottom-full mb-2.5 w-56 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 space-y-2.5 text-xs">
+    <div id="ny-ambient-popover" class="hidden absolute right-0 bottom-full mb-2.5 w-56 max-w-[calc(100vw-2rem)] p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 space-y-2.5 text-xs">
       <div class="flex items-center justify-between">
         <span class="font-extrabold text-slate-800 dark:text-slate-100">Зимний эмбиент</span>
         <span id="ny-ambient-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Выкл</span>
@@ -16328,216 +16296,11 @@
         if (tabsNavForSnowman) tabsNavForSnowman.addEventListener('click', () => setTimeout(hideBubbleOnNonScript, 20));
         if (mobileNavForSnowman) mobileNavForSnowman.addEventListener('click', () => setTimeout(hideBubbleOnNonScript, 20));
 
-      // === Снегирь (день) и Сова (ночь) ===
-      const bullfinchEl = document.getElementById('ny-bullfinch');
-      const owlEl = document.getElementById('ny-owl');
-
-      const BULLFINCH_URLS = [
-        'https://commons.wikimedia.org/wiki/Special:FilePath/Bullfinch_(Pyrrhula_pyrrhula)_(W1CDR0001509_BD14).ogg',
-        'https://actions.google.com/sounds/v1/animals/june_songbirds.ogg'
-      ];
-      const OWL_URLS = [
-        'https://commons.wikimedia.org/wiki/Special:FilePath/Boreal_Owl.ogg',
-        'https://actions.google.com/sounds/v1/animals/owl_hooting.ogg'
-      ];
-
-      let sharedBirdCtx = null;
-      const decodedBirdCache = {};
-      let activeBirdStop = null;
-
-      function getBirdAudioCtx() {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        if (!sharedBirdCtx || sharedBirdCtx.state === 'closed') {
-          try { sharedBirdCtx = new AudioCtx(); } catch (e) { return null; }
-        }
-        return sharedBirdCtx;
-      }
-
-      function findFirstSoundOffset(audioBuffer, threshold) {
-        const sr = audioBuffer.sampleRate || 44100;
-        const limit = Math.min(audioBuffer.length, Math.floor(sr * 5));
-        const thr = threshold || 0.02;
-        for (let c = 0; c < audioBuffer.numberOfChannels; c++) {
-          const data = audioBuffer.getChannelData(c);
-          for (let i = 0; i < limit; i++) {
-            if (Math.abs(data[i]) >= thr) {
-              return Math.max(0, (i / sr) - 0.02);
-            }
-          }
-        }
-        return 0;
-      }
-
-      function preloadDecodedBird(key, urls) {
-        if (decodedBirdCache[key] || typeof fetch !== 'function') return;
-        decodedBirdCache[key] = { status: 'loading' };
-        const tryIdx = (idx) => {
-          if (idx >= urls.length) {
-            decodedBirdCache[key] = { status: 'failed' };
-            return;
-          }
-          fetch(urls[idx])
-            .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error('HTTP ' + res.status))))
-            .then((arrBuf) => {
-              const ctx = getBirdAudioCtx();
-              if (!ctx) return Promise.reject(new Error('No AudioContext'));
-              return ctx.decodeAudioData(arrBuf);
-            })
-            .then((audioBuf) => {
-              decodedBirdCache[key] = {
-                status: 'ready',
-                buffer: audioBuf,
-                offset: findFirstSoundOffset(audioBuf, 0.02)
-              };
-            })
-            .catch(() => tryIdx(idx + 1));
-        };
-        tryIdx(0);
-      }
-
-      // Предзагружаем и декодируем реальные записи из интернета заранее, чтобы обрезать тишину в начале
-      setTimeout(() => {
-        preloadDecodedBird('bullfinch', BULLFINCH_URLS);
-        preloadDecodedBird('owl', OWL_URLS);
-      }, 600);
-
-      function stopActiveBirdSound() {
-        if (typeof activeBirdStop === 'function') {
-          try { activeBirdStop(); } catch (e) {}
-          activeBirdStop = null;
-        }
-      }
-
-      function playInternetBird(key, urls, targetGain, playSec) {
-        stopActiveBirdSound();
-        const cached = decodedBirdCache[key];
-        const ctx = getBirdAudioCtx();
-
-        if (cached && cached.status === 'ready' && cached.buffer && ctx) {
-          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-          const src = ctx.createBufferSource();
-          src.buffer = cached.buffer;
-          const gainNode = ctx.createGain();
-          const now = ctx.currentTime;
-          const dur = Math.min(playSec, Math.max(0.8, cached.buffer.duration - cached.offset));
-          const fadeOut = Math.min(0.65, dur * 0.35);
-
-          gainNode.gain.setValueAtTime(0.0001, now);
-          gainNode.gain.linearRampToValueAtTime(targetGain, now + 0.04);
-          gainNode.gain.setValueAtTime(targetGain, now + Math.max(0.05, dur - fadeOut));
-          gainNode.gain.linearRampToValueAtTime(0.0001, now + dur);
-
-          src.connect(gainNode);
-          gainNode.connect(ctx.destination);
-          src.start(now, cached.offset, dur);
-
-          let stopped = false;
-          activeBirdStop = () => {
-            if (stopped) return;
-            stopped = true;
-            try {
-              const t = ctx.currentTime;
-              gainNode.gain.cancelScheduledValues(t);
-              gainNode.gain.setValueAtTime(gainNode.gain.value, t);
-              gainNode.gain.linearRampToValueAtTime(0.0001, t + 0.06);
-              src.stop(t + 0.07);
-            } catch (e) {}
-          };
-          return;
-        }
-
-        // Фоллбек на <audio>, если буфер ещё не догрузился
-        preloadDecodedBird(key, urls);
-        try {
-          const a = new Audio(urls[0]);
-          a.volume = Math.max(0, Math.min(1, targetGain));
-          let stopTimer = null;
-          let fadeTimer = null;
-          let stopped = false;
-          const cleanup = () => {
-            if (stopped) return;
-            stopped = true;
-            if (stopTimer) clearTimeout(stopTimer);
-            if (fadeTimer) clearInterval(fadeTimer);
-            try { a.pause(); a.src = ''; } catch (e) {}
-          };
-          activeBirdStop = cleanup;
-          a.addEventListener('playing', () => {
-            stopTimer = setTimeout(() => {
-              if (stopped) return;
-              const startV = a.volume;
-              let step = 0;
-              fadeTimer = setInterval(() => {
-                step += 1;
-                if (stopped || step >= 10) {
-                  cleanup();
-                } else {
-                  try { a.volume = Math.max(0, startV * (1 - step / 10)); } catch (e) {}
-                }
-              }, 60);
-            }, Math.round(playSec * 1000));
-          }, { once: true });
-          const p = a.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => {
-              if (typeof showToast === 'function') showToast('Не удалось загрузить звук птицы');
-            });
-          }
-        } catch (e) {}
-      }
-
-      function playBullfinchChirp() {
-        playInternetBird('bullfinch', BULLFINCH_URLS, 0.52, 3.8);
-      }
-      function playOwlHoot() {
-        playInternetBird('owl', OWL_URLS, 0.50, 3.6);
-      }
-
-      function isPointOnEl(el, x, y, extra) {
-        if (!el || !isEnabled()) return false;
-        const r = el.getBoundingClientRect();
-        if (!r || r.width < 6 || r.height < 6) return false;
-        const pad = extra || 6;
-        return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
-      }
-
-      function isPointOnBullfinch(x, y) {
-        if (document.documentElement.classList.contains('dark')) return false;
-        return isPointOnEl(bullfinchEl, x, y, 8);
-      }
-      function isPointOnOwl(x, y) {
-        if (!document.documentElement.classList.contains('dark')) return false;
-        return isPointOnEl(owlEl, x, y, 8);
-      }
-
-      function triggerBullfinchChirp() {
-        if (!bullfinchEl) return;
-        bullfinchEl.classList.remove('is-chirping');
-        void bullfinchEl.getBoundingClientRect();
-        bullfinchEl.classList.add('is-chirping');
-        setTimeout(() => bullfinchEl.classList.remove('is-chirping'), 480);
-        playBullfinchChirp();
-      }
-
-      function triggerOwlHoot() {
-        if (!owlEl) return;
-        owlEl.classList.remove('is-hooting');
-        void owlEl.getBoundingClientRect();
-        owlEl.classList.add('is-hooting');
-        setTimeout(() => owlEl.classList.remove('is-hooting'), 580);
-        playOwlHoot();
-      }
-
         document.addEventListener('click', (e) => {
           if (!isEnabled()) return;
           if (e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"], #ny-moon, #ny-ambient-wrap')) return;
           if (isPointOnSnowman(e.clientX, e.clientY)) {
             triggerSnowmanHop();
-          } else if (isPointOnBullfinch(e.clientX, e.clientY)) {
-            triggerBullfinchChirp();
-          } else if (isPointOnOwl(e.clientX, e.clientY)) {
-            triggerOwlHoot();
           } else if (isPointOnMoon(e.clientX, e.clientY)) {
             if (moonEl) {
               moonEl.classList.add('is-pulsing');
@@ -16552,7 +16315,7 @@
             return;
           }
           const overCard = e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"], #ny-moon');
-          if (!overCard && (isPointOnSnowman(e.clientX, e.clientY) || isPointOnMoon(e.clientX, e.clientY) || isPointOnBullfinch(e.clientX, e.clientY) || isPointOnOwl(e.clientX, e.clientY))) {
+          if (!overCard && (isPointOnSnowman(e.clientX, e.clientY) || isPointOnMoon(e.clientX, e.clientY))) {
             document.body.style.cursor = 'pointer';
           } else if (document.body.style.cursor === 'pointer') {
             document.body.style.cursor = '';
