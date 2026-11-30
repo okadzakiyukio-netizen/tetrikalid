@@ -1327,17 +1327,8 @@
     .ny-cocoa-steam:nth-of-type(2) {
       animation-delay: -1.3s;
     }
-    @keyframes nyLanternFlicker {
-      0%, 100% { opacity: 0.78; transform: scale(0.96); }
-      50%      { opacity: 1; transform: scale(1.06); }
-    }
     .ny-snowman-lantern {
-      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.92)) drop-shadow(0 0 20px rgba(245, 158, 11, 0.65));
-    }
-    .ny-lantern-halo {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: nyLanternFlicker 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.82)) drop-shadow(0 0 22px rgba(245, 158, 11, 0.48));
     }
 
     /* Тёмная тема: золотая окантовка столбиков зарплаты и мягкое свечение текущего месяца */
@@ -4058,29 +4049,54 @@
           </div>
         </div>
 
-        <!-- Новогодняя ёлочка прогресса смены (всегда на виду в ❄️ теме) -->
+        <!-- Новогодняя ёлочка прогресса смены (реагирует на каждую запись в ❄️ теме) -->
         <div id="ny-shift-tree-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm">
           <div class="flex flex-col sm:flex-row items-center gap-4">
-            <div id="ny-shift-tree-svg-wrap" class="w-24 h-22 shrink-0 cursor-pointer select-none transition-transform duration-200 hover:scale-105" title="Нажмите на ёлочку">
-              <svg viewBox="0 0 200 175" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                <ellipse cx="100" cy="160" rx="68" ry="10" fill="#e0f2fe" fill-opacity="0.75"/>
-                <rect x="91" y="138" width="18" height="22" rx="3" fill="#78350f"/>
-                <polygon points="100,48 44,142 156,142" fill="#065f46"/>
+            <div id="ny-shift-tree-svg-wrap" class="w-28 h-24 shrink-0 cursor-pointer select-none transition-transform duration-200 hover:scale-105" title="Нажмите на ёлочку">
+              <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <ellipse cx="100" cy="164" rx="74" ry="10" fill="#e0f2fe" fill-opacity="0.75"/>
+                <rect x="91" y="138" width="18" height="24" rx="3" fill="#78350f"/>
+                <polygon points="100,48 42,142 158,142" fill="#065f46"/>
                 <polygon points="100,32 54,108 146,108" fill="#047857"/>
                 <polygon points="100,18 66,74 134,74" fill="#059669"/>
-                <path d="M56,122 Q100,136 144,122" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.5" fill="none" stroke-dasharray="3 3"/>
-                <path d="M68,90 Q100,101 132,90" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.5" fill="none" stroke-dasharray="3 3"/>
-                <path d="M80,58 Q100,66 120,58" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.5" fill="none" stroke-dasharray="3 3"/>
-                <circle class="ny-tree-orn" data-step="1" cx="72" cy="130" r="5" fill="#475569" data-lit="#ef4444"/>
-                <circle class="ny-tree-orn" data-step="2" cx="128" cy="130" r="5" fill="#475569" data-lit="#fbbf24"/>
-                <circle class="ny-tree-orn" data-step="3" cx="100" cy="126" r="5" fill="#475569" data-lit="#38bdf8"/>
-                <circle class="ny-tree-orn" data-step="4" cx="78" cy="98" r="4.8" fill="#475569" data-lit="#f472b6"/>
-                <circle class="ny-tree-orn" data-step="5" cx="122" cy="98" r="4.8" fill="#475569" data-lit="#10b981"/>
-                <circle class="ny-tree-orn" data-step="6" cx="100" cy="94" r="4.8" fill="#475569" data-lit="#fbbf24"/>
-                <circle class="ny-tree-orn" data-step="7" cx="84" cy="68" r="4.5" fill="#475569" data-lit="#38bdf8"/>
-                <circle class="ny-tree-orn" data-step="8" cx="116" cy="68" r="4.5" fill="#475569" data-lit="#ef4444"/>
-                <circle class="ny-tree-orn" data-step="9" cx="100" cy="54" r="4.5" fill="#475569" data-lit="#f472b6"/>
-                <circle class="ny-tree-orn" data-step="10" cx="100" cy="39" r="4.2" fill="#475569" data-lit="#fde047"/>
+                <path id="ny-tree-garland-wire" d="M56,122 Q100,136 144,122 M68,90 Q100,101 132,90 M80,58 Q100,66 120,58" stroke="#64748b" stroke-width="1.6" stroke-opacity="0.55" fill="none" stroke-dasharray="3 3"/>
+                <circle class="ny-tree-bulb" data-bulb="1" cx="62" cy="125" r="2.6" fill="#475569" data-lit="#fde047"/>
+                <circle class="ny-tree-bulb" data-bulb="2" cx="82" cy="129" r="2.6" fill="#475569" data-lit="#38bdf8"/>
+                <circle class="ny-tree-bulb" data-bulb="3" cx="118" cy="129" r="2.6" fill="#475569" data-lit="#f472b6"/>
+                <circle class="ny-tree-bulb" data-bulb="4" cx="138" cy="125" r="2.6" fill="#475569" data-lit="#34d399"/>
+                <circle class="ny-tree-bulb" data-bulb="5" cx="72" cy="92" r="2.5" fill="#475569" data-lit="#ef4444"/>
+                <circle class="ny-tree-bulb" data-bulb="6" cx="91" cy="96" r="2.5" fill="#475569" data-lit="#fde047"/>
+                <circle class="ny-tree-bulb" data-bulb="7" cx="109" cy="96" r="2.5" fill="#475569" data-lit="#38bdf8"/>
+                <circle class="ny-tree-bulb" data-bulb="8" cx="128" cy="92" r="2.5" fill="#475569" data-lit="#f472b6"/>
+                <circle class="ny-tree-bulb" data-bulb="9" cx="84" cy="60" r="2.4" fill="#475569" data-lit="#34d399"/>
+                <circle class="ny-tree-bulb" data-bulb="10" cx="96" cy="62" r="2.4" fill="#475569" data-lit="#fde047"/>
+                <circle class="ny-tree-bulb" data-bulb="11" cx="106" cy="62" r="2.4" fill="#475569" data-lit="#ef4444"/>
+                <circle class="ny-tree-bulb" data-bulb="12" cx="116" cy="60" r="2.4" fill="#475569" data-lit="#38bdf8"/>
+                <circle class="ny-tree-orn" data-step="1" cx="72" cy="134" r="5" fill="#475569" data-lit="#ef4444"/>
+                <circle class="ny-tree-orn" data-step="2" cx="128" cy="134" r="5" fill="#475569" data-lit="#fbbf24"/>
+                <circle class="ny-tree-orn" data-step="3" cx="100" cy="131" r="5" fill="#475569" data-lit="#38bdf8"/>
+                <circle class="ny-tree-orn" data-step="4" cx="78" cy="102" r="4.8" fill="#475569" data-lit="#f472b6"/>
+                <circle class="ny-tree-orn" data-step="5" cx="122" cy="102" r="4.8" fill="#475569" data-lit="#10b981"/>
+                <circle class="ny-tree-orn" data-step="6" cx="100" cy="98" r="4.8" fill="#475569" data-lit="#fbbf24"/>
+                <circle class="ny-tree-orn" data-step="7" cx="84" cy="70" r="4.5" fill="#475569" data-lit="#38bdf8"/>
+                <circle class="ny-tree-orn" data-step="8" cx="116" cy="70" r="4.5" fill="#475569" data-lit="#ef4444"/>
+                <circle class="ny-tree-orn" data-step="9" cx="100" cy="52" r="4.5" fill="#475569" data-lit="#f472b6"/>
+                <circle class="ny-tree-orn" data-step="10" cx="100" cy="37" r="4.2" fill="#475569" data-lit="#fde047"/>
+                <g id="ny-tree-gift-1" opacity="0.16">
+                  <rect x="44" y="146" width="22" height="18" rx="3" fill="#dc2626"/>
+                  <rect x="53" y="146" width="4" height="18" fill="#fde047"/>
+                  <rect x="44" y="153" width="22" height="3.5" fill="#fde047"/>
+                </g>
+                <g id="ny-tree-gift-2" opacity="0.16">
+                  <rect x="134" y="147" width="21" height="17" rx="3" fill="#2563eb"/>
+                  <rect x="142.5" y="147" width="4" height="17" fill="#bae6fd"/>
+                  <rect x="134" y="153.5" width="21" height="3.5" fill="#bae6fd"/>
+                </g>
+                <g id="ny-tree-gift-3" opacity="0.16">
+                  <rect x="70" y="150" width="18" height="15" rx="2.5" fill="#f59e0b"/>
+                  <rect x="77" y="150" width="3.5" height="15" fill="#fef9c3"/>
+                  <rect x="70" y="156" width="18" height="3" fill="#fef9c3"/>
+                </g>
                 <polygon id="ny-tree-star" points="100,4 103.5,12.5 112.5,13 105.5,18.5 108,27 100,22 92,27 94.5,18.5 87.5,13 96.5,12.5" fill="#64748b"/>
               </svg>
             </div>
@@ -4091,7 +4107,7 @@
                     <span>🎄</span>
                     <span>Ёлочка смены</span>
                   </h3>
-                  <p id="ny-shift-tree-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Игрушки зажигаются с каждой записью за сегодня</p>
+                  <p id="ny-shift-tree-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Каждая запись зажигает гирлянду, игрушки и подарки</p>
                 </div>
                 <div class="flex items-center gap-2">
                   <span id="ny-shift-tree-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">0 / 45 (0%)</span>
@@ -4100,6 +4116,12 @@
                     <input id="ny-tree-norm-input" type="number" min="1" max="500" value="45" class="w-14 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-center font-bold text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   </label>
                 </div>
+              </div>
+              <div id="ny-shift-tree-milestones" class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+                <span id="ny-tree-pill-bulbs" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">✨ Гирлянда: 0/12</span>
+                <span id="ny-tree-pill-orns" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">🎀 Игрушки: 0/10</span>
+                <span id="ny-tree-pill-gifts" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">🎁 Подарки: 0/3</span>
+                <span id="ny-tree-pill-star" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">🌟 Звезда: 100%</span>
               </div>
             </div>
           </div>
@@ -14066,31 +14088,34 @@
         } catch (e) { return; }
         const now = ac.currentTime + 0.02;
         const master = ac.createGain();
-        master.gain.setValueAtTime(0.14, now);
+        master.gain.setValueAtTime(0.08, now);
         master.connect(ac.destination);
-        const burstLen = Math.floor(ac.sampleRate * 0.24);
-        const buf = ac.createBuffer(1, burstLen, ac.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < burstLen; i++) {
-          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / burstLen, 2.2);
-        }
-        [0.42, 0.88, 1.38, 1.92, 2.45].forEach((off) => {
-          const t = now + off;
-          const srcN = ac.createBufferSource();
-          srcN.buffer = buf;
-          const lp = ac.createBiquadFilter();
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(620, t);
-          lp.frequency.exponentialRampToValueAtTime(160, t + 0.22);
+        const sparkles = [
+          { t: 0.00, f: 523.25, d: 0.35 },
+          { t: 0.08, f: 659.25, d: 0.35 },
+          { t: 0.16, f: 783.99, d: 0.40 },
+          { t: 0.25, f: 1046.5, d: 0.55 },
+          { t: 0.55, f: 1318.5, d: 0.45 },
+          { t: 0.72, f: 1568.0, d: 0.55 },
+          { t: 1.05, f: 1046.5, d: 0.45 },
+          { t: 1.22, f: 1318.5, d: 0.50 },
+          { t: 1.38, f: 2093.0, d: 0.75 }
+        ];
+        sparkles.forEach((n) => {
+          const t0 = now + n.t;
+          const osc = ac.createOscillator();
           const g = ac.createGain();
-          g.gain.setValueAtTime(0.45, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.23);
-          srcN.connect(lp);
-          lp.connect(g);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(n.f, t0);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.18, t0 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
+          osc.connect(g);
           g.connect(master);
-          srcN.start(t);
+          osc.start(t0);
+          osc.stop(t0 + n.d + 0.03);
         });
-        setTimeout(() => { try { if (activeFireworkAudioCtx === ac) activeFireworkAudioCtx = null; ac.close(); } catch (e) {} }, 3400);
+        setTimeout(() => { try { if (activeFireworkAudioCtx === ac) activeFireworkAudioCtx = null; ac.close(); } catch (e) {} }, 2500);
       }
 
       window.fireGpuConfetti = function () {
@@ -15071,10 +15096,16 @@
         <ellipse cx="8" cy="2.5" rx="6.5" ry="2.2" fill="#f8fafc"/>
         <ellipse cx="8" cy="2.6" rx="5" ry="1.4" fill="#78350f"/>
       </g>
-      <!-- Крупный тёплый фонарик со свечением (тёмная тема) -->
+      <!-- Крупный тёплый фонарик с мягким ровным свечением без мерцания (тёмная тема) -->
+      <defs>
+        <radialGradient id="nyLanternGlowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fef08a" stop-opacity="0.62"/>
+          <stop offset="45%" stop-color="#fbbf24" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
       <g class="ny-snowman-lantern" transform="translate(198, 134) scale(1.48)">
-        <circle class="ny-lantern-halo" cx="9" cy="12" r="19" fill="#fde047" fill-opacity="0.34"/>
-        <circle cx="9" cy="12" r="11" fill="#fbbf24" fill-opacity="0.32"/>
+        <circle cx="9" cy="12" r="26" fill="url(#nyLanternGlowGrad)"/>
         <path d="M5,4 C5,0 13,0 13,4" stroke="#cbd5e1" stroke-width="1.6" fill="none"/>
         <polygon points="2.5,5.5 15.5,5.5 13,3 5,3" fill="#475569"/>
         <rect x="4" y="5.5" width="10" height="14" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/>
@@ -15459,63 +15490,50 @@
         ambMaster.connect(ambCtx.destination);
 
         if (mode === 'fireplace') {
-          // Тёплый уютный эмбиент-пад камина (мягкие низкие гармоники + редкие древесные отзвуки, без шума)
-          const droneFreqs = [110.0, 164.81, 220.0];
-          droneFreqs.forEach((f, idx) => {
-            const osc = ambCtx.createOscillator();
-            const g = ambCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(f, now);
-            g.gain.setValueAtTime(idx === 0 ? 0.22 : 0.10, now);
-            osc.connect(g);
-            g.connect(ambMaster);
-            osc.start(now);
-          });
-
-          // Мягкие тёплые деревянные потрескивания (резонансные sine-импульсы без белого шума)
-          ambCrackleTimer = setInterval(() => {
+          const triggerCrackle = () => {
             if (!ambCtx || !ambMaster || ambCtx.state !== 'running') return;
-            if (Math.random() > 0.55) return;
             const t = ambCtx.currentTime;
             const osc = ambCtx.createOscillator();
             const g = ambCtx.createGain();
-            osc.type = 'triangle';
-            const fStart = 180 + Math.random() * 240;
+            osc.type = 'sine';
+            const fStart = 150 + Math.random() * 320;
             osc.frequency.setValueAtTime(fStart, t);
-            osc.frequency.exponentialRampToValueAtTime(75, t + 0.035);
+            osc.frequency.exponentialRampToValueAtTime(60 + Math.random() * 35, t + 0.028);
             g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(0.07 + Math.random() * 0.07, t + 0.004);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.12 + Math.random() * 0.12, t + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
             osc.connect(g);
             g.connect(ambMaster);
             osc.start(t);
-            osc.stop(t + 0.045);
-          }, 260);
+            osc.stop(t + 0.038);
+          };
+          triggerCrackle();
+          ambCrackleTimer = setInterval(() => {
+            if (Math.random() < 0.65) triggerCrackle();
+            if (Math.random() < 0.25) setTimeout(triggerCrackle, 60 + Math.random() * 90);
+          }, 210);
         } else if (mode === 'wind') {
-          // Спокойный атмосферный зимний ветер (плавно дышащий мягкий тон + глубокий низкий шлейф без шипения)
-          const padFreqs = [293.66, 440.0, 587.33]; // D4 - A4 - D5
-          const padGain = ambCtx.createGain();
-          padGain.gain.setValueAtTime(0.18, now);
-
-          const lfo = ambCtx.createOscillator();
-          const lfoG = ambCtx.createGain();
-          lfo.frequency.setValueAtTime(0.14, now);
-          lfoG.gain.setValueAtTime(0.11, now);
-          lfo.connect(lfoG);
-          lfoG.connect(padGain.gain);
-          lfo.start(now);
-
-          padFreqs.forEach((f, idx) => {
+          const chimeScale = [587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+          const playWindNote = () => {
+            if (!ambCtx || !ambMaster || ambCtx.state !== 'running') return;
+            const t = ambCtx.currentTime;
+            const f = chimeScale[Math.floor(Math.random() * chimeScale.length)];
             const osc = ambCtx.createOscillator();
-            const og = ambCtx.createGain();
+            const g = ambCtx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(f, now);
-            og.gain.setValueAtTime(idx === 0 ? 0.45 : 0.25, now);
-            osc.connect(og);
-            og.connect(padGain);
-            osc.start(now);
-          });
-          padGain.connect(ambMaster);
+            osc.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.16, t + 0.14);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+            osc.connect(g);
+            g.connect(ambMaster);
+            osc.start(t);
+            osc.stop(t + 2.3);
+          };
+          playWindNote();
+          ambCrackleTimer = setInterval(() => {
+            if (Math.random() < 0.8) playWindNote();
+          }, 1650);
         }
       }
 
@@ -15587,11 +15605,33 @@
         const badge = document.getElementById('ny-shift-tree-badge');
         const star = document.getElementById('ny-tree-star');
         const sub = document.getElementById('ny-shift-tree-sub');
+        const wire = document.getElementById('ny-tree-garland-wire');
         const safeNorm = Math.max(1, treeNorm || 45);
         const pct = Math.min(999, Math.round((lastTreeTodayCount / safeNorm) * 100));
         if (badge) badge.textContent = lastTreeTodayCount + ' / ' + safeNorm + ' (' + pct + '%)';
 
-        const litSteps = Math.min(10, Math.floor((lastTreeTodayCount / safeNorm) * 10));
+        const litBulbs = lastTreeTodayCount <= 0
+          ? 0
+          : Math.min(12, Math.max(lastTreeTodayCount, Math.ceil((lastTreeTodayCount / safeNorm) * 12)));
+        document.querySelectorAll('#ny-shift-tree-svg-wrap .ny-tree-bulb').forEach((b) => {
+          const idx = parseInt(b.getAttribute('data-bulb') || '0', 10);
+          const litColor = b.getAttribute('data-lit') || '#fde047';
+          if (idx <= litBulbs) {
+            b.setAttribute('fill', litColor);
+            b.style.filter = 'drop-shadow(0 0 3px ' + litColor + ')';
+          } else {
+            b.setAttribute('fill', '#475569');
+            b.style.filter = 'none';
+          }
+        });
+        if (wire) {
+          wire.setAttribute('stroke', litBulbs > 0 ? '#fde68a' : '#64748b');
+          wire.setAttribute('stroke-opacity', litBulbs > 0 ? '0.85' : '0.45');
+        }
+
+        const litSteps = lastTreeTodayCount <= 0
+          ? 0
+          : Math.min(10, Math.max(1, Math.floor((lastTreeTodayCount / safeNorm) * 10)));
         document.querySelectorAll('#ny-shift-tree-svg-wrap .ny-tree-orn').forEach((c) => {
           const step = parseInt(c.getAttribute('data-step') || '0', 10);
           const litColor = c.getAttribute('data-lit') || '#fbbf24';
@@ -15603,15 +15643,53 @@
             c.style.filter = 'none';
           }
         });
+
+        const g1 = document.getElementById('ny-tree-gift-1');
+        const g2 = document.getElementById('ny-tree-gift-2');
+        const g3 = document.getElementById('ny-tree-gift-3');
+        const giftCount = (pct >= 25 ? 1 : 0) + (pct >= 50 ? 1 : 0) + (pct >= 75 ? 1 : 0);
+        if (g1) g1.setAttribute('opacity', pct >= 25 ? '1' : '0.16');
+        if (g2) g2.setAttribute('opacity', pct >= 50 ? '1' : '0.16');
+        if (g3) g3.setAttribute('opacity', pct >= 75 ? '1' : '0.16');
+
+        const full = lastTreeTodayCount >= safeNorm;
         if (star) {
-          const full = lastTreeTodayCount >= safeNorm;
           star.setAttribute('fill', full ? '#fde047' : '#64748b');
           star.classList.toggle('ny-tree-star-lit', full);
         }
         if (sub) {
-          sub.textContent = lastTreeTodayCount >= safeNorm
-            ? 'Дневная норма выполнена! Звезда сияет 🌟'
+          sub.textContent = full
+            ? 'Дневная норма выполнена! Все подарки под ёлкой и звезда сияет 🌟'
             : 'До звезды осталось ' + Math.max(0, safeNorm - lastTreeTodayCount) + ' предм.';
+        }
+
+        const pBulbs = document.getElementById('ny-tree-pill-bulbs');
+        const pOrns = document.getElementById('ny-tree-pill-orns');
+        const pGifts = document.getElementById('ny-tree-pill-gifts');
+        const pStar = document.getElementById('ny-tree-pill-star');
+        if (pBulbs) {
+          pBulbs.textContent = '✨ Гирлянда: ' + litBulbs + '/12';
+          pBulbs.className = litBulbs > 0
+            ? 'px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50'
+            : 'px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+        }
+        if (pOrns) {
+          pOrns.textContent = '🎀 Игрушки: ' + litSteps + '/10';
+          pOrns.className = litSteps > 0
+            ? 'px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/50'
+            : 'px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+        }
+        if (pGifts) {
+          pGifts.textContent = '🎁 Подарки: ' + giftCount + '/3';
+          pGifts.className = giftCount > 0
+            ? 'px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50'
+            : 'px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+        }
+        if (pStar) {
+          pStar.textContent = full ? '🌟 Звезда горит!' : '🌟 Звезда: 100%';
+          pStar.className = full
+            ? 'px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 font-bold'
+            : 'px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
         }
       };
 
