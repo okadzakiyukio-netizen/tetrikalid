@@ -1335,35 +1335,15 @@
       95%           { transform: scaleY(0.12); }
     }
 
-    /* Уютный домик в правом углу (ночь): тёплое свечение окна и дымок из трубы */
+    /* Уютный статичный домик в правом углу (ночь): тёплое свечение окна без анимации */
     #ny-cabin-group {
       display: none;
     }
     html.dark.newyear-theme #ny-cabin-group {
       display: block;
     }
-    #ny-cabin-group:not(.is-lights-off) .ny-cabin-window-glow {
+    #ny-cabin-group .ny-cabin-window-glow {
       filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 16px rgba(245, 158, 11, 0.72));
-    }
-    #ny-cabin-group.is-lights-off .ny-cabin-window-glow {
-      fill: #334155 !important;
-      filter: none;
-    }
-    #ny-cabin-group.is-lights-off .ny-cabin-halo,
-    #ny-cabin-group.is-lights-off .ny-cabin-smoke {
-      opacity: 0 !important;
-      animation: none !important;
-    }
-    @keyframes nyCabinSmokeRise {
-      0%   { opacity: 0; transform: translate(0px, 1px) scale(0.8); }
-      22%  { opacity: 0.30; }
-      78%  { opacity: 0.22; }
-      100% { opacity: 0; transform: translate(3px, -12px) scale(1.12); }
-    }
-    .ny-cabin-smoke {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: nyCabinSmokeRise 28s ease-in-out infinite;
     }
 
     /* Новогодние цвета для виджета времени и погоды при активной ❄️ теме */
@@ -2574,10 +2554,10 @@
 
   <!-- Top Header -->
   <header class="relative lg:sticky lg:top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
         <!-- Brand & Title -->
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center justify-between gap-3 lg:shrink-0">
           <div class="flex items-center gap-3">
             <div id="header-brand-logo" class="w-9 h-9 min-w-[36px] max-w-[36px] aspect-square rounded-lg bg-indigo-600 text-white font-black text-sm flex items-center justify-center select-none shadow-sm shrink-0 cursor-pointer active:scale-95 transition-transform" style="width: 36px; height: 36px; min-width: 36px; min-height: 36px; aspect-ratio: 1/1;">
               ТЛ
@@ -2613,7 +2593,7 @@
         </div>
 
         <!-- Script Selector Tabs: Перетаскивание порядка + добавление новых скриптов по образцу -->
-        <nav id="main-tabs-nav" class="flex flex-nowrap lg:flex-wrap items-center gap-0.5 min-w-0 lg:max-w-[475px] overflow-x-auto lg:overflow-visible no-scrollbar bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/70" aria-label="Выбор скрипта">
+        <nav id="main-tabs-nav" class="flex flex-nowrap lg:flex-wrap items-center gap-0.5 lg:gap-1 min-w-0 lg:max-w-[580px] xl:max-w-[640px] overflow-x-auto lg:overflow-visible no-scrollbar bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/70" aria-label="Выбор скрипта">
           <button type="button" draggable="true" data-tab="shp" title="Клик — открыть • Перетащите для смены порядка" class="script-tab cursor-grab active:cursor-grabbing inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-all bg-white dark:bg-indigo-600 text-indigo-700 dark:text-white shadow-sm">
             <span class="text-xs">🏫</span>
             <span>1. Скрипт ОНБ ШП</span>
@@ -2627,7 +2607,7 @@
             <span>3. Лектариум (ОГЭ/ЕГЭ)</span>
           </button>
           <button id="btn-open-new-script-modal" type="button" title="Создать новый скрипт по образцу" class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-sm font-extrabold border border-dashed border-indigo-400/80 dark:border-indigo-500/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition shrink-0">+</button>
-          <div id="tabs-row-break" class="basis-full h-0"></div>
+          <div id="tabs-row-break" class="hidden lg:block basis-full h-0"></div>
           <button type="button" draggable="true" data-tab="tracker" title="Клик — открыть • Перетащите для смены порядка" class="script-tab cursor-grab active:cursor-grabbing inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
             <span class="text-xs">📋</span>
             <span>Записи & Перезвоны</span>
@@ -15284,14 +15264,10 @@
       <!-- Снежный холм -->
       <path d="M250,185 L250,142 C202,128 148,136 96,154 C54,168 24,172 0,185 Z" fill="#dbeafe" fill-opacity="0.75"/>
       <path d="M250,185 L250,154 C194,142 138,148 82,166 C48,176 22,180 4,185 Z" fill="#ffffff" fill-opacity="0.88"/>
-      <!-- Уютный деревянный ночной домик на сугробе с тёплым окном и медленным дымком (тёмная тема, кликабелен) -->
+      <!-- Уютный статичный деревянный ночной домик на сугробе с тёплым окном (тёмная тема) -->
       <g id="ny-cabin-group" transform="translate(6, 128) scale(0.95)">
         <ellipse cx="29" cy="51" rx="28" ry="6.5" fill="#dbeafe" fill-opacity="0.88"/>
         <ellipse cx="29" cy="52" rx="25" ry="5" fill="#ffffff" fill-opacity="0.92"/>
-        <!-- Медленный дымок из трубы -->
-        <circle class="ny-cabin-smoke" cx="41" cy="5" r="2.5" fill="#cbd5e1" style="animation-delay: 0s;"/>
-        <circle class="ny-cabin-smoke" cx="42" cy="4" r="2.9" fill="#e2e8f0" style="animation-delay: -9.3s;"/>
-        <circle class="ny-cabin-smoke" cx="40" cy="5" r="2.3" fill="#f1f5f9" style="animation-delay: -18.6s;"/>
         <!-- Труба -->
         <rect x="38" y="8" width="6.5" height="12" rx="1" fill="#78350f"/>
         <rect x="37" y="7" width="8.5" height="2.5" rx="1" fill="#e0f2fe"/>
@@ -15714,7 +15690,7 @@
           const now = ambWindCtx.currentTime;
           ambWindMaster = ambWindCtx.createGain();
           ambWindMaster.gain.setValueAtTime(0.0001, now);
-          ambWindMaster.gain.linearRampToValueAtTime(getAmbientGainValue() * 0.42, now + 0.6);
+          ambWindMaster.gain.linearRampToValueAtTime(getAmbientGainValue() * 0.16, now + 0.6);
           ambWindMaster.connect(ambWindCtx.destination);
 
           const bufLen = ambWindCtx.sampleRate * 4;
@@ -15797,7 +15773,7 @@
             try { ambAudio.volume = getAmbientGainValue(); } catch (e) {}
           }
           if (ambWindMaster && ambWindCtx) {
-            try { ambWindMaster.gain.setTargetAtTime(getAmbientGainValue() * 0.42, ambWindCtx.currentTime, 0.06); } catch (e) {}
+            try { ambWindMaster.gain.setTargetAtTime(getAmbientGainValue() * 0.16, ambWindCtx.currentTime, 0.06); } catch (e) {}
           }
         });
       }
@@ -16352,10 +16328,9 @@
         if (tabsNavForSnowman) tabsNavForSnowman.addEventListener('click', () => setTimeout(hideBubbleOnNonScript, 20));
         if (mobileNavForSnowman) mobileNavForSnowman.addEventListener('click', () => setTimeout(hideBubbleOnNonScript, 20));
 
-      // === Снегирь (день), Сова (ночь) и Уютный домик (ночь) ===
+      // === Снегирь (день) и Сова (ночь) ===
       const bullfinchEl = document.getElementById('ny-bullfinch');
       const owlEl = document.getElementById('ny-owl');
-      const cabinEl = document.getElementById('ny-cabin-group');
 
       const BIRD_AUDIO_CACHE = {};
       function getPreloadedAnimalAudio(url) {
@@ -16427,30 +16402,6 @@
         playRealAnimalSound('https://actions.google.com/sounds/v1/animals/owl_hooting.ogg', 0.65, 4200);
       }
 
-      function playCabinSwitchSound() {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        let ctx;
-        try {
-          ctx = new AudioCtx();
-          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-        } catch (e) { return; }
-        const t = ctx.currentTime + 0.01;
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(780, t);
-        osc.frequency.exponentialRampToValueAtTime(420, t + 0.04);
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.045, t + 0.006);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-        osc.connect(g);
-        g.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + 0.06);
-        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 200);
-      }
-
       function isPointOnEl(el, x, y, extra) {
         if (!el || !isEnabled()) return false;
         const r = el.getBoundingClientRect();
@@ -16466,10 +16417,6 @@
       function isPointOnOwl(x, y) {
         if (!document.documentElement.classList.contains('dark')) return false;
         return isPointOnEl(owlEl, x, y, 8);
-      }
-      function isPointOnCabin(x, y) {
-        if (!document.documentElement.classList.contains('dark')) return false;
-        return isPointOnEl(cabinEl, x, y, 6);
       }
 
       function triggerBullfinchChirp() {
@@ -16490,12 +16437,6 @@
         playOwlHoot();
       }
 
-      function toggleCabinLights() {
-        if (!cabinEl) return;
-        cabinEl.classList.toggle('is-lights-off');
-        playCabinSwitchSound();
-      }
-
         document.addEventListener('click', (e) => {
           if (!isEnabled()) return;
           if (e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"], #ny-moon, #ny-ambient-wrap')) return;
@@ -16505,8 +16446,6 @@
             triggerBullfinchChirp();
           } else if (isPointOnOwl(e.clientX, e.clientY)) {
             triggerOwlHoot();
-          } else if (isPointOnCabin(e.clientX, e.clientY)) {
-            toggleCabinLights();
           } else if (isPointOnMoon(e.clientX, e.clientY)) {
             if (moonEl) {
               moonEl.classList.add('is-pulsing');
@@ -16521,7 +16460,7 @@
             return;
           }
           const overCard = e.target && e.target.closest && e.target.closest('article, #left-sidebar > div, header, button, a, input, textarea, select, [role="dialog"], #ny-moon');
-          if (!overCard && (isPointOnSnowman(e.clientX, e.clientY) || isPointOnMoon(e.clientX, e.clientY) || isPointOnBullfinch(e.clientX, e.clientY) || isPointOnOwl(e.clientX, e.clientY) || isPointOnCabin(e.clientX, e.clientY))) {
+          if (!overCard && (isPointOnSnowman(e.clientX, e.clientY) || isPointOnMoon(e.clientX, e.clientY) || isPointOnBullfinch(e.clientX, e.clientY) || isPointOnOwl(e.clientX, e.clientY))) {
             document.body.style.cursor = 'pointer';
           } else if (document.body.style.cursor === 'pointer') {
             document.body.style.cursor = '';
