@@ -1004,16 +1004,22 @@
       display: block;
     }
     html.newyear-theme.ny-blizzard-active .ny-flake {
-      animation-duration: 3.1s !important;
+      animation-duration: 4.7s !important;
     }
-    html.newyear-theme.ny-blizzard-active .ny-flake:nth-child(3n) {
-      animation-duration: 2.4s !important;
+    html.newyear-theme.ny-blizzard-active .ny-flake:nth-child(5n+1) {
+      animation-duration: 3.3s !important;
     }
-    html.newyear-theme.ny-blizzard-active .ny-flake:nth-child(3n+1) {
+    html.newyear-theme.ny-blizzard-active .ny-flake:nth-child(5n+2) {
+      animation-duration: 5.8s !important;
+    }
+    html.newyear-theme.ny-blizzard-active .ny-flake:nth-child(5n+3) {
       animation-duration: 3.9s !important;
     }
+    html.newyear-theme.ny-blizzard-active .ny-flake:nth-child(5n+4) {
+      animation-duration: 6.5s !important;
+    }
     html.newyear-theme.ny-blizzard-active .ny-flake-inner {
-      animation-duration: 1.2s !important;
+      animation-duration: 1.7s !important;
     }
     .ny-flake {
       position: absolute;
@@ -1302,19 +1308,6 @@
       35%      { transform: rotate(-28deg); }
       70%      { transform: rotate(-10deg); }
     }
-    @keyframes nyPopFlake {
-      0%   { opacity: 0.95; transform: translate3d(0, 0, 0) scale(0.7); }
-      100% { opacity: 0; transform: translate3d(var(--tx, 10px), -34px, 0) scale(1.2) rotate(35deg); }
-    }
-    .ny-pop-flake {
-      position: fixed;
-      z-index: 45;
-      pointer-events: none;
-      color: #ffffff;
-      text-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
-      font-size: 13px;
-      animation: nyPopFlake 0.95s ease-out forwards;
-    }
 
     /* Сова на ветке (ночь): мигание глаз и покачивание */
     #ny-owl {
@@ -1362,14 +1355,15 @@
       animation: none !important;
     }
     @keyframes nyCabinSmokeRise {
-      0%   { opacity: 0; transform: translate3d(0, 1px, 0) scale(0.75); }
-      25%  { opacity: 0.34; }
-      100% { opacity: 0; transform: translate3d(4px, -16px, 0) scale(1.15); }
+      0%   { opacity: 0; transform: translate(0px, 1px) scale(0.8); }
+      22%  { opacity: 0.30; }
+      78%  { opacity: 0.22; }
+      100% { opacity: 0; transform: translate(3px, -12px) scale(1.12); }
     }
     .ny-cabin-smoke {
       transform-box: fill-box;
       transform-origin: center;
-      animation: nyCabinSmokeRise 16s linear infinite;
+      animation: nyCabinSmokeRise 28s ease-in-out infinite;
     }
 
     /* Новогодние цвета для виджета времени и погоды при активной ❄️ теме */
@@ -2619,7 +2613,7 @@
         </div>
 
         <!-- Script Selector Tabs: Перетаскивание порядка + добавление новых скриптов по образцу -->
-        <nav id="main-tabs-nav" class="flex flex-nowrap lg:flex-wrap items-center gap-0.5 min-w-0 overflow-x-auto lg:overflow-visible no-scrollbar bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/70" aria-label="Выбор скрипта">
+        <nav id="main-tabs-nav" class="flex flex-nowrap lg:flex-wrap items-center gap-0.5 min-w-0 lg:max-w-[475px] overflow-x-auto lg:overflow-visible no-scrollbar bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/70" aria-label="Выбор скрипта">
           <button type="button" draggable="true" data-tab="shp" title="Клик — открыть • Перетащите для смены порядка" class="script-tab cursor-grab active:cursor-grabbing inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-all bg-white dark:bg-indigo-600 text-indigo-700 dark:text-white shadow-sm">
             <span class="text-xs">🏫</span>
             <span>1. Скрипт ОНБ ШП</span>
@@ -2701,7 +2695,7 @@
               </span>
             </button>
                   <!-- Выпадающее окно детального прогноза и смены города -->
-                  <div id="weather-popover" class="hidden fixed left-1/2 -translate-x-1/2 top-24 sm:top-20 w-[min(18rem,calc(100vw-2rem))] p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/90 shadow-2xl z-50 space-y-3 text-xs">
+                  <div id="weather-popover" class="hidden fixed inset-x-4 top-28 sm:inset-auto sm:absolute sm:right-0 sm:left-auto sm:top-full sm:mt-2 sm:w-72 max-w-[calc(100vw-2rem)] p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/90 shadow-2xl z-50 space-y-3 text-xs">
                     <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
                       <div class="flex items-center gap-2 min-w-0">
                         <span class="w-7 h-7 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -15295,9 +15289,9 @@
         <ellipse cx="29" cy="51" rx="28" ry="6.5" fill="#dbeafe" fill-opacity="0.88"/>
         <ellipse cx="29" cy="52" rx="25" ry="5" fill="#ffffff" fill-opacity="0.92"/>
         <!-- Медленный дымок из трубы -->
-        <circle class="ny-cabin-smoke" cx="41" cy="5" r="2.6" fill="#cbd5e1" style="animation-delay: 0s;"/>
-        <circle class="ny-cabin-smoke" cx="42" cy="4" r="3.0" fill="#e2e8f0" style="animation-delay: -5.3s;"/>
-        <circle class="ny-cabin-smoke" cx="40" cy="5" r="2.4" fill="#f1f5f9" style="animation-delay: -10.6s;"/>
+        <circle class="ny-cabin-smoke" cx="41" cy="5" r="2.5" fill="#cbd5e1" style="animation-delay: 0s;"/>
+        <circle class="ny-cabin-smoke" cx="42" cy="4" r="2.9" fill="#e2e8f0" style="animation-delay: -9.3s;"/>
+        <circle class="ny-cabin-smoke" cx="40" cy="5" r="2.3" fill="#f1f5f9" style="animation-delay: -18.6s;"/>
         <!-- Труба -->
         <rect x="38" y="8" width="6.5" height="12" rx="1" fill="#78350f"/>
         <rect x="37" y="7" width="8.5" height="2.5" rx="1" fill="#e0f2fe"/>
@@ -15550,7 +15544,7 @@
           outer.className = i >= 84 ? 'ny-flake ny-blizzard-flake' : 'ny-flake';
           outer.style.left = (((i * 0.63 + (i % 11) * 0.53) % 96) + 2).toFixed(1) + '%';
           const fallDur = (13 + (i % 6) * 2.4).toFixed(1) + 's';
-          const fallDelay = (-(i * 1.6)).toFixed(2) + 's';
+          const fallDelay = (-((i * 0.73 + (i % 7) * 1.19) % 13.5)).toFixed(2) + 's';
           outer.style.animationDuration = fallDur;
           outer.style.animationDelay = fallDelay;
 
@@ -15647,10 +15641,7 @@
 
       // === 2. Живой зимний эмбиент из реальных аудиозаписей («Камин / Метель») ===
       const AMB_VOL_KEY = 'tetrika_onb_ny_ambient_vol_v1';
-      const AMBIENT_TRACKS = {
-        fireplace: 'https://actions.google.com/sounds/v1/ambiences/fire.ogg',
-        wind: 'https://actions.google.com/sounds/v1/weather/house_windy_day.ogg'
-      };
+      const FIREPLACE_URL = 'https://actions.google.com/sounds/v1/ambiences/fire.ogg';
       const ambWrap = document.getElementById('ny-ambient-wrap');
       const ambBtn = document.getElementById('btn-ny-ambient');
       const ambIcon = document.getElementById('ny-ambient-icon');
@@ -15669,6 +15660,8 @@
 
       let ambMode = 'off'; // 'off' | 'fireplace' | 'wind'
       let ambAudio = null;
+      let ambWindCtx = null;
+      let ambWindMaster = null;
 
       function stopAmbientAudio() {
         if (ambAudio) {
@@ -15679,6 +15672,11 @@
           } catch (e) {}
           ambAudio = null;
         }
+        if (ambWindCtx) {
+          try { ambWindCtx.close(); } catch (e) {}
+          ambWindCtx = null;
+          ambWindMaster = null;
+        }
       }
 
       function getAmbientGainValue() {
@@ -15687,22 +15685,68 @@
 
       function startAmbientAudio(mode) {
         stopAmbientAudio();
-        if (mode === 'off' || !isEnabled() || !AMBIENT_TRACKS[mode]) return;
-        try {
-          const audio = new Audio(AMBIENT_TRACKS[mode]);
-          audio.loop = true;
-          audio.volume = getAmbientGainValue();
-          audio.preload = 'auto';
-          ambAudio = audio;
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => {
-              if (ambAudio === audio && typeof showToast === 'function') {
-                showToast('Не удалось загрузить звук (проверьте интернет)');
-              }
-            });
+        if (mode === 'off' || !isEnabled()) return;
+        if (mode === 'fireplace') {
+          try {
+            const audio = new Audio(FIREPLACE_URL);
+            audio.loop = true;
+            audio.volume = getAmbientGainValue();
+            audio.preload = 'auto';
+            ambAudio = audio;
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                if (ambAudio === audio && typeof showToast === 'function') {
+                  showToast('Не удалось загрузить звук камина (проверьте интернет)');
+                }
+              });
+            }
+          } catch (e) {}
+        } else if (mode === 'wind') {
+          // Мягкий естественный зимний ветер (чистый сглаженный brown-noise без тонального гула и резких пиков)
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          try {
+            ambWindCtx = new AudioCtx();
+            if (ambWindCtx.state === 'suspended') ambWindCtx.resume().catch(() => {});
+          } catch (e) { return; }
+
+          const now = ambWindCtx.currentTime;
+          ambWindMaster = ambWindCtx.createGain();
+          ambWindMaster.gain.setValueAtTime(0.0001, now);
+          ambWindMaster.gain.linearRampToValueAtTime(getAmbientGainValue() * 0.42, now + 0.6);
+          ambWindMaster.connect(ambWindCtx.destination);
+
+          const bufLen = ambWindCtx.sampleRate * 4;
+          const buf = ambWindCtx.createBuffer(1, bufLen, ambWindCtx.sampleRate);
+          const ch = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < bufLen; i++) {
+            const w = Math.random() * 2 - 1;
+            last = (last + 0.018 * w) / 1.018;
+            ch[i] = last * 3.2;
           }
-        } catch (e) {}
+          const src = ambWindCtx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+
+          const lp = ambWindCtx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(310, now);
+          lp.Q.setValueAtTime(0.7, now);
+
+          const lfo = ambWindCtx.createOscillator();
+          const lfoG = ambWindCtx.createGain();
+          lfo.frequency.setValueAtTime(0.11, now);
+          lfoG.gain.setValueAtTime(110, now);
+          lfo.connect(lfoG);
+          lfoG.connect(lp.frequency);
+          lfo.start(now);
+
+          src.connect(lp);
+          lp.connect(ambWindMaster);
+          src.start(now);
+        }
       }
 
       function syncAmbientUI() {
@@ -15751,6 +15795,9 @@
           try { localStorage.setItem(AMB_VOL_KEY, String(ambVol)); } catch (e) {}
           if (ambAudio) {
             try { ambAudio.volume = getAmbientGainValue(); } catch (e) {}
+          }
+          if (ambWindMaster && ambWindCtx) {
+            try { ambWindMaster.gain.setTargetAtTime(getAmbientGainValue() * 0.42, ambWindCtx.currentTime, 0.06); } catch (e) {}
           }
         });
       }
@@ -16310,29 +16357,61 @@
       const owlEl = document.getElementById('ny-owl');
       const cabinEl = document.getElementById('ny-cabin-group');
 
+      const BIRD_AUDIO_CACHE = {};
+      function getPreloadedAnimalAudio(url) {
+        if (!BIRD_AUDIO_CACHE[url]) {
+          try {
+            const audio = new Audio(url);
+            audio.preload = 'auto';
+            BIRD_AUDIO_CACHE[url] = audio;
+          } catch (e) { return null; }
+        }
+        return BIRD_AUDIO_CACHE[url];
+      }
+      // Предзагружаем голоса совы и снегиря заранее, чтобы не было задержки при клике
+      setTimeout(() => {
+        getPreloadedAnimalAudio('https://actions.google.com/sounds/v1/animals/june_songbirds.ogg');
+        getPreloadedAnimalAudio('https://actions.google.com/sounds/v1/animals/owl_hooting.ogg');
+      }, 1500);
+
       let activeBirdAudio = null;
       let activeBirdStopTimer = null;
+      let activeBirdFadeTimer = null;
       function playRealAnimalSound(url, vol, playMs) {
         if (activeBirdStopTimer) { clearTimeout(activeBirdStopTimer); activeBirdStopTimer = null; }
+        if (activeBirdFadeTimer) { clearInterval(activeBirdFadeTimer); activeBirdFadeTimer = null; }
         if (activeBirdAudio) {
           try { activeBirdAudio.pause(); activeBirdAudio.currentTime = 0; } catch (e) {}
           activeBirdAudio = null;
         }
         try {
-          const a = new Audio(url);
+          const a = getPreloadedAnimalAudio(url) || new Audio(url);
+          a.currentTime = 0;
           a.volume = vol;
-          a.preload = 'auto';
           activeBirdAudio = a;
-          const scheduleStop = () => {
+          const scheduleFadeStop = () => {
             if (activeBirdStopTimer) clearTimeout(activeBirdStopTimer);
             activeBirdStopTimer = setTimeout(() => {
-              if (activeBirdAudio === a) {
-                try { a.pause(); a.currentTime = 0; } catch (e) {}
-                activeBirdAudio = null;
-              }
-            }, playMs || 4500);
+              if (activeBirdAudio !== a) return;
+              const startVol = a.volume;
+              let step = 0;
+              const steps = 12;
+              activeBirdFadeTimer = setInterval(() => {
+                step += 1;
+                if (activeBirdAudio !== a || step >= steps) {
+                  clearInterval(activeBirdFadeTimer);
+                  activeBirdFadeTimer = null;
+                  if (activeBirdAudio === a) {
+                    try { a.pause(); a.currentTime = 0; } catch (e) {}
+                    activeBirdAudio = null;
+                  }
+                } else {
+                  try { a.volume = Math.max(0, startVol * (1 - step / steps)); } catch (e) {}
+                }
+              }, 60);
+            }, playMs || 3800);
           };
-          a.addEventListener('playing', scheduleStop, { once: true });
+          a.addEventListener('playing', scheduleFadeStop, { once: true });
           const p = a.play();
           if (p && typeof p.catch === 'function') {
             p.catch(() => {
@@ -16342,10 +16421,10 @@
         } catch (e) {}
       }
       function playBullfinchChirp() {
-        playRealAnimalSound('https://actions.google.com/sounds/v1/animals/june_songbirds.ogg', 0.65, 4200);
+        playRealAnimalSound('https://actions.google.com/sounds/v1/animals/june_songbirds.ogg', 0.58, 3600);
       }
       function playOwlHoot() {
-        playRealAnimalSound('https://actions.google.com/sounds/v1/animals/owl_hooting.ogg', 0.72, 4800);
+        playRealAnimalSound('https://actions.google.com/sounds/v1/animals/owl_hooting.ogg', 0.65, 4200);
       }
 
       function playCabinSwitchSound() {
@@ -16372,20 +16451,6 @@
         setTimeout(() => { try { ctx.close(); } catch (e) {} }, 200);
       }
 
-      function spawnBullfinchFlakes(x, y) {
-        [-16, -4, 8, 20].forEach((dx, idx) => {
-          const sp = document.createElement('span');
-          sp.className = 'ny-pop-flake';
-          sp.textContent = idx % 2 === 0 ? '❄' : '❅';
-          sp.style.left = (x + dx * 0.4) + 'px';
-          sp.style.top = (y - 6) + 'px';
-          sp.style.setProperty('--tx', dx + 'px');
-          sp.style.animationDelay = (idx * 55) + 'ms';
-          document.body.appendChild(sp);
-          setTimeout(() => sp.remove(), 1100);
-        });
-      }
-
       function isPointOnEl(el, x, y, extra) {
         if (!el || !isEnabled()) return false;
         const r = el.getBoundingClientRect();
@@ -16407,14 +16472,13 @@
         return isPointOnEl(cabinEl, x, y, 6);
       }
 
-      function triggerBullfinchChirp(x, y) {
+      function triggerBullfinchChirp() {
         if (!bullfinchEl) return;
         bullfinchEl.classList.remove('is-chirping');
         void bullfinchEl.getBoundingClientRect();
         bullfinchEl.classList.add('is-chirping');
         setTimeout(() => bullfinchEl.classList.remove('is-chirping'), 480);
         playBullfinchChirp();
-        spawnBullfinchFlakes(x, y);
       }
 
       function triggerOwlHoot() {
@@ -16438,7 +16502,7 @@
           if (isPointOnSnowman(e.clientX, e.clientY)) {
             triggerSnowmanHop();
           } else if (isPointOnBullfinch(e.clientX, e.clientY)) {
-            triggerBullfinchChirp(e.clientX, e.clientY);
+            triggerBullfinchChirp();
           } else if (isPointOnOwl(e.clientX, e.clientY)) {
             triggerOwlHoot();
           } else if (isPointOnCabin(e.clientX, e.clientY)) {
