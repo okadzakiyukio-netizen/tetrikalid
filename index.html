@@ -496,6 +496,9 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media (max-width: 1023px) {
+      html, body {
+        overflow-x: clip;
+      }
       #main-tabs-nav .script-tab {
         flex-shrink: 0;
         white-space: nowrap;
@@ -973,14 +976,14 @@
       border-radius: 1px;
       background: #065f46;
     }
-    .ny-bulb:nth-child(4n+1) { background: #fbbf24; box-shadow: 0 0 5px rgba(251, 191, 36, 0.55), 0 2px 10px rgba(251, 191, 36, 0.28); }
-    .ny-bulb:nth-child(4n+2) { background: #ef4444; box-shadow: 0 0 5px rgba(239, 68, 68, 0.55), 0 2px 10px rgba(239, 68, 68, 0.28); }
-    .ny-bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 0 5px rgba(56, 189, 248, 0.55), 0 2px 10px rgba(56, 189, 248, 0.28); }
-    .ny-bulb:nth-child(4n)   { background: #10b981; box-shadow: 0 0 5px rgba(16, 185, 129, 0.55), 0 2px 10px rgba(16, 185, 129, 0.28); }
-    html.dark.newyear-theme .ny-bulb:nth-child(4n+1) { box-shadow: 0 0 6px rgba(253, 224, 71, 0.72), 0 2px 14px rgba(251, 191, 36, 0.40); }
-    html.dark.newyear-theme .ny-bulb:nth-child(4n+2) { box-shadow: 0 0 6px rgba(248, 113, 113, 0.72), 0 2px 14px rgba(239, 68, 68, 0.40); }
-    html.dark.newyear-theme .ny-bulb:nth-child(4n+3) { box-shadow: 0 0 6px rgba(125, 211, 252, 0.72), 0 2px 14px rgba(56, 189, 248, 0.40); }
-    html.dark.newyear-theme .ny-bulb:nth-child(4n)   { box-shadow: 0 0 6px rgba(52, 211, 153, 0.72), 0 2px 14px rgba(16, 185, 129, 0.40); }
+    .ny-bulb:nth-child(4n+1) { background: #fbbf24; box-shadow: 0 0 6px rgba(251, 191, 36, 0.68), 0 2px 12px rgba(251, 191, 36, 0.36); }
+    .ny-bulb:nth-child(4n+2) { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.68), 0 2px 12px rgba(239, 68, 68, 0.36); }
+    .ny-bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.68), 0 2px 12px rgba(56, 189, 248, 0.36); }
+    .ny-bulb:nth-child(4n)   { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.68), 0 2px 12px rgba(16, 185, 129, 0.36); }
+    html.dark.newyear-theme .ny-bulb:nth-child(4n+1) { box-shadow: 0 0 8px rgba(253, 224, 71, 0.85), 0 3px 18px rgba(251, 191, 36, 0.52), 0 6px 26px rgba(251, 191, 36, 0.24); }
+    html.dark.newyear-theme .ny-bulb:nth-child(4n+2) { box-shadow: 0 0 8px rgba(248, 113, 113, 0.85), 0 3px 18px rgba(239, 68, 68, 0.52), 0 6px 26px rgba(239, 68, 68, 0.24); }
+    html.dark.newyear-theme .ny-bulb:nth-child(4n+3) { box-shadow: 0 0 8px rgba(125, 211, 252, 0.85), 0 3px 18px rgba(56, 189, 248, 0.52), 0 6px 26px rgba(56, 189, 248, 0.24); }
+    html.dark.newyear-theme .ny-bulb:nth-child(4n)   { box-shadow: 0 0 8px rgba(52, 211, 153, 0.85), 0 3px 18px rgba(16, 185, 129, 0.52), 0 6px 26px rgba(16, 185, 129, 0.24); }
 
     /* 100% GPU-снегопад (без var()/calc() внутри transform и без contain:strict — идеально плавно в Firefox/Chrome) */
     #newyear-snow-layer {
@@ -15718,6 +15721,13 @@
           if (!ambPopover.classList.contains('hidden') && ambWrap && !ambWrap.contains(e.target)) {
             ambPopover.classList.add('hidden');
             ambBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !ambPopover.classList.contains('hidden')) {
+            ambPopover.classList.add('hidden');
+            ambBtn.setAttribute('aria-expanded', 'false');
+            ambBtn.focus();
           }
         });
       }
