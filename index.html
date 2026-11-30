@@ -16333,21 +16333,40 @@
       const owlEl = document.getElementById('ny-owl');
 
       const BIRD_AUDIO_CACHE = {};
+      const BIRD_BLOB_CACHE = {};
+      function preloadAnimalBlob(url) {
+        if (BIRD_BLOB_CACHE[url] || typeof fetch !== 'function') return;
+        BIRD_BLOB_CACHE[url] = 'loading';
+        fetch(url, { mode: 'cors' })
+          .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('HTTP ' + res.status))))
+          .then((blob) => {
+            const blobUrl = URL.createObjectURL(blob);
+            BIRD_BLOB_CACHE[url] = blobUrl;
+            const a = new Audio(blobUrl);
+            a.preload = 'auto';
+            try { a.load(); } catch (e) {}
+            BIRD_AUDIO_CACHE[url] = a;
+          })
+          .catch(() => {
+            BIRD_BLOB_CACHE[url] = null;
+          });
+      }
       function getPreloadedAnimalAudio(url) {
         if (!BIRD_AUDIO_CACHE[url]) {
           try {
-            const audio = new Audio(url);
+            const src = (typeof BIRD_BLOB_CACHE[url] === 'string' && BIRD_BLOB_CACHE[url] !== 'loading') ? BIRD_BLOB_CACHE[url] : url;
+            const audio = new Audio(src);
             audio.preload = 'auto';
+            try { audio.load(); } catch (e) {}
             BIRD_AUDIO_CACHE[url] = audio;
           } catch (e) { return null; }
         }
+        preloadAnimalBlob(url);
         return BIRD_AUDIO_CACHE[url];
       }
-      // Предзагружаем голоса совы и снегиря заранее, чтобы не было задержки при клике
-      setTimeout(() => {
-        getPreloadedAnimalAudio('https://actions.google.com/sounds/v1/animals/june_songbirds.ogg');
-        getPreloadedAnimalAudio('https://actions.google.com/sounds/v1/animals/owl_hooting.ogg');
-      }, 1500);
+      // Предзагружаем голоса совы и снегиря сразу в память (Blob + Audio), чтобы не было задержки при клике
+      getPreloadedAnimalAudio('https://actions.google.com/sounds/v1/animals/june_songbirds.ogg');
+      getPreloadedAnimalAudio('https://actions.google.com/sounds/v1/animals/owl_hooting.ogg');
 
       let activeBirdAudio = null;
       let activeBirdStopTimer = null;
@@ -16356,13 +16375,16 @@
         if (activeBirdStopTimer) { clearTimeout(activeBirdStopTimer); activeBirdStopTimer = null; }
         if (activeBirdFadeTimer) { clearInterval(activeBirdFadeTimer); activeBirdFadeTimer = null; }
         if (activeBirdAudio) {
-          try { activeBirdAudio.pause(); activeBirdAudio.currentTime = 0; } catch (e) {}
+          try {
+            activeBirdAudio.pause();
+            if (activeBirdAudio.currentTime > 0.05) activeBirdAudio.currentTime = 0;
+          } catch (e) {}
           activeBirdAudio = null;
         }
         try {
           const a = getPreloadedAnimalAudio(url) || new Audio(url);
-          a.currentTime = 0;
-          a.volume = vol;
+          if (a.currentTime > 0.05) a.currentTime = 0;
+          a.volume = Math.max(0, Math.min(1, vol));
           activeBirdAudio = a;
           const scheduleFadeStop = () => {
             if (activeBirdStopTimer) clearTimeout(activeBirdStopTimer);
