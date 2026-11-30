@@ -15096,7 +15096,11 @@
         <ellipse cx="8" cy="2.5" rx="6.5" ry="2.2" fill="#f8fafc"/>
         <ellipse cx="8" cy="2.6" rx="5" ry="1.4" fill="#78350f"/>
       </g>
-      <!-- Крупный тёплый фонарик с мягким ровным свечением без мерцания (тёмная тема) -->
+
+    </svg>
+
+    <!-- Правый угол: две заснеженные ёлочки и стопка подарков -->
+    <svg class="ny-corner-right" viewBox="0 0 250 185" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="nyLanternGlowGrad" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#fef08a" stop-opacity="0.62"/>
@@ -15104,20 +15108,6 @@
           <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <g class="ny-snowman-lantern" transform="translate(198, 134) scale(1.48)">
-        <circle cx="9" cy="12" r="26" fill="url(#nyLanternGlowGrad)"/>
-        <path d="M5,4 C5,0 13,0 13,4" stroke="#cbd5e1" stroke-width="1.6" fill="none"/>
-        <polygon points="2.5,5.5 15.5,5.5 13,3 5,3" fill="#475569"/>
-        <rect x="4" y="5.5" width="10" height="14" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/>
-        <rect x="5.5" y="7" width="7" height="11" rx="1" fill="#fef9c3"/>
-        <path d="M9,8.5 C11,11 11,13.8 9,15 C7,13.8 7,11 9,8.5 Z" fill="#f97316"/>
-        <path d="M9,10.2 C10,11.6 10,13 9,13.8 C8,13 8,11.6 9,10.2 Z" fill="#fef9c3"/>
-        <rect x="2.5" y="19.5" width="13" height="2.8" rx="1" fill="#475569"/>
-      </g>
-    </svg>
-
-    <!-- Правый угол: две заснеженные ёлочки и стопка подарков -->
-    <svg class="ny-corner-right" viewBox="0 0 250 185" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Снежный холм -->
       <path d="M250,185 L250,142 C202,128 148,136 96,154 C54,168 24,172 0,185 Z" fill="#dbeafe" fill-opacity="0.75"/>
       <path d="M250,185 L250,154 C194,142 138,148 82,166 C48,176 22,180 4,185 Z" fill="#ffffff" fill-opacity="0.88"/>
@@ -15142,6 +15132,17 @@
       <circle class="ny-orn-gold" cx="214" cy="112" r="3.5" fill="#fbbf24"/>
       <circle class="ny-orn-halo" cx="196" cy="126" r="10" fill="#ef4444"/>
       <circle class="ny-orn-red" cx="196" cy="126" r="3.8" fill="#ef4444"/>
+      <!-- Крупный тёплый фонарик на правом сугробе у ёлочек (тёмная тема) -->
+      <g class="ny-snowman-lantern" transform="translate(70, 134) scale(1.42)">
+        <circle cx="9" cy="12" r="26" fill="url(#nyLanternGlowGrad)"/>
+        <path d="M5,4 C5,0 13,0 13,4" stroke="#cbd5e1" stroke-width="1.6" fill="none"/>
+        <polygon points="2.5,5.5 15.5,5.5 13,3 5,3" fill="#475569"/>
+        <rect x="4" y="5.5" width="10" height="14" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/>
+        <rect x="5.5" y="7" width="7" height="11" rx="1" fill="#fef9c3"/>
+        <path d="M9,8.5 C11,11 11,13.8 9,15 C7,13.8 7,11 9,8.5 Z" fill="#f97316"/>
+        <path d="M9,10.2 C10,11.6 10,13 9,13.8 C8,13 8,11.6 9,10.2 Z" fill="#fef9c3"/>
+        <rect x="2.5" y="19.5" width="13" height="2.8" rx="1" fill="#475569"/>
+      </g>
       <!-- Подарки -->
       <rect x="148" y="140" width="30" height="26" rx="4" fill="#7c3aed"/>
       <rect x="160" y="140" width="6" height="26" fill="#fde047"/>
@@ -15437,8 +15438,12 @@
         }
       }
 
-      // === 2. Тихий зимний эмбиент («Камин / Метель» — без шипения и щелчков) ===
+      // === 2. Живой зимний эмбиент из реальных аудиозаписей («Камин / Метель») ===
       const AMB_VOL_KEY = 'tetrika_onb_ny_ambient_vol_v1';
+      const AMBIENT_TRACKS = {
+        fireplace: 'https://actions.google.com/sounds/v1/ambiences/fire.ogg',
+        wind: 'https://actions.google.com/sounds/v1/weather/wind.ogg'
+      };
       const ambWrap = document.getElementById('ny-ambient-wrap');
       const ambBtn = document.getElementById('btn-ny-ambient');
       const ambIcon = document.getElementById('ny-ambient-icon');
@@ -15456,85 +15461,41 @@
       if (ambVolLabel) ambVolLabel.textContent = ambVol + '%';
 
       let ambMode = 'off'; // 'off' | 'fireplace' | 'wind'
-      let ambCtx = null;
-      let ambMaster = null;
-      let ambCrackleTimer = null;
+      let ambAudio = null;
 
       function stopAmbientAudio() {
-        if (ambCrackleTimer) { clearInterval(ambCrackleTimer); ambCrackleTimer = null; }
-        if (ambCtx) {
-          try { ambCtx.close(); } catch (e) {}
-          ambCtx = null;
-          ambMaster = null;
+        if (ambAudio) {
+          try {
+            ambAudio.pause();
+            ambAudio.currentTime = 0;
+            ambAudio.src = '';
+          } catch (e) {}
+          ambAudio = null;
         }
       }
 
       function getAmbientGainValue() {
-        return (ambVol / 100) * 0.08;
+        return Math.max(0, Math.min(1, ambVol / 100));
       }
 
       function startAmbientAudio(mode) {
         stopAmbientAudio();
-        if (mode === 'off' || !isEnabled()) return;
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
+        if (mode === 'off' || !isEnabled() || !AMBIENT_TRACKS[mode]) return;
         try {
-          ambCtx = new AudioCtx();
-          if (ambCtx.state === 'suspended') ambCtx.resume().catch(() => {});
-        } catch (e) { return; }
-
-        const now = ambCtx.currentTime;
-        ambMaster = ambCtx.createGain();
-        ambMaster.gain.setValueAtTime(0.0001, now);
-        ambMaster.gain.linearRampToValueAtTime(getAmbientGainValue(), now + 0.4);
-        ambMaster.connect(ambCtx.destination);
-
-        if (mode === 'fireplace') {
-          const triggerCrackle = () => {
-            if (!ambCtx || !ambMaster || ambCtx.state !== 'running') return;
-            const t = ambCtx.currentTime;
-            const osc = ambCtx.createOscillator();
-            const g = ambCtx.createGain();
-            osc.type = 'sine';
-            const fStart = 150 + Math.random() * 320;
-            osc.frequency.setValueAtTime(fStart, t);
-            osc.frequency.exponentialRampToValueAtTime(60 + Math.random() * 35, t + 0.028);
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(0.12 + Math.random() * 0.12, t + 0.003);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
-            osc.connect(g);
-            g.connect(ambMaster);
-            osc.start(t);
-            osc.stop(t + 0.038);
-          };
-          triggerCrackle();
-          ambCrackleTimer = setInterval(() => {
-            if (Math.random() < 0.65) triggerCrackle();
-            if (Math.random() < 0.25) setTimeout(triggerCrackle, 60 + Math.random() * 90);
-          }, 210);
-        } else if (mode === 'wind') {
-          const chimeScale = [587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
-          const playWindNote = () => {
-            if (!ambCtx || !ambMaster || ambCtx.state !== 'running') return;
-            const t = ambCtx.currentTime;
-            const f = chimeScale[Math.floor(Math.random() * chimeScale.length)];
-            const osc = ambCtx.createOscillator();
-            const g = ambCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(f, t);
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(0.16, t + 0.14);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
-            osc.connect(g);
-            g.connect(ambMaster);
-            osc.start(t);
-            osc.stop(t + 2.3);
-          };
-          playWindNote();
-          ambCrackleTimer = setInterval(() => {
-            if (Math.random() < 0.8) playWindNote();
-          }, 1650);
-        }
+          const audio = new Audio(AMBIENT_TRACKS[mode]);
+          audio.loop = true;
+          audio.volume = getAmbientGainValue();
+          audio.preload = 'auto';
+          ambAudio = audio;
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (ambAudio === audio && typeof showToast === 'function') {
+                showToast('Не удалось загрузить звук (проверьте интернет)');
+              }
+            });
+          }
+        } catch (e) {}
       }
 
       function syncAmbientUI() {
@@ -15580,8 +15541,8 @@
           ambVol = Math.max(0, Math.min(100, parseInt(ambVolSlider.value || '35', 10) || 0));
           if (ambVolLabel) ambVolLabel.textContent = ambVol + '%';
           try { localStorage.setItem(AMB_VOL_KEY, String(ambVol)); } catch (e) {}
-          if (ambMaster && ambCtx) {
-            try { ambMaster.gain.setTargetAtTime(getAmbientGainValue(), ambCtx.currentTime, 0.05); } catch (e) {}
+          if (ambAudio) {
+            try { ambAudio.volume = getAmbientGainValue(); } catch (e) {}
           }
         });
       }
