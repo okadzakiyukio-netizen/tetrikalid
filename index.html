@@ -7626,17 +7626,42 @@
         return (clone.innerText || '').replace(/\u00A0/g, ' ').replace(/\s+$/, '');
       }
 
+      function normForCompare(s) {
+        return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60).toLowerCase();
+      }
+
       function openEditModal(el, id) {
+        const resolvedId = el.getAttribute('data-edit-id') || id;
         currentEditingEl = el;
-        currentEditingId = id;
+        currentEditingId = resolvedId;
 
         const editModal = document.getElementById('edit-modal');
         const editModalTextarea = document.getElementById('edit-modal-textarea');
         if (!editModal || !editModalTextarea) return;
 
-        const savedText = scriptEdits[id];
-        editModalTextarea.value = savedText !== undefined ? savedText : getPlainCardText(el);
-        const savedAlign = scriptEdits[id + '__align'] || el.getAttribute('data-text-align') || 'left';
+        const plainOnScreen = getPlainCardText(el);
+        let textToEdit = plainOnScreen;
+        const savedText = scriptEdits[resolvedId];
+        if (savedText !== undefined) {
+          // Проверяем, что savedText действительно относится к этой карточке (защита от сдвига индексов)
+          const a = normForCompare(savedText).replace(/<[^>]+>/g, '');
+          const b = normForCompare(plainOnScreen);
+          if (!a || !b || b.includes(a.slice(0, 24)) || a.includes(b.slice(0, 24))) {
+            textToEdit = savedText;
+          } else {
+            const matchedKey = Object.keys(scriptEdits).find((k) => {
+              if (k.endsWith('__align')) return false;
+              const cand = normForCompare(scriptEdits[k]).replace(/<[^>]+>/g, '');
+              return cand && (b.includes(cand.slice(0, 24)) || cand.includes(b.slice(0, 24)));
+            });
+            if (matchedKey) {
+              currentEditingId = matchedKey;
+              textToEdit = scriptEdits[matchedKey];
+            }
+          }
+        }
+        editModalTextarea.value = textToEdit;
+        const savedAlign = scriptEdits[currentEditingId + '__align'] || el.getAttribute('data-text-align') || 'left';
         if (editModalFmtCtrl) editModalFmtCtrl.setAlign(savedAlign);
 
         editModal.classList.remove('hidden');
@@ -7741,20 +7766,21 @@
 
       // Initialize all editable script blocks & objection cards (встроенные + пользовательские)
       function setupInlineScriptEditing() {
-        const builtInTargets = document.querySelectorAll(
+        const rawBuiltInTargets = document.querySelectorAll(
           '#section-shp .speech-bubble:not([data-custom-block-id]), #section-shp .objection-card:not([data-custom-obj-id]), ' +
           '#section-it .speech-bubble:not([data-custom-block-id]), #section-it .objection-card:not([data-custom-obj-id]), ' +
           '#section-lectarium .speech-bubble:not([data-custom-block-id]), #section-lectarium .objection-card:not([data-custom-obj-id])'
         );
+        const builtInTargets = Array.from(rawBuiltInTargets).filter((el) => !el.closest('.substage-item') && !el.closest('.extra-stages-wrapper'));
 
         builtInTargets.forEach((el, index) => {
-          const id = 'script-block-' + (index + 1);
+          const id = el.getAttribute('data-edit-id') || ('script-block-' + (index + 1));
           if (!el.getAttribute('data-default-content')) {
             el.setAttribute('data-default-content', el.innerHTML);
           }
           if (scriptEdits[id] !== undefined) {
             applySavedTextToElement(el, scriptEdits[id], scriptEdits[id + '__align']);
-          } else if (!el.querySelector('.edit-trigger-btn')) {
+          } else {
             attachEditButton(el, id);
           }
         });
@@ -13547,12 +13573,13 @@
 
       renderAllCustomScripts();
       applyHiddenScripts();
+      setupInlineScriptEditing();
       setupSubstagesUI();
       setupStructureEditorUI();
       applyCustomTabTitles();
 
       setupCustomObjectionsUI();
-            setupInlineScriptEditing();
+      setupInlineScriptEditing();
       renderTrackerAll();
       renderCallbacks();
       updateDynamicVars();
