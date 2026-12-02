@@ -7766,12 +7766,11 @@
 
       // Initialize all editable script blocks & objection cards (встроенные + пользовательские)
       function setupInlineScriptEditing() {
-        const rawBuiltInTargets = document.querySelectorAll(
+        const builtInTargets = document.querySelectorAll(
           '#section-shp .speech-bubble:not([data-custom-block-id]), #section-shp .objection-card:not([data-custom-obj-id]), ' +
           '#section-it .speech-bubble:not([data-custom-block-id]), #section-it .objection-card:not([data-custom-obj-id]), ' +
           '#section-lectarium .speech-bubble:not([data-custom-block-id]), #section-lectarium .objection-card:not([data-custom-obj-id])'
         );
-        const builtInTargets = Array.from(rawBuiltInTargets).filter((el) => !el.closest('.substage-item') && !el.closest('.extra-stages-wrapper'));
 
         builtInTargets.forEach((el, index) => {
           const id = el.getAttribute('data-edit-id') || ('script-block-' + (index + 1));
@@ -13573,7 +13572,6 @@
 
       renderAllCustomScripts();
       applyHiddenScripts();
-      setupInlineScriptEditing();
       setupSubstagesUI();
       setupStructureEditorUI();
       applyCustomTabTitles();
