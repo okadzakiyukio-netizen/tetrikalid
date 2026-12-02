@@ -7483,18 +7483,10 @@
 
       window.preserveTextIndentHtml = function (escapedHtml) {
         if (typeof escapedHtml !== 'string') return '';
-        return escapedHtml.split('\n').map((line) => {
-          const m = line.match(/^[ \t]+/);
-          let lead = '';
-          let rest = line;
-          if (m) {
-            const expanded = m[0].replace(/\t/g, '    ');
-            lead = expanded.replace(/ /g, '&nbsp;');
-            rest = line.slice(m[0].length);
-          }
-          rest = rest.replace(/ {2,}/g, (spaces) => ' ' + '&nbsp;'.repeat(spaces.length - 1));
-          return lead + rest;
-        }).join('<br>');
+        return escapedHtml
+          .replace(/\t/g, '&nbsp;&nbsp;&nbsp;&nbsp;')
+          .replace(/\u00A0/g, '&nbsp;')
+          .replace(/\n/g, '<br>');
       };
 
       window.attachTextFormatToolbar = function (textareaEl, onAlignChange) {
@@ -7519,7 +7511,7 @@
           const val = textareaEl.value || '';
           const start = textareaEl.selectionStart || 0;
           const end = textareaEl.selectionEnd || 0;
-          const indentUnit = '    ';
+          const indentUnit = '\u00A0\u00A0\u00A0\u00A0';
 
           if (!removeMode && start === end) {
             const next = val.slice(0, start) + indentUnit + val.slice(end);
@@ -7546,7 +7538,7 @@
                 deltaTotal -= 1;
                 return ln.slice(1);
               }
-              const sp = ln.match(/^ {1,4}/);
+              const sp = ln.match(/^[ \u00A0]{1,4}/);
               if (sp) {
                 const rem = sp[0].length;
                 if (idx === 0) deltaFirst = -rem;
@@ -7573,7 +7565,8 @@
           const start = textareaEl.selectionStart || 0;
           const end = textareaEl.selectionEnd || 0;
           const before = val.slice(0, start);
-          const prefix = before.length === 0 ? '    ' : (before.endsWith('\n\n') ? '    ' : (before.endsWith('\n') ? '\n    ' : '\n\n    '));
+          const ind = '\u00A0\u00A0\u00A0\u00A0';
+          const prefix = before.length === 0 ? ind : (before.endsWith('\n\n') ? ind : (before.endsWith('\n') ? '\n' + ind : '\n\n' + ind));
           textareaEl.value = before + prefix + val.slice(end);
           textareaEl.selectionStart = textareaEl.selectionEnd = start + prefix.length;
           textareaEl.dispatchEvent(new Event('input', { bubbles: true }));
@@ -7623,7 +7616,7 @@
       function getPlainCardText(el) {
         const clone = el.cloneNode(true);
         clone.querySelectorAll('.edit-trigger-btn').forEach(b => b.remove());
-        return (clone.innerText || '').replace(/\u00A0/g, ' ').replace(/\s+$/, '');
+        return (clone.innerText || '').trim();
       }
 
       function normForCompare(s) {
