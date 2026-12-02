@@ -501,10 +501,10 @@
         line-height: 1.3;
       }
       section[data-script-section] > div.bg-gradient-to-r {
-        padding: 0.9rem 7.8rem 0.9rem 1rem !important;
+        padding: 0.9rem 6.5rem 0.9rem 1rem !important;
       }
       section[data-script-section] > div.bg-gradient-to-r.script-banner-compact {
-        padding: 0.7rem 7.8rem 0.7rem 1rem !important;
+        padding: 0.7rem 6.5rem 0.7rem 1rem !important;
       }
       section[data-script-section] > div.bg-gradient-to-r h2 {
         font-size: 0.98rem !important;
@@ -517,7 +517,6 @@
       }
     }
 
-  
     html, body {
       overflow-x: clip;
       max-width: 100%;
@@ -768,7 +767,7 @@
     section[data-script-section] > div.bg-gradient-to-r .banner-script-actions {
       transition: margin-top 220ms ease-out;
     }
-    .banner-collapsible-part {
+    .banner-collapsible-part:not(.hidden) {
       display: block !important;
       width: fit-content;
       max-width: 100%;
@@ -2043,7 +2042,6 @@
     </div>
   </div>
 
-    <!-- Timezone Calculator Modal Dialog (Вызывается по 🕔) -->
   <!-- Modal: Шпаргалки по школьным предметам (1–4, 5–9, 10–11 классы) -->
   <div id="cheatsheet-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 w-full max-w-3xl h-[min(680px,86vh)] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
@@ -2217,6 +2215,7 @@
     </div>
   </div>
 
+  <!-- Timezone Calculator Modal Dialog (Вызывается по 🕔) -->
   <div id="tz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 edit-modal-backdrop">
     <div class="bg-white dark:bg-slate-900 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -2263,20 +2262,20 @@
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
             Часовой пояс клиента (разница с МСК):
           </label>
-          <div class="grid grid-cols-4 sm:grid-cols-6 gap-2 text-center text-xs">
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="-1">-1 <span class="block text-[10px] font-normal opacity-75">Калинингр</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="0">0 <span class="block text-[10px] font-normal opacity-75">МСК / СПб</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+1">+1 <span class="block text-[10px] font-normal opacity-75">Самара</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-indigo-500 bg-indigo-600 text-white font-bold transition shadow-sm" data-tz="+2">+2 <span class="block text-[10px] font-normal opacity-75">Екб / Урал</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+3">+3 <span class="block text-[10px] font-normal opacity-75">Омск</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+4">+4 <span class="block text-[10px] font-normal opacity-75">Новосибирск</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+5">+5 <span class="block text-[10px] font-normal opacity-75">Иркутск</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+6">+6 <span class="block text-[10px] font-normal opacity-75">Якутск</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+7">+7 <span class="block text-[10px] font-normal opacity-75">Владивосток</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+8">+8 <span class="block text-[10px] font-normal opacity-75">Магадан</span></button>
-            <button type="button" class="tz-pill py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+9">+9 <span class="block text-[10px] font-normal opacity-75">Камчатка</span></button>
-            <div class="flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/80 px-1 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-              <span class="text-[9px] text-slate-400 font-bold uppercase">Свой пояс:</span>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs">
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="-1">-1 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Калинингр</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="0">0 <span class="block text-[10px] font-normal opacity-75 truncate w-full">МСК / СПб</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+1">+1 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Самара</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-indigo-500 bg-indigo-600 text-white font-bold transition shadow-sm" data-tz="+2">+2 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Екб / Урал</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+3">+3 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Омск</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+4">+4 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Новосибирск</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+5">+5 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Иркутск</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+6">+6 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Якутск</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+7">+7 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Владивосток</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+8">+8 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Магадан</span></button>
+            <button type="button" class="tz-pill min-w-0 py-2 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-tz="+9">+9 <span class="block text-[10px] font-normal opacity-75 truncate w-full">Камчатка</span></button>
+            <div class="min-w-0 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/80 px-1 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <span class="text-[9px] text-slate-400 font-bold uppercase truncate max-w-full">Свой пояс:</span>
               <input id="tz-custom-input" type="number" min="-12" max="14" placeholder="±Ч" class="w-full bg-transparent text-center text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none" />
             </div>
           </div>
@@ -2495,7 +2494,7 @@
   <div id="reminders-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="px-5 py-4 bg-gradient-to-r from-violet-50/80 via-white to-indigo-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-violet-950/30 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-gradient-to-r from-violet-50/80 via-white to-indigo-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-violet-950/30 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center text-base shadow-sm shrink-0">🔔</span>
           <div class="min-w-0">
@@ -2503,7 +2502,7 @@
             <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Личные таймеры со звуковым сигналом</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0 ml-auto">
           <button id="btn-test-reminder-sound" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-800 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 hover:bg-violet-50 dark:hover:bg-violet-950/60 transition whitespace-nowrap shadow-sm" title="Прослушать звук напоминания">
             🎵 Тест
           </button>
@@ -2528,15 +2527,15 @@
             <input id="rem-text-input" type="text" maxlength="180" placeholder="Например: Написать ученику в TG, перерыв, отчёт..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/40" />
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <!-- Custom Date Picker (uses global fixed popover) -->
-            <div>
+            <div class="min-w-0">
               <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Дата:</label>
               <input id="rem-date-input" type="date" value="" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-sans tabular-nums font-bold text-xs" />
             </div>
 
             <!-- Custom Time Picker (uses global fixed popover) -->
-            <div>
+            <div class="min-w-0">
               <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Время:</label>
               <input id="rem-time-input" type="hidden" value="" />
               <button id="rem-time-trigger" type="button" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-violet-400 dark:hover:border-violet-500 text-slate-900 dark:text-white font-sans tabular-nums font-bold text-xs flex items-center justify-between transition shadow-sm">
@@ -2662,7 +2661,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
             </button>
-            <div id="header-settings-popover" class="hidden absolute right-0 top-full mt-2 w-56 max-w-[calc(100vw-2rem)] p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 space-y-1 text-xs">
+            <div id="header-settings-popover" class="hidden fixed left-4 right-4 top-28 sm:inset-auto sm:absolute sm:left-0 lg:left-auto lg:right-0 sm:top-full sm:mt-2 sm:w-56 max-w-[calc(100vw-2rem)] p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 space-y-1 text-xs">
               <button id="btn-theme-desktop" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                 <svg class="w-4 h-4 shrink-0 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
@@ -2864,7 +2863,7 @@
   <div class="relative z-[1] max-w-7xl mx-auto px-4 sm:px-6 pt-2.5 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
     <!-- Left Sidebar: Quick Navigation & Call Memo -->
-    <aside id="left-sidebar" class="lg:col-span-3 lg:sticky lg:top-44 lg:overflow-y-auto lg:pr-1 space-y-2.5 hidden">
+    <aside id="left-sidebar" class="min-w-0 lg:col-span-3 lg:sticky lg:top-44 lg:overflow-y-auto lg:pr-1 space-y-2.5 hidden">
       <!-- Stage Outline Card -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 shadow-sm">
         <div class="flex items-center justify-between mb-2">
@@ -2886,7 +2885,7 @@
           <button id="btn-copy-notes" type="button" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Копировать</button>
         </div>
         <div class="grid grid-cols-2 gap-1.5 mb-1.5">
-          <select id="note-grade" class="px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <select id="note-grade" class="min-w-0 w-full px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
             <option value="">Класс / Возраст</option>
             <option value="Дошкольник (4.5+)">Дошкольник (4.5+)</option>
             <option value="1-4 класс">1–4 класс</option>
@@ -2895,7 +2894,7 @@
             <option value="10-11 класс (ЕГЭ)">10–11 класс (ЕГЭ)</option>
             <option value="Взрослый">Взрослый</option>
           </select>
-          <select id="note-device" class="px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <select id="note-device" class="min-w-0 w-full px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
             <option value="">Устройство</option>
             <option value="ПК / Ноутбук (с мышкой)">ПК / Ноутбук</option>
             <option value="Планшет (без IT/ИИ!)">Планшет (без IT/ИИ)</option>
@@ -2954,7 +2953,7 @@
 </aside>
 
     <!-- Main Script Content Area -->
-    <main id="main-content-col" class="lg:col-span-12 space-y-4">
+    <main id="main-content-col" class="min-w-0 lg:col-span-12 space-y-4">
 
       <!-- Search Empty State -->
       <div id="search-empty" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center">
@@ -3324,7 +3323,7 @@
               <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <div class="p-4 space-y-3 overflow-x-auto">
-              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <table class="w-full min-w-[480px] text-xs sm:text-sm text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-700">
                     <th class="p-2.5">Предмет</th>
@@ -3989,7 +3988,7 @@
               </div>
               <div class="flex items-center gap-1 bg-slate-50 dark:bg-slate-800/80 px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
                 <span class="text-slate-400 font-semibold">План:</span>
-                <input id="plan-people-target-input" type="number" min="1" max="9999" value="100" class="w-14 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план по предметам" />
+                <input id="plan-people-target-input" type="number" min="0" max="9999" value="100" class="w-14 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план по предметам" />
               </div>
             </div>
 
@@ -4024,7 +4023,7 @@
               </div>
               <div class="flex items-center gap-1 bg-slate-50 dark:bg-slate-800/80 px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
                 <span class="text-slate-400 font-semibold">План:</span>
-                <input id="plan-avg-target-input" type="number" step="0.1" min="1" max="10" value="2.2" class="w-12 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план по ср. предметам" />
+                <input id="plan-avg-target-input" type="number" step="0.1" min="0" max="10" value="2.2" class="w-12 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план по ср. предметам" />
               </div>
             </div>
 
@@ -4053,7 +4052,7 @@
               </div>
               <div class="flex items-center gap-1 bg-slate-50 dark:bg-slate-800/80 px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
                 <span class="text-slate-400 font-semibold">План %:</span>
-                <input id="plan-mvu-target-input" type="number" min="1" max="100" value="65" class="w-12 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план МВУ в %" />
+                <input id="plan-mvu-target-input" type="number" min="0" max="100" value="65" class="w-12 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план МВУ в %" />
                 <span class="text-slate-400 font-bold">%</span>
               </div>
             </div>
@@ -4077,7 +4076,7 @@
         </div>
 
         <!-- График ЗП за последние 6 месяцев -->
-        <div id="plan-salary-chart-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+        <div id="plan-salary-chart-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
               <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -4288,7 +4287,7 @@
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
           <!-- ОСНОВНОЙ БЛОК (8 cols on XL) -->
-          <div class="xl:col-span-8 space-y-5">
+          <div class="min-w-0 xl:col-span-8 space-y-5">
 
             <!-- Форма: Новая запись (БЕЗ ССЫЛОК, с номером клиента) -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
@@ -4428,7 +4427,7 @@
           </div>
 
           <!-- ПРАВЫЙ БЛОК: ТАБЛИЦА С ПЕРЕЗВОНОМ (4 cols on XL, Единый стиль) -->
-          <div class="xl:col-span-4 space-y-3 lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto pr-0.5">
+          <div class="min-w-0 xl:col-span-4 space-y-3 xl:sticky xl:top-28 xl:self-start xl:max-h-[calc(100vh-7.5rem)] xl:overflow-y-auto pr-0.5">
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
               <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div class="flex items-center gap-2">
@@ -4664,7 +4663,7 @@
         </div>
 
         <!-- Interactive Monthly Calendar View -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 gap-2">
             <div class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
               <span>🗓️</span>
@@ -4696,6 +4695,7 @@
     </section>
 
 </main>
+  </div>
 
           <!-- Модальное окно быстрого редактирования ЗП по клику на столбец -->
           <div id="salary-chart-quick-editor" class="hidden fixed inset-0 z-[9980] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -4815,10 +4815,9 @@
             </div>
           </div>
         </div>
-  </div>
 
   <!-- Плавающее уведомление с 30-секундным восстановлением удалённого скрипта -->
-  <div id="undo-delete-script-toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] bg-slate-900 dark:bg-slate-800 text-white rounded-2xl border border-slate-700 shadow-2xl p-4 space-y-2.5">
+  <div id="undo-delete-script-toast" class="hidden fixed bottom-20 lg:bottom-5 right-3 sm:right-5 z-50 max-w-sm w-[calc(100%-1.5rem)] sm:w-[calc(100%-2.5rem)] bg-slate-900 dark:bg-slate-800 text-white rounded-2xl border border-slate-700 shadow-2xl p-4 space-y-2.5">
     <div class="flex items-start justify-between gap-3">
       <div class="space-y-0.5 min-w-0">
         <div id="undo-delete-script-msg" class="text-xs sm:text-sm font-bold truncate">🗑️ Скрипт удалён</div>
@@ -4866,7 +4865,7 @@
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         <button id="btn-reset-rename-tab" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition">Сбросить</button>
         <div class="flex items-center gap-2">
           <button id="btn-cancel-rename-tab" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Отмена</button>
@@ -4877,7 +4876,7 @@
   </div>
 
   <!-- Модальное окно редактирования любого этапа (метка, заголовок, реплика) -->
-  <div id="edit-stage-meta-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" style="display: none;">
+  <div id="edit-stage-meta-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-lg w-full space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">✏️ Редактировать этап</h3>
@@ -4907,7 +4906,7 @@
   </div>
 
   <!-- Модальное окно добавления нового этапа в любой скрипт -->
-  <div id="extra-stage-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" style="display: none;">
+  <div id="extra-stage-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl max-w-lg w-full space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
@@ -5118,6 +5117,11 @@
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
       }
+      function qaEscapeAttrSelector(val) {
+        const s = String(val == null ? '' : val);
+        if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') return CSS.escape(s);
+        return s.replace(/["\\\]\[]/g, '\\$&');
+      }
       const varInputs = {
         agent: { el: document.getElementById('var-agent'), fallback: '<Имя менеджера>' },
         client: { el: document.getElementById('var-client'), fallback: '<Имя клиента>' },
@@ -5287,6 +5291,9 @@
         if (callDrawerPanel) {
           callDrawerPanel.classList.toggle('is-collapsed', !open);
         }
+        if (callDrawerTrigger) {
+          callDrawerTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
         if (callDrawerChevron) {
           callDrawerChevron.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
         }
@@ -5359,10 +5366,12 @@
         sections = document.querySelectorAll('[data-script-section]');
         tabButtons.forEach((btn) => {
           const isMatch = btn.getAttribute('data-tab') === tabId;
+          const isCustomTab = btn.classList.contains('custom-script-tab');
+          const baseTabCls = 'script-tab' + (isCustomTab ? ' custom-script-tab' : '') + ' cursor-grab active:cursor-grabbing inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-all';
           if (isMatch) {
-            btn.className = 'script-tab inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-all bg-white dark:bg-indigo-600 text-indigo-700 dark:text-white shadow-sm';
+            btn.className = baseTabCls + ' bg-white dark:bg-indigo-600 text-indigo-700 dark:text-white shadow-sm';
           } else {
-            btn.className = 'script-tab inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+            btn.className = baseTabCls + ' text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
           }
         });
 
@@ -5392,10 +5401,10 @@
         if (sidebarEl && mainColEl) {
           if (isDashboardTab) {
             sidebarEl.classList.add('hidden');
-            mainColEl.className = 'lg:col-span-12 space-y-4';
+            mainColEl.className = 'min-w-0 lg:col-span-12 space-y-4';
           } else {
             sidebarEl.classList.remove('hidden');
-            mainColEl.className = 'lg:col-span-9 space-y-6';
+            mainColEl.className = 'min-w-0 lg:col-span-9 space-y-6';
           }
         }
         if (tabId === 'plan') {
@@ -5423,9 +5432,13 @@
 
       // Build sidebar navigation for visible stages
       function rebuildStageNavigation() {
+        if (!stageNavList) return;
         stageNavList.innerHTML = '';
         const visibleArticles = Array.from(document.querySelectorAll('article[data-stage-title]')).filter(
-          (art) => !art.closest('section').classList.contains('hidden') && !art.classList.contains('hidden')
+          (art) => {
+            const sec = art.closest('section');
+            return sec && !sec.classList.contains('hidden') && !art.classList.contains('hidden');
+          }
         );
 
         visibleArticles.forEach((art) => {
@@ -5467,7 +5480,10 @@
       // Stage Checkboxes & Progress Bar
       function updateProgress() {
         const visibleChecks = Array.from(document.querySelectorAll('article[data-stage-title]'))
-          .filter((art) => !art.closest('section').classList.contains('hidden'))
+          .filter((art) => {
+            const sec = art.closest('section');
+            return sec && !sec.classList.contains('hidden') && !art.classList.contains('hidden');
+          })
           .map((art) => art.querySelector('.stage-check'))
           .filter(Boolean);
 
@@ -5475,8 +5491,8 @@
         const done = visibleChecks.filter((c) => c.checked).length;
         const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
-        progressBar.style.width = pct + '%';
-        progressBadge.textContent = done + '/' + total + ' (' + pct + '%)';
+        if (progressBar) progressBar.style.width = pct + '%';
+        if (progressBadge) progressBadge.textContent = done + '/' + total + ' (' + pct + '%)';
         rebuildStageNavigation();
       }
 
@@ -5837,75 +5853,90 @@
           let needRenderCallbacks = false;
           let needRenderSchedule = false;
           let needRenderPlan = false;
+          let needRefreshScripts = false;
 
-          let hasLsRec = false; try { hasLsRec = !!localStorage.getItem(STORAGE_RECORDS_KEY); } catch (e) {}
-          if (!hasLsRec && Array.isArray(idbRecords)) {
+          const safeGetLsRaw = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+          const safeSetLsRaw = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+          if (!safeGetLsRaw(STORAGE_RECORDS_KEY) && Array.isArray(idbRecords)) {
             records = idbRecords;
-            try { localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records)); } catch(e){}
+            safeSetLsRaw(STORAGE_RECORDS_KEY, records);
             needRenderTracker = true;
             needRenderPlan = true;
           }
 
-          if (!localStorage.getItem(STORAGE_CALLBACKS_KEY) && Array.isArray(idbCallbacks)) {
+          if (!safeGetLsRaw(STORAGE_CALLBACKS_KEY) && Array.isArray(idbCallbacks)) {
             callbacks = idbCallbacks;
-            try { localStorage.setItem(STORAGE_CALLBACKS_KEY, JSON.stringify(callbacks)); } catch(e){}
+            safeSetLsRaw(STORAGE_CALLBACKS_KEY, callbacks);
             needRenderCallbacks = true;
           }
 
-          if (!localStorage.getItem(STORAGE_SCHEDULE_KEY) && idbShifts && typeof idbShifts === 'object') {
+          if (!safeGetLsRaw(STORAGE_SCHEDULE_KEY) && idbShifts && typeof idbShifts === 'object' && !Array.isArray(idbShifts)) {
             shiftsData = idbShifts;
-            try { localStorage.setItem(STORAGE_SCHEDULE_KEY, JSON.stringify(shiftsData)); } catch(e){}
+            safeSetLsRaw(STORAGE_SCHEDULE_KEY, shiftsData);
             needRenderSchedule = true;
             needRenderPlan = true;
           }
 
-          if (!localStorage.getItem(STORAGE_PLAN_ITEMS_KEY) && Array.isArray(idbPlanItems)) {
+          if (!safeGetLsRaw(STORAGE_PLAN_ITEMS_KEY) && Array.isArray(idbPlanItems)) {
             planItems = idbPlanItems;
-            try { localStorage.setItem(STORAGE_PLAN_ITEMS_KEY, JSON.stringify(planItems)); } catch(e){}
+            safeSetLsRaw(STORAGE_PLAN_ITEMS_KEY, planItems);
             needRenderPlan = true;
           }
 
-          if (!localStorage.getItem(STORAGE_PLAN_KPI_KEY) && idbPlanKpi && typeof idbPlanKpi === 'object') {
+          if (!safeGetLsRaw(STORAGE_PLAN_KPI_KEY) && idbPlanKpi && typeof idbPlanKpi === 'object' && !Array.isArray(idbPlanKpi)) {
             planKpiTargets = idbPlanKpi;
-            try { localStorage.setItem(STORAGE_PLAN_KPI_KEY, JSON.stringify(planKpiTargets)); } catch(e){}
+            safeSetLsRaw(STORAGE_PLAN_KPI_KEY, planKpiTargets);
             needRenderPlan = true;
           }
 
-          if ((!localStorage.getItem('tetrika_onb_norm_by_month_v1') || (typeof normHoursByMonth === 'object' && Object.keys(normHoursByMonth || {}).length === 0)) && idbNormMap && typeof idbNormMap === 'object' && Object.keys(idbNormMap).length > 0) {
+          if ((!safeGetLsRaw('tetrika_onb_norm_by_month_v1') || (typeof normHoursByMonth === 'object' && Object.keys(normHoursByMonth || {}).length === 0)) && idbNormMap && typeof idbNormMap === 'object' && Object.keys(idbNormMap).length > 0) {
             normHoursByMonth = idbNormMap;
-            try { localStorage.setItem('tetrika_onb_norm_by_month_v1', JSON.stringify(normHoursByMonth)); } catch(e){}
+            safeSetLsRaw('tetrika_onb_norm_by_month_v1', normHoursByMonth);
             needRenderSchedule = true;
           }
 
-          if (!localStorage.getItem('tetrika_onb_custom_scripts_v1') && Array.isArray(idbCustomScripts)) {
+          if (!safeGetLsRaw('tetrika_onb_custom_scripts_v1') && Array.isArray(idbCustomScripts)) {
             customScripts = idbCustomScripts;
-            try { localStorage.setItem('tetrika_onb_custom_scripts_v1', JSON.stringify(customScripts)); } catch(e){}
-            if (typeof renderAllCustomScripts === 'function') renderAllCustomScripts();
+            safeSetLsRaw('tetrika_onb_custom_scripts_v1', customScripts);
+            needRefreshScripts = true;
           }
-          if (!localStorage.getItem('tetrika_onb_extra_stages_v1') && Array.isArray(idbExtraStages)) {
+          if (!safeGetLsRaw('tetrika_onb_extra_stages_v1') && Array.isArray(idbExtraStages)) {
             extraStages = idbExtraStages;
-            try { localStorage.setItem('tetrika_onb_extra_stages_v1', JSON.stringify(extraStages)); } catch(e){}
-            if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
+            safeSetLsRaw('tetrika_onb_extra_stages_v1', extraStages);
+            needRefreshScripts = true;
           }
-          if (!localStorage.getItem('tetrika_onb_hidden_scripts_v1') && Array.isArray(idbHiddenScripts)) {
+          if (!safeGetLsRaw('tetrika_onb_hidden_scripts_v1') && Array.isArray(idbHiddenScripts)) {
             hiddenBuiltInScripts = idbHiddenScripts;
-            try { localStorage.setItem('tetrika_onb_hidden_scripts_v1', JSON.stringify(hiddenBuiltInScripts)); } catch(e){}
-            if (typeof applyHiddenScripts === 'function') applyHiddenScripts();
+            safeSetLsRaw('tetrika_onb_hidden_scripts_v1', hiddenBuiltInScripts);
+            needRefreshScripts = true;
           }
-          if (!localStorage.getItem('tetrika_onb_tab_titles_v1') && idbTabTitles && typeof idbTabTitles === 'object') {
+          if (!safeGetLsRaw('tetrika_onb_tab_titles_v1') && idbTabTitles && typeof idbTabTitles === 'object' && !Array.isArray(idbTabTitles)) {
             customTabTitles = idbTabTitles;
-            try { localStorage.setItem('tetrika_onb_tab_titles_v1', JSON.stringify(customTabTitles)); } catch(e){}
-            if (typeof applyCustomTabTitles === 'function') applyCustomTabTitles();
+            safeSetLsRaw('tetrika_onb_tab_titles_v1', customTabTitles);
+            needRefreshScripts = true;
           }
-          if (!localStorage.getItem('tetrika_onb_substages_v1') && Array.isArray(idbSubstages)) {
+          if (!safeGetLsRaw('tetrika_onb_substages_v1') && Array.isArray(idbSubstages)) {
             customSubstages = idbSubstages;
-            try { localStorage.setItem('tetrika_onb_substages_v1', JSON.stringify(customSubstages)); } catch(e){}
-            if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
-        if (typeof setupSubstagesUI === 'function') setupSubstagesUI();
+            safeSetLsRaw('tetrika_onb_substages_v1', customSubstages);
+            needRefreshScripts = true;
           }
-          if (!localStorage.getItem('tetrika_onb_tabs_order_v1') && Array.isArray(idbTabsOrder)) {
-            try { localStorage.setItem('tetrika_onb_tabs_order_v1', JSON.stringify(idbTabsOrder)); } catch(e){}
+          if (!safeGetLsRaw('tetrika_onb_tabs_order_v1') && Array.isArray(idbTabsOrder)) {
+            safeSetLsRaw('tetrika_onb_tabs_order_v1', idbTabsOrder);
+            needRefreshScripts = true;
+          }
+
+          if (needRefreshScripts) {
+            if (typeof renderAllCustomScripts === 'function') renderAllCustomScripts();
+            if (typeof applyHiddenScripts === 'function') applyHiddenScripts();
+            if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
+            if (typeof setupSubstagesUI === 'function') setupSubstagesUI();
+            if (typeof setupStructureEditorUI === 'function') setupStructureEditorUI();
+            if (typeof applyCustomTabTitles === 'function') applyCustomTabTitles();
             if (typeof applySavedTabsOrder === 'function') applySavedTabsOrder();
+            if (typeof setupCustomObjectionsUI === 'function') setupCustomObjectionsUI();
+            if (typeof setupInlineScriptEditing === 'function') setupInlineScriptEditing();
+            if (typeof setActiveTab === 'function') setActiveTab(currentTab || 'shp');
           }
 
           if (needRenderTracker && typeof renderTrackerAll === 'function') renderTrackerAll();
@@ -5957,6 +5988,14 @@
           hiddenBuiltInScripts: (typeof hiddenBuiltInScripts !== 'undefined' && hiddenBuiltInScripts) ? hiddenBuiltInScripts : [],
           extraStages: (typeof extraStages !== 'undefined' && extraStages) ? extraStages : [],
           tabsOrder: (typeof loadTabsOrder === 'function' && loadTabsOrder()) ? loadTabsOrder() : null,
+          stageOrderMap: (function() { try { return JSON.parse(localStorage.getItem('tetrika_stage_order_v1') || '{}'); } catch(e) { return {}; } })(),
+          hiddenStages: (function() { try { return JSON.parse(localStorage.getItem('tetrika_hidden_stages_v1') || '[]'); } catch(e) { return []; } })(),
+          stageMetaOverrides: (function() { try { return JSON.parse(localStorage.getItem('tetrika_stage_meta_v1') || '{}'); } catch(e) { return {}; } })(),
+          scriptEdits: (function() { try { return JSON.parse(localStorage.getItem('tetrika_onb_script_edits_v1') || '{}'); } catch(e) { return {}; } })(),
+          customObjections: (function() { try { return JSON.parse(localStorage.getItem('tetrika_onb_custom_objections_v1') || '[]'); } catch(e) { return []; } })(),
+          reminders: (function() { try { return JSON.parse(localStorage.getItem('onb_reminders_v1') || '[]'); } catch(e) { return []; } })(),
+          salariesByMonth: (function() { try { return JSON.parse(localStorage.getItem('tetrika_onb_salary_by_month_v1') || '{}'); } catch(e) { return {}; } })(),
+          agentName: (function() { try { return localStorage.getItem('tetrika_agent_name_v1') || ''; } catch(e) { return ''; } })(),
           planPeriod: {
             from: dateFromEl ? dateFromEl.value : '',
             to: dateToEl ? dateToEl.value : ''
@@ -5968,7 +6007,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const now = new Date();
-        const dateStr = now.toISOString().slice(0, 10);
+        const dateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
         a.href = url;
         a.download = 'polny_backup_onb_' + dateStr + '.json';
         document.body.appendChild(a);
@@ -6055,6 +6094,29 @@
               }
               loadedComponents.push('План предметов');
             }
+            if (parsed && typeof parsed.agentName === 'string' && varInputs.agent && varInputs.agent.el) {
+              varInputs.agent.el.value = parsed.agentName;
+              try { localStorage.setItem(AGENT_NAME_STORAGE_KEY, parsed.agentName); } catch (e) {}
+            }
+            if (parsed && Array.isArray(parsed.reminders) && typeof saveReminders === 'function') {
+              saveReminders(parsed.reminders.filter(isPlainObj));
+              if (typeof renderRemindersList === 'function') renderRemindersList();
+              loadedComponents.push('Напоминания');
+            }
+            if (parsed && isPlainObj(parsed.salariesByMonth)) {
+              try { localStorage.setItem('tetrika_onb_salary_by_month_v1', JSON.stringify(parsed.salariesByMonth)); } catch (e) {}
+              loadedComponents.push('Зарплата');
+            }
+            if (parsed && isPlainObj(parsed.scriptEdits) && typeof saveScriptEdits === 'function') {
+              scriptEdits = parsed.scriptEdits;
+              saveScriptEdits(scriptEdits);
+              loadedComponents.push('Правки скриптов');
+            }
+            if (parsed && Array.isArray(parsed.customObjections) && typeof saveCustomObjections === 'function') {
+              customObjections = parsed.customObjections.filter(isPlainObj);
+              saveCustomObjections(customObjections);
+              loadedComponents.push('Свои возражения');
+            }
             if (parsed && Array.isArray(parsed.customScripts) && typeof saveCustomScripts === 'function') {
               customScripts = parsed.customScripts;
               saveCustomScripts(customScripts);
@@ -6077,6 +6139,18 @@
               if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
               loadedComponents.push('Этапы');
             }
+            if (parsed && isPlainObj(parsed.stageOrderMap) && typeof saveStageOrderMap === 'function') {
+              stageOrderMap = parsed.stageOrderMap;
+              saveStageOrderMap(stageOrderMap);
+            }
+            if (parsed && Array.isArray(parsed.hiddenStages) && typeof saveHiddenStages === 'function') {
+              hiddenStages = parsed.hiddenStages;
+              saveHiddenStages(hiddenStages);
+            }
+            if (parsed && isPlainObj(parsed.stageMetaOverrides) && typeof saveStageMetaOverrides === 'function') {
+              stageMetaOverrides = parsed.stageMetaOverrides;
+              saveStageMetaOverrides(stageMetaOverrides);
+            }
             if (parsed && Array.isArray(parsed.hiddenBuiltInScripts) && typeof saveHiddenScripts === 'function') {
               hiddenBuiltInScripts = parsed.hiddenBuiltInScripts;
               saveHiddenScripts(hiddenBuiltInScripts);
@@ -6090,10 +6164,15 @@
             if (parsed && parsed.planPeriod) {
               const dFrom = document.getElementById('plan-date-from');
               const dTo = document.getElementById('plan-date-to');
-              if (dFrom && parsed.planPeriod.from) dFrom.value = parsed.planPeriod.from;
-              if (dTo && parsed.planPeriod.to) dTo.value = parsed.planPeriod.to;
+              if (dFrom && typeof parsed.planPeriod.from === 'string') dFrom.value = parsed.planPeriod.from;
+              if (dTo && typeof parsed.planPeriod.to === 'string') dTo.value = parsed.planPeriod.to;
               if (typeof savePlanPeriod === 'function') savePlanPeriod();
             }
+
+            if (typeof setupStructureEditorUI === 'function') setupStructureEditorUI();
+            if (typeof setupCustomObjectionsUI === 'function') setupCustomObjectionsUI();
+            if (typeof setupInlineScriptEditing === 'function') setupInlineScriptEditing();
+            if (typeof updateDynamicVars === 'function') updateDynamicVars(true);
 
             // 5. Синхронное обновление ВСЕХ интерфейсных модулей:
             // Фиксация записей
@@ -6280,7 +6359,7 @@
 
         const dateVal = recDateEl.value || getTodayDateStr();
         const rawPhone = (recPhoneEl.value.trim() || (varPhoneEl && varPhoneEl.value ? varPhoneEl.value.trim() : '') || '—').slice(0, 60);
-        const rawComment = (recCommentEl.value.trim() || '—').slice(0, 500);
+        const rawComment = (recCommentEl.value.trim() || '—').slice(0, 1500);
 
         if (editingRecordId) {
           records = records.map((r) => {
@@ -6816,8 +6895,8 @@
         if (typeof window.updateNyShiftTree === 'function') window.updateNyShiftTree(todaySubjects, todayLeadsCount);
 
         const uniqueDates = Array.from(new Set(records.map((r) => r.date))).sort().reverse();
-        const lastActiveDate = uniqueDates.find((d) => d < todayStr) || uniqueDates.find((d) => d !== todayStr) || uniqueDates[0] || todayStr;
-        const lastDayRecs = records.filter((r) => r.date === lastActiveDate);
+        const lastActiveDate = uniqueDates.find((d) => d < todayStr) || uniqueDates.find((d) => d !== todayStr) || uniqueDates[0] || '';
+        const lastDayRecs = lastActiveDate ? records.filter((r) => r.date === lastActiveDate) : [];
         const lastDayLeadsCount = lastDayRecs.filter((r) => !isExcludedLeadRecord(r)).length;
         const lastDaySubjects = lastDayRecs.reduce((acc, r) => acc + (Number(r.qty) || 1), 0);
 
@@ -6848,7 +6927,7 @@
         document.getElementById('kpi-today-sub').textContent = todaySubjects + ' предм.';
 
         document.getElementById('kpi-last-day').textContent = lastDayLeadsCount;
-        document.getElementById('kpi-last-day-sub').textContent = formatRuDate(lastActiveDate) + ' (' + lastDaySubjects + ' предм.)';
+        document.getElementById('kpi-last-day-sub').textContent = lastActiveDate ? (formatRuDate(lastActiveDate) + ' (' + lastDaySubjects + ' предм.)') : '—';
 
         document.getElementById('kpi-week').textContent = weekLeadsCount;
         document.getElementById('kpi-week-sub').textContent = weekSubjects + ' предметов';
@@ -7213,16 +7292,21 @@
               for (let i = 1; i < lines.length; i++) {
                 const cols = parseCsvLine(lines[i], sep);
                 if (cols.length < 3) continue;
-                const dateVal = (cols[1] || '').trim() || new Date().toISOString().slice(0, 10);
-                const phoneVal = (cols[2] || '').trim() || '—';
-                const commentVal = (cols[3] || '').trim() || '—';
-                const qtyVal = Math.max(1, parseInt(cols[4], 10) || 1);
+                let dateRaw = (cols[1] || '').trim();
+                const dmyMatch = dateRaw.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+                if (dmyMatch) dateRaw = dmyMatch[3] + '-' + dmyMatch[2] + '-' + dmyMatch[1];
+                const dateVal = /^\d{4}-\d{2}-\d{2}$/.test(dateRaw) ? dateRaw : getTodayDateStr();
+                const phoneVal = ((cols[2] || '').trim() || '—').slice(0, 60);
+                const commentVal = ((cols[3] || '').trim() || '—').slice(0, 1500);
+                const qtyVal = Math.max(1, Math.min(20, parseInt(cols[4], 10) || 1));
                 const lektaRaw = (cols[5] || '').trim().toLowerCase();
                 const lektaVal = lektaRaw === 'да' || lektaRaw === 'true' || lektaRaw === '1';
-                const mvuVal = (cols[6] || '').trim() || 'Да';
+                const mvuRaw = (cols[6] || '').trim().toLowerCase();
+                const mvuVal = (mvuRaw === 'нет' || mvuRaw === 'false' || mvuRaw === '0') ? 'Нет' : 'Да';
                 const dirsRaw = (cols[7] || '').trim();
                 const dirsVal = dirsRaw ? dirsRaw.split('+').map(s => s.trim()).filter(Boolean) : [];
-                const refVal = (cols[8] || '').trim() || 'Нет';
+                const refRaw = (cols[8] || '').trim().toLowerCase();
+                const refVal = (refRaw === 'да' || refRaw === 'true' || refRaw === '1') ? 'Да' : 'Нет';
                 imported.push({
                   id: 'rec-csv-' + nowBase + '-' + i,
                   date: dateVal,
@@ -7411,10 +7495,11 @@
             if (!cb) return;
             recPhoneEl.value = cb.phone;
             recCommentEl.value = cb.name + (cb.note ? ' — ' + cb.note : '');
-            varInputs.client.el.value = cb.name.split('(')[0].trim();
+            if (varInputs.client && varInputs.client.el) varInputs.client.el.value = cb.name.split('(')[0].trim();
             if (varPhoneEl) varPhoneEl.value = cb.phone;
             updateDynamicVars();
-            recFormBody.classList.remove('hidden');
+            if (recFormBody) recFormBody.classList.remove('hidden');
+            if (btnToggleRecForm) btnToggleRecForm.textContent = 'Скрыть форму';
             recPhoneEl.focus();
             showToast('Данные перенесены в «Новую запись» и в Скрипт');
           });
@@ -7449,7 +7534,8 @@
       function loadScriptEdits() {
         try {
           const raw = localStorage.getItem(SCRIPT_EDITS_STORAGE_KEY);
-          return raw ? JSON.parse(raw) : {};
+          const parsed = raw ? JSON.parse(raw) : {};
+          return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
         } catch (e) {
           return {};
         }
@@ -7646,7 +7732,6 @@
         }
 
         editModal.classList.remove('hidden');
-        editModal.style.display = 'flex';
         editModalTextarea.focus();
       }
 
@@ -7654,7 +7739,6 @@
         const editModal = document.getElementById('edit-modal');
         if (editModal) {
           editModal.classList.add('hidden');
-          editModal.style.display = 'none';
         }
         currentEditingEl = null;
         currentEditingId = null;
@@ -7665,6 +7749,8 @@
 
       if (btnSaveEditModal) {
         btnSaveEditModal.addEventListener('click', () => {
+          const editModal = document.getElementById('edit-modal');
+          if (!editModal || editModal.classList.contains('hidden')) return;
           if (!currentEditingEl || !currentEditingId) return;
           const rawVal = String(editModalTextarea.value || '');
           if (!rawVal.trim()) {
@@ -7682,7 +7768,7 @@
               const fmtObj = window.replaceDynVarsHtml(qaEscapeHtml(newText));
               pEl.classList.toggle('text-justify', alignVal === 'justify');
               pEl.innerHTML = window.preserveTextIndentHtml(fmtObj);
-              if (typeof updateDynamicVars === 'function') updateDynamicVars();
+              if (typeof updateDynamicVars === 'function') updateDynamicVars(true);
             }
           } else {
             scriptEdits[currentEditingId] = newText;
@@ -7708,7 +7794,7 @@
             currentEditingEl.classList.remove('text-justify');
             currentEditingEl.innerHTML = defaultText;
             attachEditButton(currentEditingEl, currentEditingId);
-            updateDynamicVars();
+            updateDynamicVars(true);
             closeEditModal();
             showToast('Возвращен заводской текст скрипта');
           }
@@ -7725,7 +7811,7 @@
 
         el.innerHTML = '<div class="leading-relaxed' + alignClass + '">' + window.preserveTextIndentHtml(formatted) + '</div>';
         attachEditButton(el, el.getAttribute('data-edit-id'));
-        if (typeof updateDynamicVars === 'function') updateDynamicVars();
+        if (typeof updateDynamicVars === 'function') updateDynamicVars(true);
       }
 
       function attachEditButton(el, id) {
@@ -7797,7 +7883,8 @@
       function loadCustomObjections() {
         try {
           const raw = localStorage.getItem(STORAGE_CUSTOM_OBJECTIONS_KEY);
-          return raw ? JSON.parse(raw) : [];
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed.filter(o => o && typeof o === 'object') : [];
         } catch (e) {
           return [];
         }
@@ -7829,13 +7916,11 @@
         addObjText.value = '';
         if (addObjFmtCtrl) addObjFmtCtrl.setAlign('left');
         addObjModal.classList.remove('hidden');
-        addObjModal.style.display = 'flex';
         addObjTitle.focus();
       }
 
       function closeAddObjectionModal() {
         addObjModal.classList.add('hidden');
-        addObjModal.style.display = 'none';
         targetContainerIdForAdd = null;
       }
 
@@ -7844,6 +7929,7 @@
 
       if (btnSaveAddModal) {
         btnSaveAddModal.addEventListener('click', () => {
+          if (addObjModal.classList.contains('hidden')) return;
           const title = addObjTitle.value.trim();
           const rawObjText = String(addObjText.value || '');
           const text = rawObjText.trim() ? rawObjText.replace(/\s+$/, '') : '';
@@ -7991,7 +8077,8 @@
         });
         // Render all saved custom objections (avoid duplicates)
         customObjections.forEach(obj => {
-          if (!document.querySelector('[data-custom-obj-id="' + obj.id + '"]')) {
+          const escObjId = typeof qaEscapeAttrSelector === 'function' ? qaEscapeAttrSelector(obj.id) : String(obj.id || '').replace(/"/g, '\\"');
+          if (!document.querySelector('[data-custom-obj-id="' + escObjId + '"]')) {
             renderCustomObjectionCard(obj);
           }
         });
@@ -8020,13 +8107,25 @@
 
       let currentAlertCallback = null;
 
+      let _sharedUiAudioCtx = null;
+      function getSharedUiAudioCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!_sharedUiAudioCtx || _sharedUiAudioCtx.state === 'closed') {
+          _sharedUiAudioCtx = new AC();
+        }
+        if (_sharedUiAudioCtx.state === 'suspended' && typeof _sharedUiAudioCtx.resume === 'function') {
+          _sharedUiAudioCtx.resume().catch(() => {});
+        }
+        return _sharedUiAudioCtx;
+      }
+
       // Soft Pleasant Audio Chime using Web Audio API (Zero external MP3 files needed)
       function playPleasantChime() {
         if (!isCbSoundEnabled) return;
         try {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContext) return;
-          const ctx = new AudioContext();
+          const ctx = getSharedUiAudioCtx();
+          if (!ctx) return;
 
           // Two-tone pleasant notification chime (800Hz -> 1060Hz)
           const now = ctx.currentTime;
@@ -8065,7 +8164,8 @@
       function loadReminders() {
         try {
           const raw = localStorage.getItem(REMINDERS_KEY);
-          return raw ? JSON.parse(raw) : [];
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed.filter(r => r && typeof r === 'object') : [];
         } catch (e) {
           return [];
         }
@@ -8081,9 +8181,8 @@
       function playReminderChime() {
         if (!isRemSoundEnabled) return;
         try {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContext) return;
-          const ctx = new AudioContext();
+          const ctx = getSharedUiAudioCtx();
+          if (!ctx) return;
           const now = ctx.currentTime;
 
           const notes = [
@@ -8267,6 +8366,9 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = origClass + ' inline-flex items-center justify-between gap-1.5 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition whitespace-nowrap';
+          const assocLabel = inp.id ? document.querySelector('label[for="' + inp.id + '"]') : null;
+          const dateAria = (assocLabel && assocLabel.textContent.trim()) || inp.getAttribute('aria-label') || 'Выбрать дату';
+          btn.setAttribute('aria-label', dateAria);
           const textSpan = document.createElement('span');
           const iconSpan = document.createElement('span');
           iconSpan.textContent = '📅';
@@ -8383,10 +8485,14 @@
         const date = dateEl.value;
         const time = timeEl.value;
         if (!text) {
+          showToast('Введите текст напоминания');
           textEl.focus();
           return;
         }
-        if (!date || !time) return;
+        if (!date || !time) {
+          showToast('Укажите дату и время напоминания');
+          return;
+        }
 
         const items = loadReminders();
         items.push({
@@ -8404,6 +8510,9 @@
       }
 
       function checkDueReminders() {
+        const banner = document.getElementById('reminder-alert-banner');
+        // Если предыдущее уведомление ещё не закрыто, не затираем его и не помечаем следующее как прозвучавшее
+        if (banner && !banner.classList.contains('hidden')) return;
         const now = new Date();
         const items = loadReminders();
         let changed = false;
@@ -8421,7 +8530,6 @@
             changed = true;
             currentAlertReminderId = r.id;
 
-            const banner = document.getElementById('reminder-alert-banner');
             const timeEl = document.getElementById('rem-alert-time');
             const textEl = document.getElementById('rem-alert-text');
             if (timeEl) timeEl.textContent = r.time;
@@ -8555,7 +8663,6 @@
         function closeRemindersModal() {
           if (!modal) return;
           modal.classList.add('hidden');
-          document.body.style.overflow = '';
           const gPop = document.getElementById('global-date-popover');
           const tPop = document.getElementById('rem-time-popover');
           if (gPop) gPop.classList.add('hidden');
@@ -8567,21 +8674,10 @@
             setDefaultReminderDateTime(15);
             renderRemindersList();
             modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
           });
         }
         if (closeBtn && modal) {
           closeBtn.addEventListener('click', closeRemindersModal);
-        }
-        if (modal) {
-          modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeRemindersModal();
-          });
-          document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-              closeRemindersModal();
-            }
-          });
         }
         if (addBtn) addBtn.addEventListener('click', addReminderFromModal);
         if (textInput) {
@@ -8826,14 +8922,12 @@
       function openTzModal() {
         if (!tzModal) return;
         tzModal.classList.remove('hidden');
-        tzModal.style.display = 'flex';
         recalcTzModal();
       }
 
       function closeTzModal() {
         if (!tzModal) return;
         tzModal.classList.add('hidden');
-        tzModal.style.display = 'none';
       }
 
       document.querySelectorAll('.btn-calc-tz-trigger').forEach((btn) => {
@@ -8845,11 +8939,6 @@
       });
 
       if (btnCloseTzModal) btnCloseTzModal.addEventListener('click', closeTzModal);
-      if (tzModal) {
-        tzModal.addEventListener('click', (e) => {
-          if (e.target === tzModal) closeTzModal();
-        });
-      }
 
       function setActiveTzOffset(val) {
         activeTzOffset = parseInt(val, 10) || 0;
@@ -8873,8 +8962,10 @@
 
       if (tzCustomInput) {
         tzCustomInput.addEventListener('input', () => {
-          const val = parseInt(tzCustomInput.value, 10);
+          let val = parseInt(tzCustomInput.value, 10);
           if (!isNaN(val)) {
+            if (val < -12) { val = -12; tzCustomInput.value = '-12'; }
+            if (val > 14) { val = 14; tzCustomInput.value = '14'; }
             activeTzOffset = val;
             document.querySelectorAll('.tz-pill').forEach((p) => {
               p.className = 'tz-pill py-1.5 px-1 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-700 dark:text-slate-300';
@@ -8909,17 +9000,11 @@
 
         const clientH = parseInt(parts[0], 10);
         const clientM = parseInt(parts[1], 10);
+        if (isNaN(clientH) || isNaN(clientM)) return;
 
-        let mskMins = (clientH * 60 + clientM) - (activeTzOffset * 60);
-        let shift = 0;
-
-        if (mskMins < 0) {
-          mskMins += 24 * 60;
-          shift = -1;
-        } else if (mskMins >= 24 * 60) {
-          mskMins -= 24 * 60;
-          shift = 1;
-        }
+        const rawMins = (clientH * 60 + clientM) - (activeTzOffset * 60);
+        const shift = Math.floor(rawMins / 1440);
+        const mskMins = ((rawMins % 1440) + 1440) % 1440;
 
         const mskH = Math.floor(mskMins / 60);
         const mskM = mskMins % 60;
@@ -8939,17 +9024,11 @@
 
         const mskH = parseInt(parts[0], 10);
         const mskM = parseInt(parts[1], 10);
+        if (isNaN(mskH) || isNaN(mskM)) return;
 
-        let clientMins = (mskH * 60 + mskM) + (activeTzOffset * 60);
-        let shift = 0;
-
-        if (clientMins < 0) {
-          clientMins += 24 * 60;
-          shift = -1;
-        } else if (clientMins >= 24 * 60) {
-          clientMins -= 24 * 60;
-          shift = 1;
-        }
+        const rawMins = (mskH * 60 + mskM) + (activeTzOffset * 60);
+        const shift = Math.floor(rawMins / 1440);
+        const clientMins = ((rawMins % 1440) + 1440) % 1440;
 
         const clientH = Math.floor(clientMins / 60);
         const clientM = clientMins % 60;
@@ -9016,7 +9095,8 @@
       function loadPlanKpiTargets() {
         try {
           const raw = localStorage.getItem(STORAGE_PLAN_KPI_KEY);
-          return raw ? JSON.parse(raw) : { peopleTarget: 0, avgTarget: 0, mvuTarget: 0 };
+          const parsed = raw ? JSON.parse(raw) : null;
+          return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : { peopleTarget: 0, avgTarget: 0, mvuTarget: 0 };
         } catch (e) {
           return { peopleTarget: 0, avgTarget: 0, mvuTarget: 0 };
         }
@@ -9044,7 +9124,7 @@
         try {
           const raw = localStorage.getItem(STORAGE_PLAN_ITEMS_KEY);
           const items = raw ? JSON.parse(raw) : defaultPlanItems;
-          return items.filter(it => it.id !== 'plan-mvu');
+          return Array.isArray(items) ? items.filter(it => it && typeof it === 'object' && it.id !== 'plan-mvu') : defaultPlanItems;
         } catch (e) {
           return defaultPlanItems;
         }
@@ -9537,9 +9617,11 @@
       if (btnResetPlanConfig) {
         btnResetPlanConfig.addEventListener('click', () => {
           planItems = JSON.parse(JSON.stringify(defaultPlanItems));
+          planKpiTargets = { peopleTarget: 0, avgTarget: 0, mvuTarget: 0 };
           savePlanItems(planItems);
+          savePlanKpiTargets(planKpiTargets);
           renderPlanMonthModule();
-          showToast('План сброшен к заводским стандартам');
+          showToast('План и целевые KPI сброшены к заводским стандартам');
         });
       }
 
@@ -9575,7 +9657,10 @@
       function loadShiftsData() {
         try {
           const raw = localStorage.getItem(STORAGE_SCHEDULE_KEY);
-          if (raw) return JSON.parse(raw);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+          }
         } catch (e) {}
         return {};
       }
@@ -9757,7 +9842,7 @@
         const nowMins = mskH * 60 + mskM;
 
         const shift = shiftsData[mskDateStr];
-        const baseCls = 'mt-1 self-start inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] leading-none font-semibold border transition cursor-pointer whitespace-nowrap ';
+        const baseCls = 'mt-1 self-start inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] leading-none font-semibold border transition cursor-pointer whitespace-nowrap ';
 
         if (!shift || shift.type === 'off') {
           badge.className = baseCls + 'bg-slate-100 text-slate-600 border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 hover:border-indigo-300';
@@ -9839,7 +9924,7 @@
         // Empty cells padding
         for (let i = 0; i < startingDay; i++) {
           const pad = document.createElement('div');
-          pad.className = 'min-h-[85px] rounded-xl bg-slate-50/40 dark:bg-slate-800/20 border border-slate-100 dark:border-slate-800/40';
+          pad.className = 'min-h-[68px] sm:min-h-[85px] rounded-xl bg-slate-50/40 dark:bg-slate-800/20 border border-slate-100 dark:border-slate-800/40';
           grid.appendChild(pad);
         }
 
@@ -9885,11 +9970,17 @@
           if (shift.type === 'work') {
             const safeShiftStart = qaEscapeHtml(shift.start || '09:00');
             const safeShiftEnd = qaEscapeHtml(shift.end || '21:00');
-            const safeNetHours = Number(shift.netHours) || 11;
-            const safeBreakMins = Number(shift.breakMinutes) || 60;
+            const parsedNet = Number(shift.netHours);
+            const safeNetHours = (shift.netHours !== undefined && shift.netHours !== null && shift.netHours !== '' && Number.isFinite(parsedNet)) ? parsedNet : 11;
+            const parsedBreak = Number(shift.breakMinutes);
+            const safeBreakMins = (shift.breakMinutes !== undefined && shift.breakMinutes !== null && shift.breakMinutes !== '' && Number.isFinite(parsedBreak)) ? parsedBreak : 60;
             badgeHtml = 
               '<div class="space-y-0.5 min-w-0">' +
-                '<div class="text-[9px] sm:text-[11px] leading-tight font-black text-emerald-800 dark:text-emerald-200 font-sans tabular-nums tracking-tighter sm:tracking-tight truncate">' + safeShiftStart + '–' + safeShiftEnd + '</div>' +
+                '<div class="hidden sm:block text-[11px] leading-tight font-black text-emerald-800 dark:text-emerald-200 font-sans tabular-nums tracking-tight truncate">' + safeShiftStart + '–' + safeShiftEnd + '</div>' +
+                '<div class="sm:hidden text-[9px] leading-[1.15] font-black text-emerald-800 dark:text-emerald-200 font-sans tabular-nums">' +
+                  '<div class="truncate">' + safeShiftStart + '</div>' +
+                  '<div class="truncate opacity-80">' + safeShiftEnd + '</div>' +
+                '</div>' +
                 '<div class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center justify-between">' +
                   '<span>' + safeNetHours + ' ч</span>' +
                   '<span class="hidden sm:inline text-[9px] font-normal text-slate-400">пер ' + safeBreakMins + 'м</span>' +
@@ -10014,11 +10105,16 @@
       function recalcShiftModalHours() {
         const startVal = (document.getElementById('shift-time-start') && document.getElementById('shift-time-start').value) || '09:00';
         const endVal = (document.getElementById('shift-time-end') && document.getElementById('shift-time-end').value) || '21:00';
-        const breakMins = parseInt((document.getElementById('shift-break-minutes') && document.getElementById('shift-break-minutes').value) || '60', 10);
+        const rawBreak = parseInt((document.getElementById('shift-break-minutes') && document.getElementById('shift-break-minutes').value) || '60', 10);
+        const breakMins = Number.isFinite(rawBreak) ? rawBreak : 60;
 
-        const sParts = startVal.split(':').map(Number);
-        const eParts = endVal.split(':').map(Number);
-        let diffMinutes = (eParts[0] * 60 + eParts[1]) - (sParts[0] * 60 + sParts[1]);
+        const sm = String(startVal).trim().match(/^(\d{1,2}):(\d{2})$/);
+        const em = String(endVal).trim().match(/^(\d{1,2}):(\d{2})$/);
+        const sH = sm ? Number(sm[1]) : 9;
+        const sM = sm ? Number(sm[2]) : 0;
+        const eH = em ? Number(em[1]) : 21;
+        const eM = em ? Number(em[2]) : 0;
+        let diffMinutes = (eH * 60 + eM) - (sH * 60 + sM);
         if (diffMinutes < 0) diffMinutes += 24 * 60; // night shift
 
         const netMinutes = Math.max(0, diffMinutes - breakMins);
@@ -10057,7 +10153,7 @@
 
       if (btnSaveDayShift) {
         btnSaveDayShift.addEventListener('click', () => {
-          if (!activeEditingDateStr) return;
+          if (!activeEditingDateStr || (shiftModal && shiftModal.classList.contains('hidden'))) return;
           const activeTypeBtn = document.querySelector('.shift-type-btn.border-emerald-500');
           const type = activeTypeBtn ? activeTypeBtn.getAttribute('data-type') : 'work';
 
@@ -10065,9 +10161,12 @@
           const noteVal = noteInput ? noteInput.value.trim() : '';
 
           if (type === 'work') {
-            const startVal = document.getElementById('shift-time-start')?.value || '09:00';
-            const endVal = document.getElementById('shift-time-end')?.value || '21:00';
-            const breakMins = parseInt(document.getElementById('shift-break-minutes')?.value, 10) || 0;
+            const rawStart = (document.getElementById('shift-time-start')?.value || '09:00').trim();
+            const rawEnd = (document.getElementById('shift-time-end')?.value || '21:00').trim();
+            const startVal = /^(\d{1,2}):(\d{2})$/.test(rawStart) ? rawStart : '09:00';
+            const endVal = /^(\d{1,2}):(\d{2})$/.test(rawEnd) ? rawEnd : '21:00';
+            const rawBreak = parseInt(document.getElementById('shift-break-minutes')?.value, 10);
+            const breakMins = Number.isFinite(rawBreak) ? rawBreak : 0;
             const netHours = recalcShiftModalHours();
 
             shiftsData[activeEditingDateStr] = {
@@ -10529,10 +10628,15 @@
             if (typeof loadTabTitles === 'function') customTabTitles = loadTabTitles();
 
             if (typeof renderAllCustomScripts === 'function') renderAllCustomScripts();
+            if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
+            if (typeof setupSubstagesUI === 'function') setupSubstagesUI();
+            if (typeof setupStructureEditorUI === 'function') setupStructureEditorUI();
             if (typeof setupCustomObjectionsUI === 'function') setupCustomObjectionsUI();
+            if (typeof setupInlineScriptEditing === 'function') setupInlineScriptEditing();
             if (typeof applyHiddenScripts === 'function') applyHiddenScripts();
             if (typeof applyCustomTabTitles === 'function') applyCustomTabTitles();
             if (typeof applySavedTabsOrder === 'function') applySavedTabsOrder();
+            if (typeof restoreOpenDetailsState === 'function') restoreOpenDetailsState();
 
             // 6. Имя менеджера и текстовые правки скриптов (правильный атрибут data-edit-id!)
             const savedAgent = safeGetLS('tetrika_onb_agent_name_v1');
@@ -10541,14 +10645,26 @@
             }
             if (typeof loadScriptEdits === 'function' && typeof applySavedTextToElement === 'function') {
               scriptEdits = loadScriptEdits();
-              Object.keys(scriptEdits).forEach((eid) => {
-                if (eid.endsWith('__align')) return;
-                const targetEl = document.querySelector('[data-edit-id="' + eid + '"]');
-                if (targetEl) applySavedTextToElement(targetEl, scriptEdits[eid], scriptEdits[eid + '__align']);
+              document.querySelectorAll('.editable-card[data-edit-id]').forEach((el) => {
+                const eid = el.getAttribute('data-edit-id');
+                if (!eid) return;
+                if (scriptEdits[eid] !== undefined) {
+                  applySavedTextToElement(el, scriptEdits[eid], scriptEdits[eid + '__align']);
+                } else {
+                  const defHtml = el.getAttribute('data-default-content');
+                  if (defHtml) {
+                    el.removeAttribute('data-text-align');
+                    el.classList.remove('text-justify');
+                    el.innerHTML = defHtml;
+                    if (typeof attachEditButton === 'function') attachEditButton(el, eid);
+                  }
+                }
               });
             }
-            if (typeof updateDynamicVars === 'function') updateDynamicVars();
+            if (typeof updateDynamicVars === 'function') updateDynamicVars(true);
+            if (typeof updateProgress === 'function') updateProgress();
             if (typeof updateCallDrawerSummary === 'function') updateCallDrawerSummary();
+            if (typeof setActiveTab === 'function' && typeof currentTab !== 'undefined') setActiveTab(currentTab);
           } catch (e) {
             console.warn('refreshAppStateFromLocalStorage error:', e);
           } finally {
@@ -10834,14 +10950,12 @@
         }
 
         // Если пользователь закрыл приветствие кликом по фону или Esc — тоже запоминаем
-        welcomeModal.addEventListener('click', (e) => {
-          if (e.target === welcomeModal) markWelcomeSeen();
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !welcomeModal.classList.contains('hidden')) {
-            markWelcomeSeen();
-          }
-        });
+        let wasWelcomeHidden = welcomeModal.classList.contains('hidden');
+        new MutationObserver(() => {
+          const isHiddenNow = welcomeModal.classList.contains('hidden');
+          if (!wasWelcomeHidden && isHiddenNow) markWelcomeSeen();
+          wasWelcomeHidden = isHiddenNow;
+        }).observe(welcomeModal, { attributes: true, attributeFilter: ['class'] });
 
         // Показываем автоматически ровно один раз при первом входе
         let alreadySeen = false;
@@ -10919,7 +11033,7 @@
         // Закрытие открытых поповеров, затем верхней модалки по Esc
         document.addEventListener('keydown', (e) => {
           if (e.key !== 'Escape') return;
-          for (const pid of ['custom-time-popover', 'rem-time-popover', 'global-date-popover', 'weather-popover']) {
+          for (const pid of ['custom-time-popover', 'rem-time-popover', 'global-date-popover', 'weather-popover', 'ny-ambient-popover', 'header-settings-popover']) {
             const pop = document.getElementById(pid);
             if (pop && !pop.classList.contains('hidden')) {
               pop.classList.add('hidden');
@@ -11219,8 +11333,8 @@
       }
       updateDualClocks();
       updateHeaderShiftStatusBadge();
-      setInterval(updateHeaderShiftStatusBadge, 30000);
-      setInterval(updateDualClocks, 1000); // Каждую секунду проверяем время
+      setInterval(() => { if (!document.hidden) updateHeaderShiftStatusBadge(); }, 30000);
+      setInterval(() => { if (!document.hidden) updateDualClocks(); }, 1000); // Каждую секунду проверяем время (пауза на фоне)
       const syncTimeAndShiftNow = () => {
         updateDualClocks();
         updateHeaderShiftStatusBadge();
@@ -11606,7 +11720,8 @@
         if (!mainCol || !Array.isArray(order)) return;
         order.forEach(tabId => {
           if (tabId === 'all') return;
-          const sec = mainCol.querySelector('[data-script-section="' + tabId + '"]');
+          const escTab = typeof qaEscapeAttrSelector === 'function' ? qaEscapeAttrSelector(tabId) : String(tabId || '').replace(/"/g, '\\"');
+          const sec = mainCol.querySelector('[data-script-section="' + escTab + '"]');
           if (sec) mainCol.appendChild(sec);
         });
       }
@@ -11616,7 +11731,8 @@
         if (!mainTabsNav || !Array.isArray(order) || order.length === 0) return;
         const addBtn = document.getElementById('btn-open-new-script-modal');
         order.forEach(tabId => {
-          const btn = mainTabsNav.querySelector('.script-tab[data-tab="' + tabId + '"]');
+          const escTab = typeof qaEscapeAttrSelector === 'function' ? qaEscapeAttrSelector(tabId) : String(tabId || '').replace(/"/g, '\\"');
+          const btn = mainTabsNav.querySelector('.script-tab[data-tab="' + escTab + '"]');
           if (btn) mainTabsNav.appendChild(btn);
         });
         const rowBreak = document.getElementById('tabs-row-break');
@@ -12002,6 +12118,12 @@
 
           card.querySelector('.ns-del-stage').addEventListener('click', () => {
             card.remove();
+            if (nsStagesEditor) {
+              nsStagesEditor.querySelectorAll('.ns-stage-row').forEach((r, i) => {
+                const lbl = r.querySelector('span.text-indigo-600');
+                if (lbl) lbl.textContent = 'Этап ' + (i + 1);
+              });
+            }
           });
           nsStagesEditor.appendChild(card);
           const speechInp = card.querySelector('.ns-st-speech');
@@ -12108,6 +12230,15 @@
             customScripts = customScripts.map(x => x.id === editingCustomScriptId ? {
               ...x, title: titleVal, icon: iconVal, subtitle: subVal, color: colorVal, stages
             } : x);
+            if (typeof customTabTitles === 'object' && customTabTitles[editingCustomScriptId]) {
+              customTabTitles[editingCustomScriptId] = {
+                ...customTabTitles[editingCustomScriptId],
+                icon: iconVal,
+                title: titleVal,
+                subtitle: subVal
+              };
+              if (typeof saveTabTitles === 'function') saveTabTitles(customTabTitles);
+            }
           } else {
             targetId = 'custom_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
             customScripts.push({ id: targetId, title: titleVal, icon: iconVal, subtitle: subVal, color: colorVal, stages });
@@ -12117,6 +12248,7 @@
           renderAllCustomScripts();
           if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
           if (typeof applyCustomTabTitles === 'function') applyCustomTabTitles();
+          if (typeof restoreOpenDetailsState === 'function') restoreOpenDetailsState();
           saveTabsOrderFromDOM();
           newScriptModal.classList.add('hidden');
           setActiveTab(targetId);
@@ -12174,17 +12306,17 @@
           if (extraStageFmtCtrl) extraStageFmtCtrl.setAlign('left');
         }
         extraStageModal.classList.remove('hidden');
-        extraStageModal.style.display = 'flex';
       }
 
       if (btnCloseExtraStage && extraStageModal) {
-        btnCloseExtraStage.addEventListener('click', () => { extraStageModal.classList.add('hidden'); extraStageModal.style.display = 'none'; });
+        btnCloseExtraStage.addEventListener('click', () => { extraStageModal.classList.add('hidden'); });
       }
       if (btnCancelExtraStage && extraStageModal) {
-        btnCancelExtraStage.addEventListener('click', () => { extraStageModal.classList.add('hidden'); extraStageModal.style.display = 'none'; });
+        btnCancelExtraStage.addEventListener('click', () => { extraStageModal.classList.add('hidden'); });
       }
       if (btnSaveExtraStage && extraStageModal) {
         btnSaveExtraStage.addEventListener('click', () => {
+          if (extraStageModal.classList.contains('hidden')) return;
           const badge = (extraStageBadgeInp && extraStageBadgeInp.value.trim()) || 'Этап';
           const title = (extraStageTitleInp && extraStageTitleInp.value.trim()) || 'Новый этап';
           const rawExtraSpeech = String((extraStageSpeechInp && extraStageSpeechInp.value) || '');
@@ -12203,7 +12335,6 @@
           });
           saveExtraStages(extraStages);
           extraStageModal.classList.add('hidden');
-          extraStageModal.style.display = 'none';
           setupExtraStagesUI();
           if (typeof setupStructureEditorUI === 'function') setupStructureEditorUI();
           const createdArt = document.getElementById(newId);
@@ -12223,7 +12354,7 @@
           const raw = localStorage.getItem(STORAGE_STAGE_ORDER_KEY);
           if (raw) {
             const obj = JSON.parse(raw);
-            if (obj && typeof obj === 'object') return obj;
+            if (obj && typeof obj === 'object' && !Array.isArray(obj)) return obj;
           }
         } catch (e) {}
         return {};
@@ -12256,7 +12387,7 @@
           const raw = localStorage.getItem(STORAGE_STAGE_META_KEY);
           if (raw) {
             const obj = JSON.parse(raw);
-            if (obj && typeof obj === 'object') return obj;
+            if (obj && typeof obj === 'object' && !Array.isArray(obj)) return obj;
           }
         } catch (e) {}
         return {};
@@ -12299,17 +12430,17 @@
           }
         }
         editStageMetaModal.classList.remove('hidden');
-        editStageMetaModal.style.display = 'flex';
       }
 
       if (btnCloseEditStageMeta && editStageMetaModal) {
-        btnCloseEditStageMeta.addEventListener('click', () => { editStageMetaModal.classList.add('hidden'); editStageMetaModal.style.display = 'none'; });
+        btnCloseEditStageMeta.addEventListener('click', () => { editStageMetaModal.classList.add('hidden'); });
       }
       if (btnCancelEditStageMeta && editStageMetaModal) {
-        btnCancelEditStageMeta.addEventListener('click', () => { editStageMetaModal.classList.add('hidden'); editStageMetaModal.style.display = 'none'; });
+        btnCancelEditStageMeta.addEventListener('click', () => { editStageMetaModal.classList.add('hidden'); });
       }
       if (btnSaveEditStageMeta && editStageMetaModal) {
         btnSaveEditStageMeta.addEventListener('click', () => {
+          if (editStageMetaModal.classList.contains('hidden')) return;
           if (!editingStageArtId) return;
           const art = document.getElementById(editingStageArtId);
           if (!art) return;
@@ -13065,6 +13196,7 @@
             card.addEventListener('dragend', () => card.removeAttribute('draggable'));
             card.setAttribute('data-sub-id', sub.id);
             card.addEventListener('dragstart', (e) => {
+              e.stopPropagation();
               if (e.target.closest('button, input, textarea, select')) {
                 e.preventDefault();
                 return;
@@ -13074,7 +13206,8 @@
               card.classList.add('opacity-50');
               if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
             });
-            card.addEventListener('dragend', () => {
+            card.addEventListener('dragend', (e) => {
+              e.stopPropagation();
               card.classList.remove('opacity-50');
               window.__dragSubId = null;
               window.__dragSubArtId = null;
@@ -13082,11 +13215,13 @@
             card.addEventListener('dragover', (e) => {
               if (window.__dragSubId && window.__dragSubArtId === artId && window.__dragSubId !== sub.id) {
                 e.preventDefault();
+                e.stopPropagation();
               }
             });
             card.addEventListener('drop', (e) => {
               if (!window.__dragSubId || window.__dragSubArtId !== artId || window.__dragSubId === sub.id) return;
               e.preventDefault();
+              e.stopPropagation();
               const fromIdx = customSubstages.findIndex(x => x.id === window.__dragSubId);
               const toIdx = customSubstages.findIndex(x => x.id === sub.id);
               if (fromIdx > -1 && toIdx > -1) {
@@ -13161,6 +13296,7 @@
         });
 
         if (typeof setupCustomObjectionsUI === 'function') setupCustomObjectionsUI();
+        if (typeof restoreOpenDetailsState === 'function') restoreOpenDetailsState();
         if (typeof updateDynamicVars === 'function') updateDynamicVars();
       }
 
@@ -13325,8 +13461,9 @@
         if (isCustom) {
           customScripts = (customScripts || []).filter(x => x.id !== scriptId);
           saveCustomScripts(customScripts);
-          document.querySelectorAll('#main-tabs-nav .script-tab[data-tab="' + scriptId + '"]').forEach(el => el.remove());
-          document.querySelectorAll('section[data-script-section="' + scriptId + '"]').forEach(el => el.remove());
+          const escSid = typeof qaEscapeAttrSelector === 'function' ? qaEscapeAttrSelector(scriptId) : String(scriptId).replace(/"/g, '\\"');
+          document.querySelectorAll('#main-tabs-nav .script-tab[data-tab="' + escSid + '"]').forEach(el => el.remove());
+          document.querySelectorAll('section[data-script-section="' + escSid + '"]').forEach(el => el.remove());
         } else {
           if (!hiddenBuiltInScripts.includes(scriptId)) {
             hiddenBuiltInScripts.push(scriptId);
@@ -13360,7 +13497,7 @@
           const raw = localStorage.getItem(STORAGE_TAB_TITLES_KEY);
           if (raw) {
             const obj = JSON.parse(raw);
-            if (obj && typeof obj === 'object') return obj;
+            if (obj && typeof obj === 'object' && !Array.isArray(obj)) return obj;
           }
         } catch (e) {}
         return {};
@@ -13410,7 +13547,8 @@
 
         // 2. Заголовки H2, бейджи и подзаголовки на баннерах скриптов (встроенных + custom_*)
         Array.from(document.querySelectorAll('section[data-script-section]')).map(s => s.getAttribute('data-script-section')).filter(id => id && !['tracker', 'plan', 'schedule'].includes(id)).forEach(secId => {
-          const sec = document.querySelector('section[data-script-section="' + secId + '"]');
+          const escSec = typeof qaEscapeAttrSelector === 'function' ? qaEscapeAttrSelector(secId) : String(secId).replace(/"/g, '\\"');
+          const sec = document.querySelector('section[data-script-section="' + escSec + '"]');
           if (!sec) return;
           const isCustomSec = sec.getAttribute('data-custom-script') === 'true' || secId.startsWith('custom_');
           const h2 = sec.querySelector('h2');
@@ -13488,12 +13626,13 @@
       function openRenameTabModal(tabId) {
         if (!renameModal) return;
         activeRenameTabId = tabId;
-        const btn = document.querySelector('#main-tabs-nav .script-tab[data-tab="' + tabId + '"]');
+        const escTid = typeof qaEscapeAttrSelector === 'function' ? qaEscapeAttrSelector(tabId) : String(tabId || '').replace(/"/g, '\\"');
+        const btn = document.querySelector('#main-tabs-nav .script-tab[data-tab="' + escTid + '"]');
         const ov = customTabTitles[tabId];
         const defIcon = btn ? (btn.getAttribute('data-default-icon') || (btn.querySelectorAll('span')[0] && btn.querySelectorAll('span')[0].textContent) || '📘') : '📘';
         const defTitle = btn ? (btn.getAttribute('data-default-title') || (btn.querySelectorAll('span')[1] && btn.querySelectorAll('span')[1].textContent) || '') : '';
 
-        const sec = document.querySelector('section[data-script-section="' + tabId + '"]');
+        const sec = document.querySelector('section[data-script-section="' + escTid + '"]');
         const secBanner = sec ? sec.firstElementChild : null;
         const badgeEl = secBanner ? secBanner.querySelector('span.rounded-full') : null;
         const subEl = secBanner ? secBanner.querySelector('p') : null;
@@ -13581,7 +13720,8 @@
         let savedScroll = 0;
         try {
           const savedTab = localStorage.getItem(LAST_TAB_KEY);
-          const hasTab = savedTab && document.querySelector('#main-tabs-nav .script-tab[data-tab="' + savedTab + '"]');
+          const escSavedTab = savedTab ? (typeof qaEscapeAttrSelector === 'function' ? qaEscapeAttrSelector(savedTab) : String(savedTab).replace(/"/g, '\\"')) : '';
+          const hasTab = escSavedTab && document.querySelector('#main-tabs-nav .script-tab[data-tab="' + escSavedTab + '"]');
           setActiveTab(hasTab ? savedTab : 'shp');
           savedScroll = Number(localStorage.getItem(LAST_SCROLL_KEY) || 0);
         } catch (e) {
@@ -13663,18 +13803,61 @@
         const savePassBtn = document.getElementById('lock-save-password-btn');
         const lockNowBtn = document.getElementById('lock-now-btn');
 
+        function fallbackSha256Hex(str) {
+          const K = [
+            0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+            0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+            0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+            0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+            0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+            0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+            0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+            0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+          ];
+          const bytes = unescape(encodeURIComponent(String(str || '')));
+          const lenBits = bytes.length * 8;
+          const words = [];
+          for (let i = 0; i < bytes.length; i++) words[i >> 2] |= (bytes.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);
+          words[bytes.length >> 2] |= 0x80 << (24 - (bytes.length % 4) * 8);
+          words[(((bytes.length + 8) >> 6) << 4) + 15] = lenBits;
+          let h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+          const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+          const w = new Array(64);
+          for (let i = 0; i < words.length; i += 16) {
+            for (let t = 0; t < 16; t++) w[t] = words[i + t] | 0;
+            for (let t = 16; t < 64; t++) {
+              const s0 = rotr(7, w[t - 15]) ^ rotr(18, w[t - 15]) ^ (w[t - 15] >>> 3);
+              const s1 = rotr(17, w[t - 2]) ^ rotr(19, w[t - 2]) ^ (w[t - 2] >>> 10);
+              w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+            }
+            let [a, b, c, d, e, f, g, hh] = h;
+            for (let t = 0; t < 64; t++) {
+              const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+              const ch = (e & f) ^ ((~e) & g);
+              const temp1 = (hh + S1 + ch + K[t] + w[t]) | 0;
+              const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+              const maj = (a & b) ^ (a & c) ^ (b & c);
+              const temp2 = (S0 + maj) | 0;
+              hh = g; g = f; f = e; e = (d + temp1) | 0;
+              d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+            }
+            h = [(h[0]+a)|0,(h[1]+b)|0,(h[2]+c)|0,(h[3]+d)|0,(h[4]+e)|0,(h[5]+f)|0,(h[6]+g)|0,(h[7]+hh)|0];
+          }
+          return h.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+        }
+
         async function sha256Hex(text) {
           const str = String(text || '');
-          if (!window.crypto?.subtle || !window.TextEncoder) {
-            throw new Error('Требуется HTTPS или localhost для безопасного хеширования.');
+          if (window.crypto?.subtle && window.TextEncoder) {
+            const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
           }
-          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+          return fallbackSha256Hex(str);
         }
 
         async function derivePinWithSalt(pin, saltHex) {
           if (!window.crypto?.subtle || !window.TextEncoder) {
-            throw new Error('Требуется HTTPS или localhost для безопасного хеширования.');
+            throw new Error('Для PBKDF2-пароля откройте сайт по HTTPS или localhost.');
           }
           const enc = new TextEncoder();
           const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(String(pin || '')), 'PBKDF2', false, ['deriveBits']);
@@ -13687,10 +13870,13 @@
         }
 
         async function createSaltedPinHash(pin) {
-          const saltBytes = crypto.getRandomValues(new Uint8Array(16));
-          const saltHex = Array.from(saltBytes).map((b) => b.toString(16).padStart(2, '0')).join('');
-          const derived = await derivePinWithSalt(pin, saltHex);
-          return 'pbkdf2$' + saltHex + '$' + derived;
+          if (window.crypto?.subtle && window.crypto?.getRandomValues && window.TextEncoder) {
+            const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+            const saltHex = Array.from(saltBytes).map((b) => b.toString(16).padStart(2, '0')).join('');
+            const derived = await derivePinWithSalt(pin, saltHex);
+            return 'pbkdf2$' + saltHex + '$' + derived;
+          }
+          return await sha256Hex(pin);
         }
 
         function safeLockGetLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -13808,9 +13994,6 @@
 
         if (closeSettingsBtn && settingsModal) {
           closeSettingsBtn.addEventListener('click', () => settingsModal.classList.add('hidden'));
-          settingsModal.addEventListener('click', (e) => {
-            if (e.target === settingsModal) settingsModal.classList.add('hidden');
-          });
         }
 
         if (enabledCheckbox) {
@@ -13905,7 +14088,7 @@
           try {
             const raw = localStorage.getItem(SALARY_KEY);
             const parsed = raw ? JSON.parse(raw) : {};
-            return parsed && typeof parsed === 'object' ? parsed : {};
+            return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
           } catch (e) {
             return {};
           }
@@ -14738,7 +14921,8 @@
           const num = parseInt(planPctEl.textContent || '0', 10);
           if (!Number.isFinite(num) || num < 100) return;
           const milestone = Math.floor(num / 10) * 10; // 100, 110, 120, 130...
-          const curYm = new Date().toISOString().slice(0, 7);
+          const dMsk = new Date();
+          const curYm = dMsk.getFullYear() + '-' + String(dMsk.getMonth() + 1).padStart(2, '0');
           let lastMilestone = 0;
           try {
             const rawM = localStorage.getItem(CONFETTI_MILESTONE_KEY) || '';
@@ -14979,7 +15163,7 @@
             banner.style.position = 'relative';
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'banner-compact-toggle-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] font-bold transition z-10';
+            btn.className = 'banner-compact-toggle-btn absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[10px] sm:text-[11px] font-bold transition z-10';
             btn.innerHTML = '<span class="banner-chevron mr-1">▾</span><span class="banner-toggle-label"></span>';
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
