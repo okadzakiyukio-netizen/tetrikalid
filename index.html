@@ -7619,10 +7619,6 @@
         return (clone.innerText || '').trim();
       }
 
-      function normForCompare(s) {
-        return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60).toLowerCase();
-      }
-
       function openEditModal(el, id) {
         const resolvedId = el.getAttribute('data-edit-id') || id;
         currentEditingEl = el;
@@ -7632,30 +7628,19 @@
         const editModalTextarea = document.getElementById('edit-modal-textarea');
         if (!editModal || !editModalTextarea) return;
 
-        const plainOnScreen = getPlainCardText(el);
-        let textToEdit = plainOnScreen;
-        const savedText = scriptEdits[resolvedId];
-        if (savedText !== undefined) {
-          // Проверяем, что savedText действительно относится к этой карточке (защита от сдвига индексов)
-          const a = normForCompare(savedText).replace(/<[^>]+>/g, '');
-          const b = normForCompare(plainOnScreen);
-          if (!a || !b || b.includes(a.slice(0, 24)) || a.includes(b.slice(0, 24))) {
-            textToEdit = savedText;
-          } else {
-            const matchedKey = Object.keys(scriptEdits).find((k) => {
-              if (k.endsWith('__align')) return false;
-              const cand = normForCompare(scriptEdits[k]).replace(/<[^>]+>/g, '');
-              return cand && (b.includes(cand.slice(0, 24)) || cand.includes(b.slice(0, 24)));
-            });
-            if (matchedKey) {
-              currentEditingId = matchedKey;
-              textToEdit = scriptEdits[matchedKey];
-            }
-          }
+        const isCustomObj = el.hasAttribute('data-custom-obj-id');
+        if (btnResetBlockDefault) btnResetBlockDefault.classList.toggle('hidden', isCustomObj);
+
+        if (isCustomObj && Array.isArray(customObjections)) {
+          const objItem = customObjections.find((o) => o.id === resolvedId);
+          editModalTextarea.value = objItem ? (objItem.text || '') : getPlainCardText(el);
+          if (editModalFmtCtrl) editModalFmtCtrl.setAlign((objItem && objItem.align) || 'left');
+        } else {
+          const savedText = scriptEdits[resolvedId];
+          editModalTextarea.value = savedText !== undefined ? savedText : getPlainCardText(el);
+          const savedAlign = scriptEdits[resolvedId + '__align'] || el.getAttribute('data-text-align') || 'left';
+          if (editModalFmtCtrl) editModalFmtCtrl.setAlign(savedAlign);
         }
-        editModalTextarea.value = textToEdit;
-        const savedAlign = scriptEdits[currentEditingId + '__align'] || el.getAttribute('data-text-align') || 'left';
-        if (editModalFmtCtrl) editModalFmtCtrl.setAlign(savedAlign);
 
         editModal.classList.remove('hidden');
         editModal.style.display = 'flex';
@@ -7686,11 +7671,28 @@
           }
           const newText = rawVal.replace(/\s+$/, '');
           const alignVal = editModalFmtCtrl ? editModalFmtCtrl.getAlign() : 'left';
-          scriptEdits[currentEditingId] = newText;
-          if (alignVal === 'justify') scriptEdits[currentEditingId + '__align'] = 'justify';
-          else delete scriptEdits[currentEditingId + '__align'];
-          saveScriptEdits(scriptEdits);
-          applySavedTextToElement(currentEditingEl, newText, alignVal);
+          if (currentEditingEl.hasAttribute('data-custom-obj-id') && Array.isArray(customObjections)) {
+            customObjections = customObjections.map((o) => o.id === currentEditingId ? { ...o, text: newText, align: alignVal } : o);
+            saveCustomObjections(customObjections);
+            const pEl = currentEditingEl.querySelector('p');
+            if (pEl) {
+              const fmtObj = qaEscapeHtml(newText)
+                .replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>')
+                .replace(/&lt;Имя клиента&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
+                .replace(/&lt;Имя ребенка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>')
+                .replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>')
+                .replace(/Юкио/g, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>');
+              pEl.classList.toggle('text-justify', alignVal === 'justify');
+              pEl.innerHTML = window.preserveTextIndentHtml(fmtObj);
+              if (typeof updateDynamicVars === 'function') updateDynamicVars();
+            }
+          } else {
+            scriptEdits[currentEditingId] = newText;
+            if (alignVal === 'justify') scriptEdits[currentEditingId + '__align'] = 'justify';
+            else delete scriptEdits[currentEditingId + '__align'];
+            saveScriptEdits(scriptEdits);
+            applySavedTextToElement(currentEditingEl, newText, alignVal);
+          }
           closeEditModal();
           showToast('Изменения в скрипте сохранены');
         });
@@ -7752,7 +7754,7 @@
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          openEditModal(el, id);
+          openEditModal(el, el.getAttribute('data-edit-id') || id);
         });
         el.appendChild(btn);
       }
