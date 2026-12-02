@@ -278,39 +278,6 @@
       transform: rotate(-90deg);
     }
 
-    .tracker-shell {
-      background: radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.16), transparent 45%),
-                  radial-gradient(circle at 85% 10%, rgba(249, 115, 22, 0.14), transparent 45%),
-                  #0d0914;
-      border: 1px solid rgba(249, 115, 22, 0.28);
-    }
-    .tracker-card {
-      background: rgba(22, 16, 32, 0.92);
-      border: 1px solid rgba(249, 115, 22, 0.24);
-    }
-    .tracker-header-banner {
-      background: linear-gradient(90deg, rgba(88, 28, 135, 0.55) 0%, rgba(154, 52, 18, 0.45) 55%, rgba(22, 16, 32, 0.95) 100%);
-      border: 1px solid rgba(249, 115, 22, 0.4);
-    }
-    .tracker-input {
-      background: rgba(15, 11, 24, 0.9);
-      border: 1px solid rgba(139, 92, 246, 0.28);
-      color: #f8fafc;
-    }
-    .tracker-input:focus {
-      outline: none;
-      border-color: #f97316;
-      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.25);
-    }
-    .btn-neon-add {
-      background: linear-gradient(90deg, #ff5f1f 0%, #ec4899 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35);
-    }
-    .btn-neon-add:hover {
-      filter: brightness(1.08);
-    }
-
     .speech-bubble, .objection-card, article.searchable-block, .substage-item { user-select: text; -webkit-user-select: text; }
 
     /* Улучшенная читаемость скриптов на длинных сменах */
@@ -2318,6 +2285,11 @@
         <div id="tz-shift-alert" class="hidden text-xs bg-amber-50 dark:bg-amber-950/60 p-2.5 rounded-xl border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-semibold flex items-center gap-2">
           <!-- Alert for next/previous day -->
         </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <button id="btn-copy-tz-result" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">📋 Скопировать (МСК)</button>
+          <button id="btn-insert-tz-result" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">✨ Подставить в скрипт</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2733,7 +2705,7 @@
                           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                         </span>
                         <div class="min-w-0">
-                          <div class="font-bold text-[13px] text-slate-900 dark:text-white truncate leading-tight" id="weather-city-label">Дананг</div>
+                          <div class="font-bold text-[13px] text-slate-900 dark:text-white truncate leading-tight" id="weather-city-label">Определяем...</div>
                           <div class="text-[10px] text-slate-400 leading-tight mt-0.5" id="weather-last-updated">Автообновление</div>
                         </div>
                       </div>
@@ -2748,20 +2720,20 @@
                         <span id="weather-icon" class="text-xl leading-none">🌧️</span>
                         <div>
                           <div class="flex items-center gap-1.5">
-                            <span id="weather-temp" class="font-extrabold text-slate-900 dark:text-white text-base tracking-tight tabular-nums">24°C</span>
-                            <span id="weather-rain" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">Дождь</span>
+                            <span id="weather-temp" class="font-extrabold text-slate-900 dark:text-white text-base tracking-tight tabular-nums">—</span>
+                            <span id="weather-rain" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">—</span>
                           </div>
-                          <div id="weather-location-chip" class="text-[10px] text-slate-400 font-medium truncate max-w-[120px]">Дананг</div>
+                          <div id="weather-location-chip" class="text-[10px] text-slate-400 font-medium truncate max-w-[120px]">—</div>
                         </div>
                       </div>
                       <div class="text-right">
                         <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold tabular-nums text-[11px]">
                           <svg class="w-3 h-3 text-sky-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-                          <span id="weather-humidity">91%</span>
+                          <span id="weather-humidity">—</span>
                         </span>
                         <div class="hidden">
-                          <span id="weather-sunrise-brief">05:47</span>
-                          <span id="weather-sunset-brief">17:14</span>
+                          <span id="weather-sunrise-brief">--:--</span>
+                          <span id="weather-sunset-brief">--:--</span>
                         </div>
                       </div>
                     </div>
@@ -2771,13 +2743,13 @@
                         <div class="text-[10px] text-slate-400 font-semibold inline-flex items-center justify-center gap-1">
                           <span class="text-amber-500 font-bold">↑</span> Рассвет
                         </div>
-                        <div id="weather-sunrise-val" class="font-sans tabular-nums font-extrabold text-[15px] text-slate-900 dark:text-white mt-0.5">05:47</div>
+                        <div id="weather-sunrise-val" class="font-sans tabular-nums font-extrabold text-[15px] text-slate-900 dark:text-white mt-0.5">--:--</div>
                       </div>
                       <div class="px-2">
                         <div class="text-[10px] text-slate-400 font-semibold inline-flex items-center justify-center gap-1">
                           <span class="text-indigo-400 font-bold">↓</span> Закат
                         </div>
-                        <div id="weather-sunset-val" class="font-sans tabular-nums font-extrabold text-[15px] text-slate-900 dark:text-white mt-0.5">17:14</div>
+                        <div id="weather-sunset-val" class="font-sans tabular-nums font-extrabold text-[15px] text-slate-900 dark:text-white mt-0.5">--:--</div>
                       </div>
                     </div>
 
@@ -2797,10 +2769,8 @@
         </div>
       </div>
 
-      <!-- Hidden inputs for backward compatibility -->
+      <!-- Hidden phone input for backward compatibility -->
       <input id="var-phone" type="hidden" value="" />
-      <input id="var-subject" type="hidden" value="" />
-      <input id="var-datetime" type="hidden" value="" />
 
       <!-- Полноразмерный поиск по сайту (во всю длину, прямо под шапкой) -->
       <div id="full-width-search-container" class="mt-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800/70">
@@ -2867,6 +2837,16 @@
                 <div class="flex items-center gap-2 flex-1 min-w-[200px]">
                   <span class="text-xs font-bold text-slate-400 uppercase tracking-wider text-[10px]">Цель</span>
                   <input id="var-goal" type="text" placeholder="Цель обучения (подтянуть оценки, ОГЭ, геймдев...)" class="w-full px-3 py-1 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" maxlength="240" />
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-400 uppercase tracking-wider text-[10px]">Предмет</span>
+                  <input id="var-subject" type="text" placeholder="Математика, Python..." class="w-36 sm:w-40 px-3 py-1 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" maxlength="100" />
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-400 uppercase tracking-wider text-[10px]">Слот ВУ</span>
+                  <input id="var-datetime" type="text" placeholder="Дата и время" class="w-36 sm:w-44 px-3 py-1 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm" maxlength="100" />
                 </div>
               </div>
 
@@ -3960,9 +3940,9 @@
                 <span>📅</span>
                 <span>Смена / период:</span>
               </span>
-              <input id="plan-date-from" type="date" value="2026-11-01" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+              <input id="plan-date-from" type="date" value="" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500" />
               <span class="text-slate-400 font-bold">—</span>
-              <input id="plan-date-to" type="date" value="2026-11-30" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+              <input id="plan-date-to" type="date" value="" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500" />
               <button id="btn-plan-all-time" type="button" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition" title="Сбросить диапазон и показать за всё время">
                 Все даты
               </button>
@@ -4188,19 +4168,19 @@
 
             <div class="p-4 text-center">
               <div class="text-xs font-medium text-slate-400">Последний день</div>
-              <div id="kpi-last-day" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">19</div>
-              <div id="kpi-last-day-sub" class="text-[11px] text-slate-400 mt-0.5">9 нояб. (51 предм.)</div>
+              <div id="kpi-last-day" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">0</div>
+              <div id="kpi-last-day-sub" class="text-[11px] text-slate-400 mt-0.5">—</div>
             </div>
 
             <div class="p-4 text-center">
               <div class="text-xs font-medium text-slate-400">За неделю</div>
-              <div id="kpi-week" class="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 mt-1">51</div>
+              <div id="kpi-week" class="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 mt-1">0</div>
               <div id="kpi-week-sub" class="text-[11px] text-slate-400 mt-0.5">записей</div>
             </div>
 
             <div class="p-4 text-center">
               <div id="kpi-month-label" class="text-xs font-medium text-slate-400">Всего в базе</div>
-              <div id="kpi-month" class="text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400 mt-1">180</div>
+              <div id="kpi-month" class="text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400 mt-1">0</div>
               <div id="kpi-month-sub" class="text-[11px] text-slate-400 mt-0.5">записей</div>
             </div>
 
@@ -4331,7 +4311,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                   <div class="sm:col-span-4">
                     <label for="rec-date" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Дата записи</label>
-                    <input id="rec-date" type="date" value="2026-11-11" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input id="rec-date" type="date" value="" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   </div>
                   <div class="sm:col-span-8">
                     <label for="rec-phone" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Номер клиента</label>
@@ -4413,7 +4393,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
                 </svg>
                 <input id="tracker-search" type="text" placeholder="Поиск по номеру клиента, комментариям, дате или направлению (IT, ИИ, SFT, РЕФ)..." class="w-full pl-9 pr-28 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="200" />
-                <span id="tracker-found-count" class="absolute right-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400">Найдено: 180</span>
+                <span id="tracker-found-count" class="absolute right-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400">Найдено: 0</span>
               </div>
             </div>
 
@@ -4421,7 +4401,7 @@
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-base font-bold text-slate-900 dark:text-white">Мои записи</h3>
-                <span id="tracker-total-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Всего записей: 180</span>
+                <span id="tracker-total-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Всего записей: 0</span>
               </div>
 
               <div class="overflow-x-auto">
@@ -4580,7 +4560,7 @@
               ◀ <span class="text-xs hidden sm:inline">Пред.</span>
             </button>
             <div id="schedule-current-month-label" class="px-4 py-1.5 rounded-xl font-black text-sm bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 min-w-[160px] text-center shadow-sm">
-              Октябрь 2026
+              Загрузка...
             </div>
             <button id="btn-schedule-next-month" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold transition flex items-center gap-1" title="Следующий месяц">
               <span class="text-xs hidden sm:inline">След.</span> ▶
@@ -4916,7 +4896,7 @@
         </div>
         <div>
           <label for="edit-stage-speech-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Основной текст этапа</label>
-          <textarea id="edit-stage-speech-input" rows="6" placeholder="Напишите основной текст этапа (поддерживаются <Имя клиента maxlength="6000">, <Имя агента>, <Имя ребенка>, а также пункты «• » и заметки «! »)..." class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <textarea id="edit-stage-speech-input" rows="6" maxlength="6000" placeholder="Напишите основной текст этапа (поддерживаются <Имя клиента>, <Имя агента>, <Имя ребенка>, а также пункты «• » и заметки «! »)..." class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
       </div>
       <div class="flex items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
@@ -4950,7 +4930,7 @@
         </div>
         <div>
           <label for="extra-stage-speech-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Основная реплика этапа (поддерживаются &lt;Имя клиента&gt;, &lt;Имя агента&gt;, &lt;Имя ребенка&gt;)</label>
-          <textarea id="extra-stage-speech-input" rows="6" placeholder="Напишите основной текст этапа... Поддерживаются <Имя клиента maxlength="6000">, <Имя агента>, <Имя ребенка>, пункты «• » и заметки «! »" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <textarea id="extra-stage-speech-input" rows="6" maxlength="6000" placeholder="Напишите основной текст этапа... Поддерживаются <Имя клиента>, <Имя агента>, <Имя ребенка>, пункты «• » и заметки «! »" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
       </div>
 
@@ -4991,7 +4971,7 @@
         </div>
         <div>
           <label for="substage-text-input" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Текст реплики / заметки (поддерживаются &lt;Имя клиента&gt;, &lt;Имя агента&gt;, &lt;Имя ребенка&gt;)</label>
-          <textarea id="substage-text-input" rows="6" placeholder="Напишите основной текст подэтапа... Поддерживаются <Имя клиента maxlength="6000">, <Имя агента>, <Имя ребенка>, пункты «• » и заметки «! »" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <textarea id="substage-text-input" rows="6" maxlength="6000" placeholder="Напишите основной текст подэтапа... Поддерживаются <Имя клиента>, <Имя агента>, <Имя ребенка>, пункты «• » и заметки «! »" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
         <div>
           <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Внешний вид</span>
@@ -5142,7 +5122,9 @@
         agent: { el: document.getElementById('var-agent'), fallback: '<Имя менеджера>' },
         client: { el: document.getElementById('var-client'), fallback: '<Имя клиента>' },
         child: { el: document.getElementById('var-child'), fallback: '<Имя ребенка>' },
-        goal: { el: document.getElementById('var-goal'), fallback: '<Цель обучения>' }
+        goal: { el: document.getElementById('var-goal'), fallback: '<Цель обучения>' },
+        subject: { el: document.getElementById('var-subject'), fallback: '<Имя предмета>' },
+        datetime: { el: document.getElementById('var-datetime'), fallback: '<Дата и Время>' }
       };
 
       // Toast helper
@@ -5159,8 +5141,10 @@
       }
 
       // Copy text helper with fallback
-      function copyText(text, label) {
-        const clean = text.replace(/\s+/g, ' ').trim();
+      function copyText(text, label, preserveNewlines) {
+        const clean = preserveNewlines
+          ? String(text || '').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim()
+          : String(text || '').replace(/\s+/g, ' ').trim();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(clean).then(() => {
             showToast(label || 'Скопировано в буфер обмена');
@@ -5192,16 +5176,18 @@
           { re: /<(Имя менеджера|Имя агента)>/gi, key: 'agent', fallback: '<Имя менеджера>' },
           { re: /<(Имя клиента|ИМЯ РОДИТЕЛЯ)>/gi, key: 'client', fallback: '<Имя клиента>' },
           { re: /<(Имя ребенка|Имя ребёнка|ИМЯ ребёнка)>/gi, key: 'child', fallback: '<Имя ребенка>' },
-          { re: /<(Цель обучения)>/gi, key: 'goal', fallback: '<Цель обучения>' }
+          { re: /<(Цель обучения)>/gi, key: 'goal', fallback: '<Цель обучения>' },
+          { re: /<(Имя предмета|Название предмета)>/gi, key: 'subject', fallback: '<Имя предмета>' },
+          { re: /<(Дата и Время|Дата и время)>/gi, key: 'datetime', fallback: '<Дата и Время>' }
         ];
-        document.querySelectorAll('.speech-bubble, [data-editable-id]').forEach((container) => {
+        document.querySelectorAll('.speech-bubble, [data-editable-id], .objection-card').forEach((container) => {
           const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
           const textNodes = [];
           let n;
           while ((n = walker.nextNode())) {
             if (n.parentElement && n.parentElement.classList && n.parentElement.classList.contains('dyn-var')) continue;
             if (n.parentElement && (n.parentElement.tagName === 'TEXTAREA' || n.parentElement.tagName === 'INPUT' || n.parentElement.tagName === 'SCRIPT')) continue;
-            if (/<(Имя менеджера|Имя агента|Имя клиента|ИМЯ РОДИТЕЛЯ|Имя ребенка|Имя ребёнка|ИМЯ ребёнка|Цель обучения)>/i.test(n.nodeValue)) {
+            if (/<(Имя менеджера|Имя агента|Имя клиента|ИМЯ РОДИТЕЛЯ|Имя ребенка|Имя ребёнка|ИМЯ ребёнка|Цель обучения|Имя предмета|Название предмета|Дата и Время|Дата и время)>/i.test(n.nodeValue)) {
               textNodes.push(n);
             }
           }
@@ -5238,9 +5224,13 @@
         });
       }
 
-      // Update dynamic variables across all scripts
-      function updateDynamicVars() {
-        normalizeDynamicPlaceholdersInDom();
+      // Update dynamic variables across all scripts (нормализация DOM только при needNormalize=true)
+      let hasNormalizedInitialPlaceholders = false;
+      function updateDynamicVars(needNormalize) {
+        if (needNormalize || !hasNormalizedInitialPlaceholders) {
+          normalizeDynamicPlaceholdersInDom();
+          hasNormalizedInitialPlaceholders = true;
+        }
         Object.keys(varInputs).forEach((key) => {
           if (!varInputs[key].el) return;
           const val = varInputs[key].el.value.trim();
@@ -5590,14 +5580,14 @@
 
       // Copy Call Notes
       document.getElementById('btn-copy-notes')?.addEventListener('click', () => {
-        const grade = document.getElementById('note-grade').value;
-        const device = document.getElementById('note-device').value;
-        const notes = document.getElementById('call-notes').value;
-        const client = varInputs.client.el.value || '—';
-        const child = varInputs.child.el.value || '—';
-        const subject = varInputs.subject.el.value || '—';
-        const goal = varInputs.goal.el.value || '—';
-        const dt = varInputs.datetime.el.value || '—';
+        const grade = document.getElementById('note-grade')?.value || '';
+        const device = document.getElementById('note-device')?.value || '';
+        const notes = document.getElementById('call-notes')?.value || '';
+        const client = (varInputs.client && varInputs.client.el && varInputs.client.el.value.trim()) || '—';
+        const child = (varInputs.child && varInputs.child.el && varInputs.child.el.value.trim()) || '—';
+        const subject = (varInputs.subject && varInputs.subject.el && varInputs.subject.el.value.trim()) || '—';
+        const goal = (varInputs.goal && varInputs.goal.el && varInputs.goal.el.value.trim()) || '—';
+        const dt = (varInputs.datetime && varInputs.datetime.el && varInputs.datetime.el.value.trim()) || '—';
 
         const summary = [
           'Клиент: ' + client,
@@ -5609,7 +5599,7 @@
           'Заметки: ' + (notes || '—')
         ].join('\n');
 
-        copyText(summary, 'Сводка по звонку скопирована');
+        copyText(summary, 'Сводка по звонку скопирована', true);
       });
 
       // Reset Call Data
@@ -5617,6 +5607,8 @@
         if (varInputs.client && varInputs.client.el) varInputs.client.el.value = '';
         if (varInputs.child && varInputs.child.el) varInputs.child.el.value = '';
         if (varInputs.goal && varInputs.goal.el) varInputs.goal.el.value = '';
+        if (varInputs.subject && varInputs.subject.el) varInputs.subject.el.value = '';
+        if (varInputs.datetime && varInputs.datetime.el) varInputs.datetime.el.value = '';
         document.getElementById('note-grade').value = '';
         document.getElementById('note-device').value = '';
         document.getElementById('call-notes').value = '';
@@ -7288,7 +7280,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'fiksaciya_zapisey_yukio.csv';
+        a.download = 'fiksaciya_zapisey.csv';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -7480,6 +7472,17 @@
       const btnResetBlockDefault = document.getElementById('btn-reset-block-default');
       let currentEditingEl = null;
       let currentEditingId = null;
+
+      window.replaceDynVarsHtml = function (escapedHtml) {
+        if (typeof escapedHtml !== 'string') return '';
+        return escapedHtml
+          .replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>')
+          .replace(/&lt;(?:Имя клиента|ИМЯ РОДИТЕЛЯ)&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
+          .replace(/&lt;(?:Имя ребенка|Имя ребёнка|ИМЯ ребёнка)&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>')
+          .replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>')
+          .replace(/&lt;(?:Имя предмета|Название предмета)&gt;/gi, '<span class="dyn-var" data-var="subject">&lt;Имя предмета&gt;</span>')
+          .replace(/&lt;(?:Дата и Время|Дата и время)&gt;/gi, '<span class="dyn-var" data-var="datetime">&lt;Дата и Время&gt;</span>');
+      };
 
       window.preserveTextIndentHtml = function (escapedHtml) {
         if (typeof escapedHtml !== 'string') return '';
@@ -7676,12 +7679,7 @@
             saveCustomObjections(customObjections);
             const pEl = currentEditingEl.querySelector('p');
             if (pEl) {
-              const fmtObj = qaEscapeHtml(newText)
-                .replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>')
-                .replace(/&lt;Имя клиента&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
-                .replace(/&lt;Имя ребенка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>')
-                .replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>')
-                .replace(/Юкио/g, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>');
+              const fmtObj = window.replaceDynVarsHtml(qaEscapeHtml(newText));
               pEl.classList.toggle('text-justify', alignVal === 'justify');
               pEl.innerHTML = window.preserveTextIndentHtml(fmtObj);
               if (typeof updateDynamicVars === 'function') updateDynamicVars();
@@ -7719,13 +7717,7 @@
 
       function applySavedTextToElement(el, text, align) {
         const resolvedAlign = align || (scriptEdits && scriptEdits[el.getAttribute('data-edit-id') + '__align']) || 'left';
-        const formatted = qaEscapeHtml(text)
-          .replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>')
-          .replace(/&lt;Имя клиента&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
-          .replace(/&lt;Имя ребенка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>')
-          .replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>')
-          .replace(/&lt;ИМЯ РОДИТЕЛЯ&gt;/g, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
-          .replace(/&lt;ИМЯ ребёнка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>');
+        const formatted = window.replaceDynVarsHtml(qaEscapeHtml(text));
 
         const alignClass = resolvedAlign === 'justify' ? ' text-justify' : '';
         if (resolvedAlign === 'justify') el.setAttribute('data-text-align', 'justify');
@@ -7897,12 +7889,7 @@
         card.setAttribute('data-default-content', '');
         card.setAttribute('data-edit-id', obj.id);
 
-        const formatted = qaEscapeHtml(obj.text)
-          .replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>')
-          .replace(/&lt;Имя клиента&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
-          .replace(/&lt;Имя ребенка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>')
-          .replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>')
-          .replace(/Юкио/g, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>');
+        const formatted = window.replaceDynVarsHtml(qaEscapeHtml(obj.text));
 
         card.innerHTML = 
           '<div class="flex items-center justify-between mb-1.5 pr-6">' +
@@ -8761,8 +8748,12 @@
           updateCallDrawerSummary();
           copyText(currentAlertCallback.phone, 'Номер скопирован: ' + currentAlertCallback.phone);
           closeCallbackAlert();
-          // switch to script tab
-          setActiveTab('shp');
+          // Сохраняем активную вкладку скрипта (it/lectarium/custom_*), переключаем на shp только с трекера/плана/графика
+          const activeTabBtn = document.querySelector('#main-tabs-nav .script-tab.bg-white, #main-tabs-nav .script-tab.dark\\:bg-indigo-600');
+          const curTabId = activeTabBtn ? activeTabBtn.getAttribute('data-tab') : '';
+          if (!curTabId || ['tracker', 'plan', 'schedule'].includes(curTabId)) {
+            setActiveTab('shp');
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
           showToast('Клиент перенесен в скрипт, номер в буфере!');
         });
@@ -8787,21 +8778,30 @@
         const currentMinutes = now.getMinutes();
         const nowTotalMins = currentHours * 60 + currentMinutes;
 
+        const todayD = now.getDate();
+        const todayM = now.getMonth() + 1;
         callbacks.forEach(cb => {
           if (cb.done || alertedCallbacks.has(cb.id)) return;
-          if (!cb.time || !cb.time.includes(':')) return;
+          const rawTime = String(cb.time || '').trim();
+          if (!rawTime) return;
+          const lowTime = rawTime.toLowerCase();
+          if (lowTime.includes('завтра') || lowTime.includes('послезавтра')) return;
+          const dateMatch = rawTime.match(/(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?/);
+          if (dateMatch) {
+            const d = parseInt(dateMatch[1], 10);
+            const m = parseInt(dateMatch[2], 10);
+            if (d !== todayD || m !== todayM) return;
+          }
+          const timeMatch = rawTime.match(/(?:^|\s)(\d{1,2})[:.](\d{2})(?!\d)/);
+          if (!timeMatch) return;
+          const cbH = parseInt(timeMatch[1], 10);
+          const cbM = parseInt(timeMatch[2], 10);
+          if (isNaN(cbH) || isNaN(cbM) || cbH > 23 || cbM > 59) return;
+          const cbTotalMins = cbH * 60 + cbM;
 
-          const parts = cb.time.split(':');
-          if (parts.length === 2) {
-            const cbH = parseInt(parts[0], 10);
-            const cbM = parseInt(parts[1], 10);
-            const cbTotalMins = cbH * 60 + cbM;
-
-            // Trigger when time has arrived (within window from 1 min before up to 20 mins past)
-            if (cbTotalMins <= nowTotalMins && (nowTotalMins - cbTotalMins) <= 20) {
-              alertedCallbacks.add(cb.id);
-              triggerCallbackAlert(cb);
-            }
+          if (cbTotalMins <= nowTotalMins && (nowTotalMins - cbTotalMins) <= 20) {
+            alertedCallbacks.add(cb.id);
+            triggerCallbackAlert(cb);
           }
         });
       }
@@ -8816,13 +8816,10 @@
       const tzModal = document.getElementById('tz-modal');
       const btnCloseTzModal = document.getElementById('btn-close-tz-modal');
       const tzTimeInput = document.getElementById('tz-time-input');
-      const btnTzNowBtn = null;
       const tzCustomInput = document.getElementById('tz-custom-input');
-      const tzMskDisplay = null;
-      const tzClientDisplay = null;
       const tzShiftAlert = document.getElementById('tz-shift-alert');
-      const btnCopyTzResult = null;
-      const btnInsertTzResult = null;
+      const btnCopyTzResult = document.getElementById('btn-copy-tz-result');
+      const btnInsertTzResult = document.getElementById('btn-insert-tz-result');
 
       let activeTzOffset = 2; // default +2 (Урал)
 
@@ -8904,17 +8901,6 @@
         });
       }
 
-      if (btnTzNowBtn) {
-        btnTzNowBtn.addEventListener('click', () => {
-          const now = new Date();
-          const hh = String(now.getHours()).padStart(2, '0');
-          const mm = String(now.getMinutes()).padStart(2, '0');
-          tzTimeInput.value = hh + ':' + mm;
-          lastChangedInput = 'client';
-          recalcFromClientTime();
-        });
-      }
-
       // 1. Recalculate when Client Time changes -> Updates Manager Time and Results
       function recalcFromClientTime() {
         const timeVal = (tzTimeInput && tzTimeInput.value) || '18:00';
@@ -8976,12 +8962,6 @@
       }
 
       function updateDisplays(fmtClient, fmtMsk, shift) {
-        if (tzMskDisplay) tzMskDisplay.textContent = fmtMsk + ' МСК';
-        if (tzClientDisplay) {
-          const sign = activeTzOffset >= 0 ? '+' + activeTzOffset : String(activeTzOffset);
-          tzClientDisplay.textContent = fmtClient + ' (МСК' + sign + ')';
-        }
-
         if (tzShiftAlert) {
           if (shift === -1) {
             tzShiftAlert.textContent = '⚠️ Разница суток: это будет ПРЕДЫДУЩИЙ день!';
@@ -9105,8 +9085,9 @@
           const dirsLower = Array.isArray(r.dirs) ? r.dirs.map(d => String(d).toLowerCase()) : [];
 
           if (itemId === 'plan-shp') {
-            if (dirsLower.some(d => d.includes('шп') || d.includes('матем') || d.includes('русск') || d.includes('англ'))) count += qty;
-            else count += qty;
+            const isExplicitShp = dirsLower.some(d => d.includes('шп') || d.includes('матем') || d.includes('русск') || d.includes('англ') || d.includes('физик') || d.includes('хим') || d.includes('биолог') || d.includes('истор') || d.includes('общест') || d.includes('геогр') || d.includes('литер') || d.includes('информ') || d.includes('начальн') || d.includes('школ'));
+            const isNonShpOnly = dirsLower.length > 0 && dirsLower.every(d => d.includes('it') || d.includes('ит') || d.includes('прогр') || d.includes('roblox') || d.includes('python') || d.includes('scratch') || d.includes('ии') || d.includes('нейро') || d.includes('ai') || d === 'sft' || d.includes('sft') || d.includes('soft') || d.includes('софт') || d.includes('сфт') || d.includes('лект'));
+            if (isExplicitShp || (!isNonShpOnly && dirsLower.length === 0)) count += qty;
           } else if (itemId === 'plan-it') {
             if (dirsLower.some(d => d.includes('it') || d.includes('ит') || d.includes('прогр') || d.includes('roblox') || d.includes('python') || d.includes('scratch'))) count += 1;
           } else if (itemId === 'plan-ai') {
@@ -9196,7 +9177,7 @@
           if (item.id !== 'plan-ref' && inputEl) {
             inputEl.addEventListener('change', (e) => {
               const v = parseInt(e.target.value, 10);
-              if (!isNaN(v) && v > 0) {
+              if (!isNaN(v) && v >= 0) {
                 item.target = v;
                 savePlanItems(planItems);
                 renderPlanMonthModule();
@@ -9208,7 +9189,7 @@
         });
 
         // 6-я карточка: Прогноз выполнения плана строго по КОЛИЧЕСТВУ ПРЕДМЕТОВ И ОСТАВШИХСЯ СМЕН
-        const currentSubjectsTarget = Number(planKpiTargets.peopleTarget) || 100;
+        const currentSubjectsTarget = (planKpiTargets.peopleTarget !== undefined && planKpiTargets.peopleTarget !== null && !isNaN(Number(planKpiTargets.peopleTarget))) ? Number(planKpiTargets.peopleTarget) : 100;
         const currentSubjectsFact = targetRecs.reduce((sum, r) => sum + (Number(r.qty) || 1), 0);
 
         function parseLocalYMD(ymd) {
@@ -9363,9 +9344,9 @@
           }
         });
 
-        const peopleTarget = Number(planKpiTargets.peopleTarget) || 100;
-        const avgTarget = Number(planKpiTargets.avgTarget) || 2.2;
-        const mvuTarget = Number(planKpiTargets.mvuTarget) || 65;
+        const peopleTarget = (planKpiTargets.peopleTarget !== undefined && planKpiTargets.peopleTarget !== null && !isNaN(Number(planKpiTargets.peopleTarget))) ? Number(planKpiTargets.peopleTarget) : 100;
+        const avgTarget = (planKpiTargets.avgTarget !== undefined && planKpiTargets.avgTarget !== null && !isNaN(Number(planKpiTargets.avgTarget))) ? Number(planKpiTargets.avgTarget) : 2.2;
+        const mvuTarget = (planKpiTargets.mvuTarget !== undefined && planKpiTargets.mvuTarget !== null && !isNaN(Number(planKpiTargets.mvuTarget))) ? Number(planKpiTargets.mvuTarget) : 65;
 
         const peoplePercent = peopleTarget > 0 ? Math.round((totalSubjectsCount / peopleTarget) * 100) : 0;
         const avgFact = nonLektaPeopleCount > 0 ? (nonLektaSubjectsCount / nonLektaPeopleCount).toFixed(2) : '0.0';
@@ -9474,15 +9455,15 @@
       function syncPlanKpiFromInputs() {
         if (peopleTargetInputEl) {
           const pVal = parseInt(peopleTargetInputEl.value, 10);
-          if (!isNaN(pVal) && pVal > 0) planKpiTargets.peopleTarget = pVal;
+          if (!isNaN(pVal) && pVal >= 0) planKpiTargets.peopleTarget = pVal;
         }
         if (avgTargetInputEl) {
           const aVal = parseFloat(avgTargetInputEl.value);
-          if (!isNaN(aVal) && aVal > 0) planKpiTargets.avgTarget = aVal;
+          if (!isNaN(aVal) && aVal >= 0) planKpiTargets.avgTarget = aVal;
         }
         if (mvuTargetInputEl) {
           const mVal = parseInt(mvuTargetInputEl.value, 10);
-          if (!isNaN(mVal) && mVal > 0) planKpiTargets.mvuTarget = mVal;
+          if (!isNaN(mVal) && mVal >= 0) planKpiTargets.mvuTarget = mVal;
         }
       }
 
@@ -9491,7 +9472,7 @@
           const inEl = document.getElementById('input-' + item.id);
           if (inEl) {
             const v = parseInt(inEl.value, 10);
-            if (!isNaN(v) && v > 0) item.target = v;
+            if (!isNaN(v) && v >= 0) item.target = v;
           }
           const chEl = document.getElementById('check-' + item.id);
           if (chEl) {
@@ -11839,10 +11820,9 @@
         if (typeof window.preserveTextIndentHtml === 'function') {
           safe = window.preserveTextIndentHtml(safe);
         }
-        safe = safe.replace(/&lt;Имя клиента&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>');
-        safe = safe.replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя агента&gt;</span>');
-        safe = safe.replace(/&lt;Имя ребенка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>');
-        safe = safe.replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>');
+        if (typeof window.replaceDynVarsHtml === 'function') {
+          safe = window.replaceDynVarsHtml(safe);
+        }
         return safe;
       }
 
@@ -11930,7 +11910,7 @@
                 '<div>' +
                   '<span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm mb-2">Пользовательский скрипт</span>' +
                   '<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">' + escapeHtmlCustom((sc.icon || '📘') + ' ' + sc.title) + '</h2>' +
-                  (sc.subtitle ? '<p class="text-white/85 text-xs sm:text-sm mt-1">' + escapeHtmlCustom(sc.subtitle) + '</p>' : '') +
+                  '<p class="text-white/85 text-xs sm:text-sm mt-1' + (sc.subtitle ? '' : ' hidden') + '">' + escapeHtmlCustom(sc.subtitle || '') + '</p>' +
                 '</div>' +
                 '<div class="flex flex-wrap items-center gap-2">' +
                   '<button type="button" data-add-stage-custom-script="' + safeScId + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 backdrop-blur-sm text-white text-xs font-bold transition"><svg class="w-3.5 h-3.5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg><span>Новый этап</span></button>' +
@@ -13428,31 +13408,47 @@
 
         });
 
-        // 2. Заголовки H2 на баннерах встроенных скриптов + кнопка "✏️ Переименовать"
-        ['shp', 'it', 'lectarium'].forEach(secId => {
+        // 2. Заголовки H2, бейджи и подзаголовки на баннерах скриптов (встроенных + custom_*)
+        Array.from(document.querySelectorAll('section[data-script-section]')).map(s => s.getAttribute('data-script-section')).filter(id => id && !['tracker', 'plan', 'schedule'].includes(id)).forEach(secId => {
           const sec = document.querySelector('section[data-script-section="' + secId + '"]');
           if (!sec) return;
+          const isCustomSec = sec.getAttribute('data-custom-script') === 'true' || secId.startsWith('custom_');
           const h2 = sec.querySelector('h2');
           if (h2) {
             if (!h2.getAttribute('data-default-h2')) h2.setAttribute('data-default-h2', h2.textContent);
             const ov = customTabTitles[secId];
-            h2.textContent = (ov && ov.title) ? ov.title : h2.getAttribute('data-default-h2');
+            if (ov && ov.title) {
+              if (isCustomSec) {
+                const scObj = Array.isArray(customScripts) ? customScripts.find(x => x.id === secId) : null;
+                const iconPrefix = ov.icon || (scObj && scObj.icon) || '📘';
+                h2.textContent = iconPrefix + ' ' + ov.title;
+              } else {
+                h2.textContent = ov.title;
+              }
+            } else {
+              h2.textContent = h2.getAttribute('data-default-h2');
+            }
 
             const bannerBox = h2.parentElement;
             if (bannerBox) {
               const badgeEl = bannerBox.querySelector('span.rounded-full');
               const subEl = bannerBox.querySelector('p');
               if (badgeEl) {
-                if (!badgeEl.getAttribute('data-default-badge')) badgeEl.setAttribute('data-default-badge', badgeEl.textContent);
-                badgeEl.textContent = (ov && ov.badge) ? ov.badge : badgeEl.getAttribute('data-default-badge');
+                if (!badgeEl.hasAttribute('data-default-badge')) badgeEl.setAttribute('data-default-badge', badgeEl.textContent);
+                const nextBadge = (ov && typeof ov.badge === 'string') ? ov.badge : badgeEl.getAttribute('data-default-badge');
+                badgeEl.textContent = nextBadge;
+                badgeEl.classList.toggle('hidden', !String(nextBadge || '').trim());
               }
               if (subEl) {
-                if (!subEl.getAttribute('data-default-sub')) subEl.setAttribute('data-default-sub', subEl.textContent);
-                subEl.textContent = (ov && ov.subtitle) ? ov.subtitle : subEl.getAttribute('data-default-sub');
+                if (!subEl.hasAttribute('data-default-sub')) subEl.setAttribute('data-default-sub', subEl.textContent);
+                const nextSub = (ov && typeof ov.subtitle === 'string') ? ov.subtitle : subEl.getAttribute('data-default-sub');
+                subEl.textContent = nextSub;
+                subEl.classList.toggle('hidden', !String(nextSub || '').trim());
               }
             }
 
-            if (bannerBox && !bannerBox.querySelector('.banner-script-actions')) {
+            // Для custom_* кнопки уже созданы в renderAllCustomScripts — не дублируем!
+            if (!isCustomSec && bannerBox && !bannerBox.querySelector('.banner-script-actions')) {
               const actionsWrap = document.createElement('div');
               actionsWrap.className = 'banner-script-actions flex flex-wrap items-center gap-2 mt-2';
 
@@ -13740,7 +13736,7 @@
             return;
           }
           // Если пользователь уже вошёл в Облако на этом устройстве — пропускаем
-          if (safeLockGetLS('tetrika_onb_cloud_last_uid_v1')) {
+          if (safeLockGetLS('tetrika_sb_last_uid_v1') || safeLockGetLS('tetrika_onb_cloud_last_uid_v1')) {
             hideLock();
             return;
           }
