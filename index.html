@@ -8265,8 +8265,19 @@
             popEl.classList.add('hidden');
             return;
           }
-          // Если кнопка-триггер уехала за видимую область при прокрутке, закрываем календарь
-          if (rect.bottom < 0 || rect.top > window.innerHeight) {
+          let minTopBound = 0;
+          if (!triggerEl.closest('[role="dialog"], header')) {
+            const headerEl = document.querySelector('header');
+            if (headerEl) {
+              const hStyle = getComputedStyle(headerEl);
+              if (hStyle.position === 'sticky' || hStyle.position === 'fixed') {
+                const hRect = headerEl.getBoundingClientRect();
+                if (hRect.bottom > 0) minTopBound = hRect.bottom;
+              }
+            }
+          }
+          // Если кнопка-триггер уехала за видимую область или под шапку при прокрутке — закрываем календарь
+          if (rect.top < minTopBound - 4 || rect.bottom <= minTopBound || rect.top > window.innerHeight) {
             popEl.classList.add('hidden');
             return;
           }
@@ -8281,8 +8292,10 @@
           if (left < 12) left = 12;
           let top = rect.bottom + 6;
           if (top + popH > window.innerHeight - 12) {
-            top = Math.max(12, rect.top - popH - 6);
+            const aboveTop = rect.top - popH - 6;
+            top = (aboveTop >= minTopBound + 6) ? aboveTop : Math.max(minTopBound + 6, window.innerHeight - popH - 12);
           }
+          if (top < minTopBound + 6) top = minTopBound + 6;
           popEl.style.left = left + 'px';
           popEl.style.top = top + 'px';
         }
@@ -8599,7 +8612,18 @@
             return;
           }
           const rect = triggerEl.getBoundingClientRect();
-          if ((rect.width === 0 && rect.height === 0) || rect.bottom < 0 || rect.top > window.innerHeight) {
+          let minTopBound = 0;
+          if (!triggerEl.closest('[role="dialog"], header')) {
+            const headerEl = document.querySelector('header');
+            if (headerEl) {
+              const hStyle = getComputedStyle(headerEl);
+              if (hStyle.position === 'sticky' || hStyle.position === 'fixed') {
+                const hRect = headerEl.getBoundingClientRect();
+                if (hRect.bottom > 0) minTopBound = hRect.bottom;
+              }
+            }
+          }
+          if ((rect.width === 0 && rect.height === 0) || rect.top < minTopBound - 4 || rect.bottom <= minTopBound || rect.top > window.innerHeight) {
             popEl.classList.add('hidden');
             return;
           }
@@ -8610,7 +8634,11 @@
           if (left < 12) left = 12;
           if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
           let top = rect.bottom + 6;
-          if (top + popH > window.innerHeight - 12) top = Math.max(12, rect.top - popH - 6);
+          if (top + popH > window.innerHeight - 12) {
+            const aboveTop = rect.top - popH - 6;
+            top = (aboveTop >= minTopBound + 6) ? aboveTop : Math.max(minTopBound + 6, window.innerHeight - popH - 12);
+          }
+          if (top < minTopBound + 6) top = minTopBound + 6;
           popEl.style.left = left + 'px';
           popEl.style.top = top + 'px';
         }
