@@ -2330,7 +2330,7 @@
     <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400">
       <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span class="text-rose-400">Сб</span><span class="text-rose-400">Вс</span>
     </div>
-    <div id="gcal-days" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+    <div id="gcal-days" class="grid grid-cols-7 gap-1 justify-items-center text-center text-xs"></div>
     <div class="flex items-center gap-1.5 pt-1 border-t border-slate-100 dark:border-slate-800">
       <button id="gcal-today" type="button" class="flex-1 py-1 rounded-lg bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-bold text-[11px] hover:bg-violet-100 transition">Сегодня</button>
       <button id="gcal-tomorrow" type="button" class="flex-1 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[11px] hover:bg-slate-200 transition">Завтра</button>
@@ -8256,7 +8256,20 @@
         }
 
         function positionPopover(triggerEl, popEl) {
+          if (!triggerEl || !triggerEl.isConnected) {
+            popEl.classList.add('hidden');
+            return;
+          }
           const rect = triggerEl.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) {
+            popEl.classList.add('hidden');
+            return;
+          }
+          // Если кнопка-триггер уехала за видимую область при прокрутке, закрываем календарь
+          if (rect.bottom < 0 || rect.top > window.innerHeight) {
+            popEl.classList.add('hidden');
+            return;
+          }
           popEl.classList.remove('hidden');
           const popW = popEl.offsetWidth || 256;
           const popH = popEl.offsetHeight || 280;
@@ -8265,6 +8278,7 @@
           if (left + popW > window.innerWidth - 12) {
             left = Math.max(12, window.innerWidth - popW - 12);
           }
+          if (left < 12) left = 12;
           let top = rect.bottom + 6;
           if (top + popH > window.innerHeight - 12) {
             top = Math.max(12, rect.top - popH - 6);
@@ -8317,7 +8331,12 @@
             daysGrid.appendChild(btn);
           }
 
-          const allowClear = activeInput && (activeInput.id === 'filter-date-from' || activeInput.id === 'filter-date-to');
+          const allowClear = activeInput && (
+            activeInput.id === 'filter-date-from' ||
+            activeInput.id === 'filter-date-to' ||
+            activeInput.id === 'plan-date-from' ||
+            activeInput.id === 'plan-date-to'
+          );
           if (clearBtn) clearBtn.classList.toggle('hidden', !allowClear);
         }
 
@@ -8356,6 +8375,13 @@
             popover.classList.add('hidden');
           }
         });
+        const syncPopoverOnScroll = () => {
+          if (!popover.classList.contains('hidden') && activeTrigger) {
+            positionPopover(activeTrigger, popover);
+          }
+        };
+        window.addEventListener('scroll', syncPopoverOnScroll, { capture: true, passive: true });
+        window.addEventListener('resize', syncPopoverOnScroll, { passive: true });
 
         // Превращаем все input[type="date"] в кастомные кнопки с перехватом .value
         const valueDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
@@ -8568,7 +8594,15 @@
         const timeInput = document.getElementById('rem-time-input');
 
         function positionTimePopover(triggerEl, popEl) {
+          if (!triggerEl || !triggerEl.isConnected) {
+            popEl.classList.add('hidden');
+            return;
+          }
           const rect = triggerEl.getBoundingClientRect();
+          if ((rect.width === 0 && rect.height === 0) || rect.bottom < 0 || rect.top > window.innerHeight) {
+            popEl.classList.add('hidden');
+            return;
+          }
           popEl.classList.remove('hidden');
           const popW = popEl.offsetWidth || 224;
           const popH = popEl.offsetHeight || 220;
@@ -8659,6 +8693,13 @@
             timePopover.classList.add('hidden');
           }
         });
+        const syncTimePopoverOnScroll = () => {
+          if (timePopover && !timePopover.classList.contains('hidden') && timeTrigger) {
+            positionTimePopover(timeTrigger, timePopover);
+          }
+        };
+        window.addEventListener('scroll', syncTimePopoverOnScroll, { capture: true, passive: true });
+        window.addEventListener('resize', syncTimePopoverOnScroll, { passive: true });
 
         function closeRemindersModal() {
           if (!modal) return;
@@ -9212,7 +9253,7 @@
             totalCurrent += fact;
           }
 
-          const percent = currentTarget > 0 ? Math.round((fact / currentTarget) * 100) : (fact > 0 ? 100 : 0);
+          const percent = currentTarget > 0 ? Math.round((fact / currentTarget) * 100) : 0;
 
           const card = document.createElement('div');
           card.className = 'p-4 rounded-2xl border transition-all ' + 
@@ -9220,13 +9261,17 @@
               ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-sm' 
               : 'bg-slate-50/60 dark:bg-slate-800/30 border-dashed border-slate-300 dark:border-slate-700 opacity-60');
 
+          const pctCls = currentTarget <= 0
+            ? 'text-slate-400'
+            : (percent >= 100 ? 'text-emerald-600' : 'text-indigo-600 dark:text-indigo-400');
+
           card.innerHTML = 
             '<div class="flex items-center justify-between gap-2 mb-3">' +
-              '<div class="flex items-center gap-2">' +
-                '<input type="checkbox" id="check-' + escPlanHtml(item.id) + '" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" ' + (item.enabled ? 'checked' : '') + ' />' +
-                '<label for="check-' + escPlanHtml(item.id) + '" class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white cursor-pointer select-none">' + escPlanHtml(item.name) + '</label>' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<input type="checkbox" id="check-' + escPlanHtml(item.id) + '" class="w-4 h-4 shrink-0 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" ' + (item.enabled ? 'checked' : '') + ' />' +
+                '<label for="check-' + escPlanHtml(item.id) + '" class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white cursor-pointer select-none truncate">' + escPlanHtml(item.name) + '</label>' +
               '</div>' +
-              '<span class="text-xs font-black ' + (percent >= 100 ? 'text-emerald-600' : 'text-indigo-600 dark:text-indigo-400') + '">' + percent + '%</span>' +
+              '<span class="text-xs font-black shrink-0 ' + pctCls + '">' + (currentTarget > 0 ? (percent + '%') : '—') + '</span>' +
             '</div>' +
 
             '<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">' +
