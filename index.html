@@ -3940,9 +3940,9 @@
                 <span>📅</span>
                 <span>Смена / период:</span>
               </span>
-              <input id="plan-date-from" type="date" value="" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+              <input id="plan-date-from" type="date" value="2026-11-01" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500" />
               <span class="text-slate-400 font-bold">—</span>
-              <input id="plan-date-to" type="date" value="" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+              <input id="plan-date-to" type="date" value="2026-11-30" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500" />
               <button id="btn-plan-all-time" type="button" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition" title="Сбросить диапазон и показать за всё время">
                 Все даты
               </button>
@@ -4393,7 +4393,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
                 </svg>
                 <input id="tracker-search" type="text" placeholder="Поиск по номеру клиента, комментариям, дате или направлению (IT, ИИ, SFT, РЕФ)..." class="w-full pl-9 pr-28 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" maxlength="200" />
-                <span id="tracker-found-count" class="absolute right-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400">Найдено: 0</span>
+                <span id="tracker-found-count" class="absolute right-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400">Найдено: 180</span>
               </div>
             </div>
 
@@ -4401,7 +4401,7 @@
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-base font-bold text-slate-900 dark:text-white">Мои записи</h3>
-                <span id="tracker-total-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Всего записей: 0</span>
+                <span id="tracker-total-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Всего записей: 180</span>
               </div>
 
               <div class="overflow-x-auto">
@@ -7473,17 +7473,6 @@
       let currentEditingEl = null;
       let currentEditingId = null;
 
-      window.replaceDynVarsHtml = function (escapedHtml) {
-        if (typeof escapedHtml !== 'string') return '';
-        return escapedHtml
-          .replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>')
-          .replace(/&lt;(?:Имя клиента|ИМЯ РОДИТЕЛЯ)&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
-          .replace(/&lt;(?:Имя ребенка|Имя ребёнка|ИМЯ ребёнка)&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>')
-          .replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>')
-          .replace(/&lt;(?:Имя предмета|Название предмета)&gt;/gi, '<span class="dyn-var" data-var="subject">&lt;Имя предмета&gt;</span>')
-          .replace(/&lt;(?:Дата и Время|Дата и время)&gt;/gi, '<span class="dyn-var" data-var="datetime">&lt;Дата и Время&gt;</span>');
-      };
-
       window.preserveTextIndentHtml = function (escapedHtml) {
         if (typeof escapedHtml !== 'string') return '';
         return escapedHtml
@@ -7679,7 +7668,12 @@
             saveCustomObjections(customObjections);
             const pEl = currentEditingEl.querySelector('p');
             if (pEl) {
-              const fmtObj = window.replaceDynVarsHtml(qaEscapeHtml(newText));
+              const fmtObj = qaEscapeHtml(newText)
+                .replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>')
+                .replace(/&lt;Имя клиента&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
+                .replace(/&lt;Имя ребенка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>')
+                .replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>')
+                ;
               pEl.classList.toggle('text-justify', alignVal === 'justify');
               pEl.innerHTML = window.preserveTextIndentHtml(fmtObj);
               if (typeof updateDynamicVars === 'function') updateDynamicVars();
@@ -7717,7 +7711,13 @@
 
       function applySavedTextToElement(el, text, align) {
         const resolvedAlign = align || (scriptEdits && scriptEdits[el.getAttribute('data-edit-id') + '__align']) || 'left';
-        const formatted = window.replaceDynVarsHtml(qaEscapeHtml(text));
+        const formatted = qaEscapeHtml(text)
+          .replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>')
+          .replace(/&lt;Имя клиента&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
+          .replace(/&lt;Имя ребенка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>')
+          .replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>')
+          .replace(/&lt;ИМЯ РОДИТЕЛЯ&gt;/g, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
+          .replace(/&lt;ИМЯ ребёнка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>');
 
         const alignClass = resolvedAlign === 'justify' ? ' text-justify' : '';
         if (resolvedAlign === 'justify') el.setAttribute('data-text-align', 'justify');
@@ -7889,7 +7889,12 @@
         card.setAttribute('data-default-content', '');
         card.setAttribute('data-edit-id', obj.id);
 
-        const formatted = window.replaceDynVarsHtml(qaEscapeHtml(obj.text));
+        const formatted = qaEscapeHtml(obj.text)
+          .replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя менеджера&gt;</span>')
+          .replace(/&lt;Имя клиента&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>')
+          .replace(/&lt;Имя ребенка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>')
+          .replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>')
+          ;
 
         card.innerHTML = 
           '<div class="flex items-center justify-between mb-1.5 pr-6">' +
@@ -11820,9 +11825,10 @@
         if (typeof window.preserveTextIndentHtml === 'function') {
           safe = window.preserveTextIndentHtml(safe);
         }
-        if (typeof window.replaceDynVarsHtml === 'function') {
-          safe = window.replaceDynVarsHtml(safe);
-        }
+        safe = safe.replace(/&lt;Имя клиента&gt;/gi, '<span class="dyn-var" data-var="client">&lt;Имя клиента&gt;</span>');
+        safe = safe.replace(/&lt;(?:Имя менеджера|Имя агента)&gt;/gi, '<span class="dyn-var" data-var="agent">&lt;Имя агента&gt;</span>');
+        safe = safe.replace(/&lt;Имя ребенка&gt;/gi, '<span class="dyn-var" data-var="child">&lt;Имя ребенка&gt;</span>');
+        safe = safe.replace(/&lt;Цель обучения&gt;/gi, '<span class="dyn-var" data-var="goal">&lt;Цель обучения&gt;</span>');
         return safe;
       }
 
@@ -11910,7 +11916,7 @@
                 '<div>' +
                   '<span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm mb-2">Пользовательский скрипт</span>' +
                   '<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">' + escapeHtmlCustom((sc.icon || '📘') + ' ' + sc.title) + '</h2>' +
-                  '<p class="text-white/85 text-xs sm:text-sm mt-1' + (sc.subtitle ? '' : ' hidden') + '">' + escapeHtmlCustom(sc.subtitle || '') + '</p>' +
+                  (sc.subtitle ? '<p class="text-white/85 text-xs sm:text-sm mt-1">' + escapeHtmlCustom(sc.subtitle) + '</p>' : '') +
                 '</div>' +
                 '<div class="flex flex-wrap items-center gap-2">' +
                   '<button type="button" data-add-stage-custom-script="' + safeScId + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 backdrop-blur-sm text-white text-xs font-bold transition"><svg class="w-3.5 h-3.5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg><span>Новый этап</span></button>' +
@@ -13408,47 +13414,31 @@
 
         });
 
-        // 2. Заголовки H2, бейджи и подзаголовки на баннерах скриптов (встроенных + custom_*)
+        // 2. Заголовки H2 на баннерах встроенных скриптов + кнопка "✏️ Переименовать"
         Array.from(document.querySelectorAll('section[data-script-section]')).map(s => s.getAttribute('data-script-section')).filter(id => id && !['tracker', 'plan', 'schedule'].includes(id)).forEach(secId => {
           const sec = document.querySelector('section[data-script-section="' + secId + '"]');
           if (!sec) return;
-          const isCustomSec = sec.getAttribute('data-custom-script') === 'true' || secId.startsWith('custom_');
           const h2 = sec.querySelector('h2');
           if (h2) {
             if (!h2.getAttribute('data-default-h2')) h2.setAttribute('data-default-h2', h2.textContent);
             const ov = customTabTitles[secId];
-            if (ov && ov.title) {
-              if (isCustomSec) {
-                const scObj = Array.isArray(customScripts) ? customScripts.find(x => x.id === secId) : null;
-                const iconPrefix = ov.icon || (scObj && scObj.icon) || '📘';
-                h2.textContent = iconPrefix + ' ' + ov.title;
-              } else {
-                h2.textContent = ov.title;
-              }
-            } else {
-              h2.textContent = h2.getAttribute('data-default-h2');
-            }
+            h2.textContent = (ov && ov.title) ? ov.title : h2.getAttribute('data-default-h2');
 
             const bannerBox = h2.parentElement;
             if (bannerBox) {
               const badgeEl = bannerBox.querySelector('span.rounded-full');
               const subEl = bannerBox.querySelector('p');
               if (badgeEl) {
-                if (!badgeEl.hasAttribute('data-default-badge')) badgeEl.setAttribute('data-default-badge', badgeEl.textContent);
-                const nextBadge = (ov && typeof ov.badge === 'string') ? ov.badge : badgeEl.getAttribute('data-default-badge');
-                badgeEl.textContent = nextBadge;
-                badgeEl.classList.toggle('hidden', !String(nextBadge || '').trim());
+                if (!badgeEl.getAttribute('data-default-badge')) badgeEl.setAttribute('data-default-badge', badgeEl.textContent);
+                badgeEl.textContent = (ov && ov.badge) ? ov.badge : badgeEl.getAttribute('data-default-badge');
               }
               if (subEl) {
-                if (!subEl.hasAttribute('data-default-sub')) subEl.setAttribute('data-default-sub', subEl.textContent);
-                const nextSub = (ov && typeof ov.subtitle === 'string') ? ov.subtitle : subEl.getAttribute('data-default-sub');
-                subEl.textContent = nextSub;
-                subEl.classList.toggle('hidden', !String(nextSub || '').trim());
+                if (!subEl.getAttribute('data-default-sub')) subEl.setAttribute('data-default-sub', subEl.textContent);
+                subEl.textContent = (ov && ov.subtitle) ? ov.subtitle : subEl.getAttribute('data-default-sub');
               }
             }
 
-            // Для custom_* кнопки уже созданы в renderAllCustomScripts — не дублируем!
-            if (!isCustomSec && bannerBox && !bannerBox.querySelector('.banner-script-actions')) {
+            if (bannerBox && !bannerBox.querySelector('.banner-script-actions')) {
               const actionsWrap = document.createElement('div');
               actionsWrap.className = 'banner-script-actions flex flex-wrap items-center gap-2 mt-2';
 
