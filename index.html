@@ -5527,6 +5527,10 @@
 
           const blocks = sec.querySelectorAll('.searchable-block');
           blocks.forEach((block) => {
+            if (block.getAttribute('data-hidden-stage') === 'true') {
+              block.classList.add('hidden');
+              return;
+            }
             if (!query) {
               block.classList.remove('hidden');
               visibleCount++;
@@ -5579,6 +5583,8 @@
       document.querySelectorAll('.speech-bubble, .objection-card').forEach((el) => {
         el.addEventListener('click', (e) => {
           if (e.target.closest('button, input, select, textarea, summary')) return;
+          const sel = window.getSelection();
+          if (sel && sel.toString().trim().length > 0) return;
           el.classList.add('copied-anim');
           setTimeout(() => el.classList.remove('copied-anim'), 250);
           copyText(el.innerText, 'Текст скопирован в буфер обмена');
@@ -7746,7 +7752,8 @@
         const isCustomObj = el.hasAttribute('data-custom-obj-id');
         const subId = el.getAttribute('data-substage-speech');
         const isSubstageSpeech = Boolean(subId);
-        if (btnResetBlockDefault) btnResetBlockDefault.classList.toggle('hidden', isCustomObj || isSubstageSpeech);
+        const hasDefaultContent = Boolean(el.getAttribute('data-default-content'));
+        if (btnResetBlockDefault) btnResetBlockDefault.classList.toggle('hidden', isCustomObj || isSubstageSpeech || !hasDefaultContent);
 
         if (isCustomObj && Array.isArray(customObjections)) {
           const objItem = customObjections.find((o) => o.id === resolvedId);
@@ -7808,6 +7815,23 @@
             saveSubstages(customSubstages);
             if (typeof setupSubstagesUI === 'function') setupSubstagesUI();
           } else {
+            if (currentEditingId.startsWith('extra_stage_') && currentEditingId.endsWith('-speech') && Array.isArray(extraStages)) {
+              const exId = currentEditingId.slice(0, -'-speech'.length);
+              extraStages = extraStages.map(st => st.id === exId ? { ...st, speech: newText, align: alignVal } : st);
+              saveExtraStages(extraStages);
+            }
+            const customSpeechMatch = currentEditingId.match(/^(custom_[^-]+)-speech-(\d+)$/);
+            if (customSpeechMatch && Array.isArray(customScripts)) {
+              const scId = customSpeechMatch[1];
+              const stIdx = parseInt(customSpeechMatch[2], 10);
+              customScripts = customScripts.map(sc => {
+                if (sc.id !== scId || !Array.isArray(sc.stages) || !sc.stages[stIdx]) return sc;
+                const nextStages = sc.stages.slice();
+                nextStages[stIdx] = { ...nextStages[stIdx], speech: newText, align: alignVal };
+                return { ...sc, stages: nextStages };
+              });
+              saveCustomScripts(customScripts);
+            }
             scriptEdits[currentEditingId] = newText;
             if (alignVal === 'justify') scriptEdits[currentEditingId + '__align'] = 'justify';
             else delete scriptEdits[currentEditingId + '__align'];
@@ -8044,6 +8068,8 @@
         // Click to copy
         card.addEventListener('click', (e) => {
           if (e.target.closest('button, input, select, textarea, summary')) return;
+          const sel = window.getSelection();
+          if (sel && sel.toString().trim().length > 0) return;
           card.classList.add('copied-anim');
           setTimeout(() => card.classList.remove('copied-anim'), 250);
           copyText(card.innerText, 'Текст скопирован в буфер обмена');
@@ -11209,7 +11235,9 @@
 
           // Вспомогательная функция: строит объект смены с точным подгоном под нужное кол-во чистых часов
           function buildAdjustedShift(startStr, targetNetHours, defaultBreak) {
-            const [sh, sm] = (startStr || '09:00').split(':').map(Number);
+            const parts = String(startStr || '09:00').split(':').map(Number);
+            const sh = Number.isFinite(parts[0]) ? parts[0] : 9;
+            const sm = Number.isFinite(parts[1]) ? parts[1] : 0;
             const breakMins = targetNetHours >= 6 ? defaultBreak : 0;
             const totalMins = sh * 60 + sm + Math.round(targetNetHours * 60) + breakMins;
             const eh = Math.floor(totalMins / 60) % 24;
@@ -12158,6 +12186,8 @@
           sec.querySelectorAll('.speech-bubble').forEach((el) => {
             el.addEventListener('click', (e) => {
               if (e.target.closest('button, input, select, textarea, summary')) return;
+              const sel = window.getSelection();
+              if (sel && sel.toString().trim().length > 0) return;
               el.classList.add('copied-anim');
               setTimeout(() => el.classList.remove('copied-anim'), 250);
               copyText(el.innerText, 'Текст скопирован в буфер обмена');
@@ -12343,6 +12373,14 @@
 
           let targetId = editingCustomScriptId;
           if (editingCustomScriptId) {
+            if (typeof scriptEdits === 'object') {
+              Object.keys(scriptEdits).forEach(k => {
+                if (k.startsWith(editingCustomScriptId + '-speech-') || k.startsWith(editingCustomScriptId + '-objcard-')) {
+                  delete scriptEdits[k];
+                }
+              });
+              if (typeof saveScriptEdits === 'function') saveScriptEdits(scriptEdits);
+            }
             customScripts = customScripts.map(x => x.id === editingCustomScriptId ? {
               ...x, title: titleVal, icon: iconVal, subtitle: subVal, color: colorVal, stages
             } : x);
@@ -13310,6 +13348,8 @@
               }
               bubble.addEventListener('click', (e) => {
                 if (e.target.closest('button, input, select, textarea, summary')) return;
+                const sel = window.getSelection();
+                if (sel && sel.toString().trim().length > 0) return;
                 bubble.classList.add('copied-anim');
                 setTimeout(() => bubble.classList.remove('copied-anim'), 250);
                 copyText(bubble.innerText, 'Текст скопирован в буфер обмена');
@@ -14328,7 +14368,7 @@
             const fullTitle = item.fullName + ': Оклад ' + formatRub(item.base) + ' + Премия ' + formatRub(item.bonus) + ' = ' + formatRub(item.total) + ' (клик для редактирования)';
 
             return (
-              '<button type="button" data-salary-key="' + item.key + '" data-salary-name="' + item.fullName + '" class="salary-chart-bar-btn flex flex-col items-center justify-end min-w-0 h-full group cursor-pointer rounded-xl p-1 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition" title="' + fullTitle + '">' +
+              '<button type="button" data-salary-key="' + item.key + '" data-salary-name="' + String(item.fullName).replace(/"/g, '&quot;') + '" class="salary-chart-bar-btn flex flex-col items-center justify-end min-w-0 h-full group cursor-pointer rounded-xl p-1 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition" title="' + String(fullTitle).replace(/"/g, '&quot;') + '">' +
                 '<div class="text-[10px] sm:text-xs font-black text-slate-800 dark:text-slate-100 mb-1.5 text-center truncate max-w-full">' +
                   '<span class="hidden sm:inline">' + formatRub(item.total) + '</span>' +
                   '<span class="sm:hidden">' + totalLabel + '</span>' +
