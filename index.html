@@ -3968,14 +3968,14 @@
 
         <!-- Элегантный блок показателей (3 карточки KPI с чистым современным дизайном) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Card 1: Главный показатель (Записанные предметы) -->
+          <!-- Card 1: Главный показатель (Записано лидов) -->
           <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm font-bold">📚</span>
+                <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm font-bold">👤</span>
                 <div>
                   <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Главный показатель</div>
-                  <h3 class="text-sm font-bold text-slate-900 dark:text-white">Записано предметов</h3>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white">Записано лидов</h3>
                 </div>
               </div>
               <span id="plan-people-percent" class="px-2.5 py-1 rounded-lg text-xs font-black bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50">0%</span>
@@ -3984,11 +3984,11 @@
             <div class="flex items-baseline justify-between pt-1">
               <div class="flex items-baseline gap-1.5">
                 <span id="plan-people-fact" class="text-3xl font-black text-slate-900 dark:text-white">0</span>
-                <span class="text-xs text-slate-400 font-medium">предм. факт</span>
+                <span class="text-xs text-slate-400 font-medium">лидов факт</span>
               </div>
               <div class="flex items-center gap-1 bg-slate-50 dark:bg-slate-800/80 px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
                 <span class="text-slate-400 font-semibold">План:</span>
-                <input id="plan-people-target-input" type="number" min="0" max="9999" value="100" class="w-14 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план по предметам" />
+                <input id="plan-people-target-input" type="number" min="0" max="9999" value="100" class="w-14 bg-transparent font-bold text-slate-900 dark:text-white text-center focus:outline-none" title="Изменить план по лидам" />
               </div>
             </div>
 
@@ -3997,8 +3997,8 @@
                 <div id="plan-overall-bar" class="h-full bg-gradient-to-r from-indigo-500 to-indigo-600 transition-all duration-500 rounded-full" style="width: 0%"></div>
               </div>
               <div id="plan-subjects-secondary-count" class="text-[11px] text-slate-400 flex items-center justify-between">
-                <span>Записано человек: 0</span>
-                <span>План: 0 предм.</span>
+                <span>Предметов: 0</span>
+                <span>План: 0 лидов</span>
               </div>
             </div>
           </div>
@@ -6107,7 +6107,7 @@
               if (typeof savePlanKpiTargets === 'function') {
                 savePlanKpiTargets(planKpiTargets);
               } else {
-                try { localStorage.setItem('tetrika_plan_month_kpi_v1', JSON.stringify(planKpiTargets)); } catch(e){}
+                try { localStorage.setItem('tetrika_plan_month_kpi_targets_v1', JSON.stringify(planKpiTargets)); } catch(e){}
               }
               loadedComponents.push('Цели KPI');
             }
@@ -6116,7 +6116,7 @@
               if (typeof savePlanItems === 'function') {
                 savePlanItems(planItems);
               } else {
-                try { localStorage.setItem('tetrika_plan_month_items_v1', JSON.stringify(planItems)); } catch(e){}
+                try { localStorage.setItem('tetrika_plan_month_items_v2', JSON.stringify(planItems)); } catch(e){}
               }
               loadedComponents.push('План предметов');
             }
@@ -6130,7 +6130,11 @@
               loadedComponents.push('Напоминания');
             }
             if (parsed && isPlainObj(parsed.salariesByMonth)) {
-              try { localStorage.setItem('tetrika_onb_salary_by_month_v1', JSON.stringify(parsed.salariesByMonth)); } catch (e) {}
+              if (typeof setPersistentValue === 'function') {
+                setPersistentValue('tetrika_onb_salary_by_month_v1', parsed.salariesByMonth);
+              } else {
+                try { localStorage.setItem('tetrika_onb_salary_by_month_v1', JSON.stringify(parsed.salariesByMonth)); } catch (e) {}
+              }
               loadedComponents.push('Зарплата');
             }
             if (parsed && isPlainObj(parsed.scriptEdits) && typeof saveScriptEdits === 'function') {
@@ -9406,9 +9410,9 @@
           grid.appendChild(card);
         });
 
-        // 6-я карточка: Прогноз выполнения плана строго по КОЛИЧЕСТВУ ПРЕДМЕТОВ И ОСТАВШИХСЯ СМЕН
-        const currentSubjectsTarget = (planKpiTargets.peopleTarget !== undefined && planKpiTargets.peopleTarget !== null && !isNaN(Number(planKpiTargets.peopleTarget))) ? Number(planKpiTargets.peopleTarget) : 100;
-        const currentSubjectsFact = targetRecs.reduce((sum, r) => sum + (Number(r.qty) || 1), 0);
+        // 6-я карточка: Прогноз выполнения плана строго по КОЛИЧЕСТВУ ЛИДОВ И ОСТАВШИХСЯ СМЕН
+        const currentLeadsTarget = (planKpiTargets.peopleTarget !== undefined && planKpiTargets.peopleTarget !== null && !isNaN(Number(planKpiTargets.peopleTarget))) ? Number(planKpiTargets.peopleTarget) : 100;
+        const currentLeadsFact = currentPeopleTotal;
 
         function parseLocalYMD(ymd) {
           const parts = (ymd || '').split('-').map(Number);
@@ -9456,24 +9460,24 @@
           cursorDate.setDate(cursorDate.getDate() + 1);
         }
 
-        // Расчёт темпа и прогноза строго по предметам и сменам:
-        const effectiveShiftsPassed = shiftsPassed > 0 ? shiftsPassed : (currentSubjectsFact > 0 ? 1 : 0);
-        const currentRatePerShift = effectiveShiftsPassed > 0 ? (currentSubjectsFact / effectiveShiftsPassed) : 0;
+        // Расчёт темпа и прогноза строго по лидам и сменам:
+        const effectiveShiftsPassed = shiftsPassed > 0 ? shiftsPassed : (currentLeadsFact > 0 ? 1 : 0);
+        const currentRatePerShift = effectiveShiftsPassed > 0 ? (currentLeadsFact / effectiveShiftsPassed) : 0;
 
-        let forecastSubjects = currentSubjectsFact;
+        let forecastLeads = currentLeadsFact;
         if (totalShifts > 0) {
-          forecastSubjects = shiftsPassed > 0
-            ? Math.round(currentSubjectsFact + currentRatePerShift * shiftsRemaining)
-            : currentSubjectsFact;
+          forecastLeads = shiftsPassed > 0
+            ? Math.round(currentLeadsFact + currentRatePerShift * shiftsRemaining)
+            : currentLeadsFact;
         }
-        const forecastPercent = currentSubjectsTarget > 0 ? Math.round((forecastSubjects / currentSubjectsTarget) * 100) : 0;
+        const forecastPercent = currentLeadsTarget > 0 ? Math.round((forecastLeads / currentLeadsTarget) * 100) : 0;
 
-        // Идеальный график по сменам (сколько предметов должно быть к текущему моменту):
-        const expectedToDate = totalShifts > 0 ? Math.round((currentSubjectsTarget / totalShifts) * shiftsPassed) : 0;
-        const gap = currentSubjectsFact - expectedToDate; // >0 опережение, <0 отставание
+        // Идеальный график по сменам (сколько лидов должно быть к текущему моменту):
+        const expectedToDate = totalShifts > 0 ? Math.round((currentLeadsTarget / totalShifts) * shiftsPassed) : 0;
+        const gap = currentLeadsFact - expectedToDate; // >0 опережение, <0 отставание
 
-        // Сколько нужно делать предметов в смену на оставшиеся смены:
-        const remainingToTarget = Math.max(0, currentSubjectsTarget - currentSubjectsFact);
+        // Сколько нужно делать лидов в смену на оставшиеся смены:
+        const remainingToTarget = Math.max(0, currentLeadsTarget - currentLeadsFact);
         const neededRatePerShift = shiftsRemaining > 0
           ? (remainingToTarget / shiftsRemaining).toFixed(1)
           : (remainingToTarget > 0 ? remainingToTarget.toFixed(1) : '0.0');
@@ -9493,17 +9497,17 @@
           '<div class="grid grid-cols-2 gap-2 text-xs pt-1">' +
             '<div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80">' +
               '<div class="text-[10px] text-slate-400 font-semibold">Нужно делать в смену:</div>' +
-              '<div class="text-base font-black text-indigo-600 dark:text-indigo-400 mt-0.5">' + neededRatePerShift + ' <span class="text-[10px] font-normal text-slate-500">предм./смену</span></div>' +
+              '<div class="text-base font-black text-indigo-600 dark:text-indigo-400 mt-0.5">' + neededRatePerShift + ' <span class="text-[10px] font-normal text-slate-500">лид./смену</span></div>' +
             '</div>' +
 
             '<div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80">' +
               '<div class="text-[10px] text-slate-400 font-semibold">' + (gap >= 0 ? 'Опережение графика:' : 'Отставание от плана:') + '</div>' +
-              '<div class="text-base font-black ' + (gap >= 0 ? 'text-emerald-600' : 'text-rose-600') + ' mt-0.5">' + (gap >= 0 ? '+' + gap : gap) + ' <span class="text-[10px] font-normal text-slate-500">предм.</span></div>' +
+              '<div class="text-base font-black ' + (gap >= 0 ? 'text-emerald-600' : 'text-rose-600') + ' mt-0.5">' + (gap >= 0 ? '+' + gap : gap) + ' <span class="text-[10px] font-normal text-slate-500">лид.</span></div>' +
             '</div>' +
           '</div>' +
 
           '<div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-2">' +
-            '<span>Прогноз: <strong class="text-slate-800 dark:text-slate-200">' + forecastSubjects + '</strong> из ' + currentSubjectsTarget + ' предм.</span>' +
+            '<span>Прогноз: <strong class="text-slate-800 dark:text-slate-200">' + forecastLeads + '</strong> из ' + currentLeadsTarget + ' лидов</span>' +
             (totalShifts > 0
               ? '<span>Осталось смен: <strong class="text-slate-800 dark:text-slate-200">' + shiftsRemaining + '</strong> <span class="text-[10px] text-slate-400">(из ' + totalShifts + ')</span></span>'
               : '<span class="text-amber-600 font-semibold">Укажите смены в Графике</span>') +
@@ -9566,7 +9570,7 @@
         const avgTarget = (planKpiTargets.avgTarget !== undefined && planKpiTargets.avgTarget !== null && !isNaN(Number(planKpiTargets.avgTarget))) ? Number(planKpiTargets.avgTarget) : 2.2;
         const mvuTarget = (planKpiTargets.mvuTarget !== undefined && planKpiTargets.mvuTarget !== null && !isNaN(Number(planKpiTargets.mvuTarget))) ? Number(planKpiTargets.mvuTarget) : 65;
 
-        const peoplePercent = peopleTarget > 0 ? Math.round((totalSubjectsCount / peopleTarget) * 100) : 0;
+        const peoplePercent = peopleTarget > 0 ? Math.round((peopleCount / peopleTarget) * 100) : 0;
         const avgFact = nonLektaPeopleCount > 0 ? (nonLektaSubjectsCount / nonLektaPeopleCount).toFixed(2) : '0.0';
         // МВУ % рассчитывается строго среди записей БЕЗ пометки РЕФ!
         const mvuFactPct = baseNonRefPeopleCount > 0 ? Math.round((mvuCount / baseNonRefPeopleCount) * 100) : 0;
@@ -9585,7 +9589,7 @@
         const mvuStatusEl = document.getElementById('plan-mvu-status');
         const subSecondaryCountEl = document.getElementById('plan-subjects-secondary-count');
 
-        if (peopleFactEl) peopleFactEl.textContent = totalSubjectsCount;
+        if (peopleFactEl) peopleFactEl.textContent = peopleCount;
         if (peoplePercentEl) peoplePercentEl.textContent = peoplePercent + '%';
         if (peopleTargetInput) peopleTargetInput.value = peopleTarget;
         if (overallBarEl) overallBarEl.style.width = Math.min(100, peoplePercent) + '%';
@@ -9605,7 +9609,7 @@
           mvuStatusEl.textContent = mvuCount + ' из ' + baseNonRefPeopleCount + ' клиентов (без взр/дош/ТО) (' + mvuFactPct + '%)';
         }
         if (subSecondaryCountEl) {
-          subSecondaryCountEl.innerHTML = '<span>Записано человек: <strong>' + peopleCount + '</strong></span><span>План: <strong>' + peopleTarget + '</strong> предм.</span>';
+          subSecondaryCountEl.innerHTML = '<span>Предметов: <strong>' + totalSubjectsCount + '</strong></span><span>План: <strong>' + peopleTarget + '</strong> лидов</span>';
         }
         if (typeof window.renderSalary6MonthsChart === 'function') {
           window.renderSalary6MonthsChart();
@@ -9617,33 +9621,47 @@
       const planDateTo = document.getElementById('plan-date-to');
       const btnPlanAllTime = document.getElementById('btn-plan-all-time');
 
-      function savePlanPeriod() {
-        try {
-          localStorage.setItem(STORAGE_PLAN_PERIOD_KEY, JSON.stringify({
-            from: planDateFrom ? planDateFrom.value : '',
-            to: planDateTo ? planDateTo.value : ''
-          }));
-        } catch (e) {}
-      }
-
-      function loadPlanPeriod() {
-        try {
-          const raw = localStorage.getItem(STORAGE_PLAN_PERIOD_KEY);
-          if (raw) {
-            const p = JSON.parse(raw);
-            if (planDateFrom && p.from !== undefined) planDateFrom.value = p.from;
-            if (planDateTo && p.to !== undefined) planDateTo.value = p.to;
-            return;
-          }
-        } catch (e) {}
-        // По умолчанию: с 1-го по последний день текущего реального месяца
+      function getCurrentMonthBounds() {
         const now = new Date();
         const y = now.getFullYear();
         const m = now.getMonth();
         const lastDay = new Date(y, m + 1, 0).getDate();
         const ym = y + '-' + String(m + 1).padStart(2, '0');
-        if (planDateFrom) planDateFrom.value = ym + '-01';
-        if (planDateTo) planDateTo.value = ym + '-' + String(lastDay).padStart(2, '0');
+        return {
+          ym: ym,
+          from: ym + '-01',
+          to: ym + '-' + String(lastDay).padStart(2, '0')
+        };
+      }
+
+      function savePlanPeriod() {
+        try {
+          const bounds = getCurrentMonthBounds();
+          localStorage.setItem(STORAGE_PLAN_PERIOD_KEY, JSON.stringify({
+            from: planDateFrom ? planDateFrom.value : '',
+            to: planDateTo ? planDateTo.value : '',
+            monthKey: bounds.ym
+          }));
+        } catch (e) {}
+      }
+
+      function loadPlanPeriod() {
+        const bounds = getCurrentMonthBounds();
+        try {
+          const raw = localStorage.getItem(STORAGE_PLAN_PERIOD_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.monthKey === bounds.ym) {
+              if (planDateFrom && p.from !== undefined) planDateFrom.value = p.from;
+              if (planDateTo && p.to !== undefined) planDateTo.value = p.to;
+              return;
+            }
+          }
+        } catch (e) {}
+        // С 1-го по последний день текущего месяца (автосброс в начале каждого месяца)
+        if (planDateFrom) planDateFrom.value = bounds.from;
+        if (planDateTo) planDateTo.value = bounds.to;
+        savePlanPeriod();
       }
       loadPlanPeriod();
 
@@ -10738,15 +10756,28 @@
             }
             if (typeof window.renderSalary6MonthsChart === 'function') window.renderSalary6MonthsChart();
 
-            // 3. План на месяц, период и KPI
+            // 3. План на месяц, период и KPI (с проверкой актуального месяца)
             try {
+              const nowRef = new Date();
+              const refY = nowRef.getFullYear();
+              const refM = nowRef.getMonth();
+              const refLastDay = new Date(refY, refM + 1, 0).getDate();
+              const refYm = refY + '-' + String(refM + 1).padStart(2, '0');
+              const pf = document.getElementById('plan-date-from');
+              const pt = document.getElementById('plan-date-to');
               const pRaw = localStorage.getItem('tetrika_plan_month_period_v1');
+              let appliedSavedPeriod = false;
               if (pRaw) {
                 const pObj = JSON.parse(pRaw);
-                const pf = document.getElementById('plan-date-from');
-                const pt = document.getElementById('plan-date-to');
-                if (pf && typeof pObj.from === 'string') pf.value = pObj.from;
-                if (pt && typeof pObj.to === 'string') pt.value = pObj.to;
+                if (pObj && pObj.monthKey === refYm) {
+                  if (pf && typeof pObj.from === 'string') pf.value = pObj.from;
+                  if (pt && typeof pObj.to === 'string') pt.value = pObj.to;
+                  appliedSavedPeriod = true;
+                }
+              }
+              if (!appliedSavedPeriod) {
+                if (pf) pf.value = refYm + '-01';
+                if (pt) pt.value = refYm + '-' + String(refLastDay).padStart(2, '0');
               }
             } catch (e) {}
             if (typeof loadPlanItems === 'function') planItems = loadPlanItems();
@@ -14467,9 +14498,13 @@
           window.renderSalary6MonthsChart();
           if (typeof window.forcePushToCloud === 'function') window.forcePushToCloud();
           if (saveBtn) {
-            const origHtml = saveBtn.innerHTML;
+            if (!saveBtn.dataset.origHtml) saveBtn.dataset.origHtml = saveBtn.innerHTML;
+            if (saveBtn._savedTimer) clearTimeout(saveBtn._savedTimer);
             saveBtn.innerHTML = '<span>✓</span><span>Сохранено</span>';
-            setTimeout(() => { saveBtn.innerHTML = origHtml; }, 1400);
+            saveBtn._savedTimer = setTimeout(() => {
+              saveBtn.innerHTML = saveBtn.dataset.origHtml;
+              saveBtn._savedTimer = null;
+            }, 1400);
           }
           if (typeof window.showToast === 'function') {
             window.showToast('Зарплата за ' + (monthBadge ? monthBadge.textContent : key) + ' сохранена: ' + formatRub(base + bonus));
