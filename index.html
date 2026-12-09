@@ -5260,9 +5260,17 @@
         if (varInputs[key].el) {
           varInputs[key].el.addEventListener('input', () => {
             if (key === 'agent') {
+              const agentVal = varInputs[key].el.value.trim();
               try {
-                localStorage.setItem(AGENT_NAME_STORAGE_KEY, varInputs[key].el.value.trim());
+                localStorage.setItem(AGENT_NAME_STORAGE_KEY, agentVal);
               } catch (e) {}
+              if (typeof openAppIDB === 'function') {
+                openAppIDB().then((db) => {
+                  if (!db) return;
+                  const tx = db.transaction(IDB_STORE, 'readwrite');
+                  tx.objectStore(IDB_STORE).put(agentVal, AGENT_NAME_STORAGE_KEY);
+                }).catch(() => {});
+              }
             }
             updateDynamicVars();
             updateCallDrawerSummary();
@@ -5841,7 +5849,12 @@
             }
           });
 
-          const [idbRecords, idbCallbacks, idbShifts, idbPlanItems, idbPlanKpi, idbNormMap, idbCustomScripts, idbTabsOrder, idbSubstages, idbTabTitles, idbHiddenScripts, idbExtraStages, idbSalaryMap, idbScriptEdits, idbCustomObj] = await Promise.all([
+          const [
+            idbRecords, idbCallbacks, idbShifts, idbPlanItems, idbPlanKpi, idbNormMap,
+            idbCustomScripts, idbTabsOrder, idbSubstages, idbTabTitles, idbHiddenScripts, idbExtraStages,
+            idbSalaryMap, idbScriptEdits, idbCustomObj,
+            idbStageOrder, idbHiddenStages, idbStageMeta, idbAgentName, idbReminders, idbPlanPeriod
+          ] = await Promise.all([
             getReq(STORAGE_RECORDS_KEY),
             getReq(STORAGE_CALLBACKS_KEY),
             getReq(STORAGE_SCHEDULE_KEY),
@@ -5856,7 +5869,13 @@
             getReq('tetrika_onb_extra_stages_v1'),
             getReq('tetrika_onb_salary_by_month_v1'),
             getReq('tetrika_script_custom_edits_v1'),
-            getReq('tetrika_custom_objections_v1')
+            getReq('tetrika_custom_objections_v1'),
+            getReq('tetrika_onb_stage_order_v1'),
+            getReq('tetrika_onb_hidden_stages_v1'),
+            getReq('tetrika_onb_stage_meta_v1'),
+            getReq('tetrika_onb_agent_name_v1'),
+            getReq('onb_reminders_v1'),
+            getReq('tetrika_plan_month_period_v1')
           ]);
 
           let needRenderTracker = false;
@@ -5951,9 +5970,46 @@
             safeSetLsRaw('tetrika_custom_objections_v1', customObjections);
             needRefreshScripts = true;
           }
+          if (!safeGetLsRaw('tetrika_onb_stage_order_v1') && idbStageOrder && typeof idbStageOrder === 'object' && !Array.isArray(idbStageOrder)) {
+            stageOrderMap = idbStageOrder;
+            safeSetLsRaw('tetrika_onb_stage_order_v1', stageOrderMap);
+            needRefreshScripts = true;
+          }
+          if (!safeGetLsRaw('tetrika_onb_hidden_stages_v1') && Array.isArray(idbHiddenStages)) {
+            hiddenStages = idbHiddenStages;
+            safeSetLsRaw('tetrika_onb_hidden_stages_v1', hiddenStages);
+            needRefreshScripts = true;
+          }
+          if (!safeGetLsRaw('tetrika_onb_stage_meta_v1') && idbStageMeta && typeof idbStageMeta === 'object' && !Array.isArray(idbStageMeta)) {
+            stageMetaOverrides = idbStageMeta;
+            safeSetLsRaw('tetrika_onb_stage_meta_v1', stageMetaOverrides);
+            needRefreshScripts = true;
+          }
+          if (!safeGetLsRaw('tetrika_onb_agent_name_v1') && typeof idbAgentName === 'string' && idbAgentName !== '') {
+            try { localStorage.setItem('tetrika_onb_agent_name_v1', idbAgentName); } catch (e) {}
+            if (typeof varInputs !== 'undefined' && varInputs.agent && varInputs.agent.el) {
+              varInputs.agent.el.value = idbAgentName;
+            }
+            if (typeof updateDynamicVars === 'function') updateDynamicVars(false);
+          }
+          if (!safeGetLsRaw('onb_reminders_v1') && Array.isArray(idbReminders)) {
+            safeSetLsRaw('onb_reminders_v1', idbReminders);
+            if (typeof renderRemindersList === 'function') renderRemindersList();
+          }
+          if (!safeGetLsRaw('tetrika_plan_month_period_v1') && idbPlanPeriod && typeof idbPlanPeriod === 'object' && !Array.isArray(idbPlanPeriod)) {
+            safeSetLsRaw('tetrika_plan_month_period_v1', idbPlanPeriod);
+            const curBounds = (typeof getCurrentMonthBounds === 'function') ? getCurrentMonthBounds() : null;
+            if (!curBounds || idbPlanPeriod.monthKey === curBounds.ym) {
+              const pf = document.getElementById('plan-date-from');
+              const pt = document.getElementById('plan-date-to');
+              if (pf && typeof idbPlanPeriod.from === 'string') pf.value = idbPlanPeriod.from;
+              if (pt && typeof idbPlanPeriod.to === 'string') pt.value = idbPlanPeriod.to;
+              needRenderPlan = true;
+            }
+          }
 
           if (needRefreshScripts) {
-            if (typeof setupInlineScriptEditing === 'function') setupInlineScriptEditing();
+            if (typeof stampCanonicalBuiltInIds === 'function') stampCanonicalBuiltInIds();
             if (typeof renderAllCustomScripts === 'function') renderAllCustomScripts();
             if (typeof applyHiddenScripts === 'function') applyHiddenScripts();
             if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
@@ -5962,6 +6018,8 @@
             if (typeof applyCustomTabTitles === 'function') applyCustomTabTitles();
             if (typeof applySavedTabsOrder === 'function') applySavedTabsOrder();
             if (typeof setupCustomObjectionsUI === 'function') setupCustomObjectionsUI();
+            if (typeof setupInlineScriptEditing === 'function') setupInlineScriptEditing();
+            if (typeof restoreOpenDetailsState === 'function') restoreOpenDetailsState();
             if (typeof setActiveTab === 'function') setActiveTab(currentTab || 'shp');
           }
 
@@ -7824,7 +7882,7 @@
               extraStages = extraStages.map(st => st.id === exId ? { ...st, speech: newText, align: alignVal } : st);
               saveExtraStages(extraStages);
             }
-            const customSpeechMatch = currentEditingId.match(/^(custom_[^-]+)-speech-(\d+)$/);
+            const customSpeechMatch = currentEditingId.match(/^(custom_.+)-speech-(\d+)$/);
             if (customSpeechMatch && Array.isArray(customScripts)) {
               const scId = customSpeechMatch[1];
               const stIdx = parseInt(customSpeechMatch[2], 10);
@@ -7854,6 +7912,14 @@
           if (defaultText) {
             delete scriptEdits[currentEditingId];
             delete scriptEdits[currentEditingId + '__align'];
+            const parentArt = currentEditingEl.closest('article[id]');
+            if (parentArt && parentArt.id) {
+              const legacyKey = 'stage-speech-' + parentArt.id;
+              if (legacyKey !== currentEditingId) {
+                delete scriptEdits[legacyKey];
+                delete scriptEdits[legacyKey + '__align'];
+              }
+            }
             saveScriptEdits(scriptEdits);
             currentEditingEl.removeAttribute('data-text-align');
             currentEditingEl.classList.remove('text-justify');
@@ -7902,16 +7968,62 @@
         el.appendChild(btn);
       }
 
+      let hasStampedCanonicalBuiltInIds = false;
+      function stampCanonicalBuiltInIds() {
+        if (hasStampedCanonicalBuiltInIds) return;
+        const builtInSecIds = ['section-shp', 'section-it', 'section-lectarium'];
+        let blockSeq = 1;
+        let objGridSeq = 1;
+        builtInSecIds.forEach((secDomId) => {
+          const secEl = document.getElementById(secDomId);
+          if (!secEl) return;
+          const targets = Array.from(secEl.querySelectorAll(
+            '.speech-bubble:not([data-custom-block-id]):not([data-substage-speech]), .objection-card:not([data-custom-obj-id])'
+          )).filter(el => !el.closest('.substage-item, .extra-stages-wrapper'));
+          targets.forEach((el) => {
+            const existing = el.getAttribute('data-canonical-edit-id') || el.getAttribute('data-edit-id');
+            const canonicalId = existing || ('script-block-' + (blockSeq++));
+            if (!existing) {
+              // blockSeq already incremented above
+            } else {
+              blockSeq++;
+            }
+            el.setAttribute('data-canonical-edit-id', canonicalId);
+            el.setAttribute('data-edit-id', canonicalId);
+          });
+
+          const grids = Array.from(secEl.querySelectorAll('details > div.grid'))
+            .filter(g => !g.closest('.substage-item, .extra-stages-wrapper'));
+          grids.forEach((grid) => {
+            const existingGridId = grid.getAttribute('data-builtin-obj-grid-id');
+            const canonicalGridId = existingGridId || ('obj-grid-' + objGridSeq);
+            objGridSeq++;
+            grid.setAttribute('data-builtin-obj-grid-id', canonicalGridId);
+            grid.id = canonicalGridId;
+          });
+        });
+        hasStampedCanonicalBuiltInIds = true;
+      }
+      stampCanonicalBuiltInIds();
+
       // Initialize all editable script blocks & objection cards (встроенные + пользовательские)
       function setupInlineScriptEditing() {
-        const builtInTargets = Array.from(document.querySelectorAll(
-          '#section-shp .speech-bubble:not([data-custom-block-id]):not([data-substage-speech]), #section-shp .objection-card:not([data-custom-obj-id]), ' +
-          '#section-it .speech-bubble:not([data-custom-block-id]):not([data-substage-speech]), #section-it .objection-card:not([data-custom-obj-id]), ' +
-          '#section-lectarium .speech-bubble:not([data-custom-block-id]):not([data-substage-speech]), #section-lectarium .objection-card:not([data-custom-obj-id])'
-        )).filter(el => !el.closest('.substage-item, .extra-stages-wrapper'));
+        stampCanonicalBuiltInIds();
+        const builtInTargets = [];
+        ['section-shp', 'section-it', 'section-lectarium'].forEach((secDomId) => {
+          const secEl = document.getElementById(secDomId);
+          if (!secEl) return;
+          Array.from(secEl.querySelectorAll(
+            '.speech-bubble:not([data-custom-block-id]):not([data-substage-speech]), .objection-card:not([data-custom-obj-id])'
+          )).forEach((el) => {
+            if (!el.closest('.substage-item, .extra-stages-wrapper')) {
+              builtInTargets.push(el);
+            }
+          });
+        });
 
         builtInTargets.forEach((el, index) => {
-          const id = el.getAttribute('data-edit-id') || ('script-block-' + (index + 1));
+          const id = el.getAttribute('data-canonical-edit-id') || el.getAttribute('data-edit-id') || ('script-block-' + (index + 1));
           if (!el.getAttribute('data-default-content')) {
             el.setAttribute('data-default-content', el.innerHTML);
           }
@@ -7922,16 +8034,16 @@
           }
         });
 
-        const customTargets = document.querySelectorAll('section[data-custom-script="true"] .speech-bubble:not([data-substage-speech]), section[data-custom-script="true"] .objection-card:not([data-custom-obj-id]), .extra-stages-wrapper .speech-bubble:not([data-substage-speech]), .extra-stages-wrapper .objection-card:not([data-custom-obj-id])');
+        const customTargets = document.querySelectorAll('section[data-custom-script="true"] .speech-bubble:not([data-substage-speech]), section[data-custom-script="true"] .objection-card:not([data-custom-obj-id]), .extra-stages-wrapper .speech-bubble:not([data-substage-speech]), .extra-stages-wrapper .objection-card:not([data-custom-obj-id]), .speech-bubble[data-custom-block-id^="stage-speech-"]');
         customTargets.forEach((el) => {
-          const id = el.getAttribute('data-custom-block-id') || el.id;
+          const id = el.getAttribute('data-custom-block-id') || el.getAttribute('data-edit-id') || el.id;
           if (!id) return;
-          if (!el.getAttribute('data-default-content')) {
+          if (!el.hasAttribute('data-default-content')) {
             el.setAttribute('data-default-content', el.innerHTML);
           }
           if (scriptEdits[id] !== undefined) {
             applySavedTextToElement(el, scriptEdits[id], scriptEdits[id + '__align']);
-          } else if (!el.querySelector('.edit-trigger-btn')) {
+          } else if (!el.querySelector(':scope > .edit-trigger-btn')) {
             attachEditButton(el, id);
           }
         });
@@ -8093,12 +8205,20 @@
       }
 
       function setupCustomObjectionsUI() {
-        const builtInContainers = document.querySelectorAll(
-          '#section-shp details > div.grid, #section-it details > div.grid, #section-lectarium details > div.grid'
-        );
+        if (typeof stampCanonicalBuiltInIds === 'function') stampCanonicalBuiltInIds();
+        const builtInContainers = [];
+        ['section-shp', 'section-it', 'section-lectarium'].forEach((secDomId) => {
+          const secEl = document.getElementById(secDomId);
+          if (!secEl) return;
+          Array.from(secEl.querySelectorAll('details > div.grid')).forEach((grid) => {
+            if (!grid.closest('.substage-item, .extra-stages-wrapper')) {
+              builtInContainers.push(grid);
+            }
+          });
+        });
 
         builtInContainers.forEach((grid, idx) => {
-          const containerId = 'obj-grid-' + (idx + 1);
+          const containerId = grid.getAttribute('data-builtin-obj-grid-id') || grid.id || ('obj-grid-' + (idx + 1));
           grid.id = containerId;
           if (!grid.querySelector('.btn-add-objection-wrapper')) {
             const addRow = document.createElement('div');
@@ -8242,8 +8362,10 @@
 
       function saveReminders(list) {
         try {
-          localStorage.setItem(REMINDERS_KEY, JSON.stringify(list));
-        } catch (e) {}
+          setPersistentValue(REMINDERS_KEY, Array.isArray(list) ? list : []);
+        } catch (e) {
+          try { localStorage.setItem(REMINDERS_KEY, JSON.stringify(Array.isArray(list) ? list : [])); } catch (err) {}
+        }
       }
 
       // Мягкий бархатистый звук напоминания (чистый sine с плавной атакой, тише и мягче: F4 -> A4)
@@ -9637,11 +9759,16 @@
       function savePlanPeriod() {
         try {
           const bounds = getCurrentMonthBounds();
-          localStorage.setItem(STORAGE_PLAN_PERIOD_KEY, JSON.stringify({
+          const payload = {
             from: planDateFrom ? planDateFrom.value : '',
             to: planDateTo ? planDateTo.value : '',
             monthKey: bounds.ym
-          }));
+          };
+          if (typeof setPersistentValue === 'function') {
+            setPersistentValue(STORAGE_PLAN_PERIOD_KEY, payload);
+          } else {
+            localStorage.setItem(STORAGE_PLAN_PERIOD_KEY, JSON.stringify(payload));
+          }
         } catch (e) {}
       }
 
@@ -9842,7 +9969,7 @@
           const raw = localStorage.getItem(STORAGE_NORM_BY_MONTH_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') return parsed;
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
           }
         } catch (e) {}
         return {};
@@ -10643,16 +10770,15 @@
                 if (typeof cloudObj[k] === 'string' && isAppDataKey(k)) {
                   if (safeGetLS(k) !== cloudObj[k]) {
                     safeOrigSet(k, cloudObj[k]);
-                    try {
-                      const parsedVal = JSON.parse(cloudObj[k]);
-                      if (typeof openAppIDB === 'function') {
-                        openAppIDB().then((db) => {
-                          if (!db) return;
-                          const tx = db.transaction(IDB_STORE, 'readwrite');
-                          tx.objectStore(IDB_STORE).put(parsedVal, k);
-                        }).catch(() => {});
-                      }
-                    } catch (e) {}
+                    let parsedVal = cloudObj[k];
+                    try { parsedVal = JSON.parse(cloudObj[k]); } catch (e) {}
+                    if (typeof openAppIDB === 'function') {
+                      openAppIDB().then((db) => {
+                        if (!db) return;
+                        const tx = db.transaction(IDB_STORE, 'readwrite');
+                        tx.objectStore(IDB_STORE).put(parsedVal, k);
+                      }).catch(() => {});
+                    }
                     changed = true;
                   }
                 }
@@ -10799,13 +10925,14 @@
             if (typeof loadHiddenScripts === 'function') hiddenBuiltInScripts = loadHiddenScripts();
             if (typeof loadTabTitles === 'function') customTabTitles = loadTabTitles();
 
-            if (typeof setupInlineScriptEditing === 'function') setupInlineScriptEditing();
+            if (typeof stampCanonicalBuiltInIds === 'function') stampCanonicalBuiltInIds();
             if (typeof renderAllCustomScripts === 'function') renderAllCustomScripts();
+            if (typeof applyHiddenScripts === 'function') applyHiddenScripts();
             if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
             if (typeof setupSubstagesUI === 'function') setupSubstagesUI();
             if (typeof setupStructureEditorUI === 'function') setupStructureEditorUI();
             if (typeof setupCustomObjectionsUI === 'function') setupCustomObjectionsUI();
-            if (typeof applyHiddenScripts === 'function') applyHiddenScripts();
+            if (typeof setupInlineScriptEditing === 'function') setupInlineScriptEditing();
             if (typeof applyCustomTabTitles === 'function') applyCustomTabTitles();
             if (typeof applySavedTabsOrder === 'function') applySavedTabsOrder();
             if (typeof restoreOpenDetailsState === 'function') restoreOpenDetailsState();
@@ -10830,6 +10957,8 @@
                     el.classList.remove('text-justify');
                     el.innerHTML = defHtml;
                     if (typeof attachEditButton === 'function') attachEditButton(el, eid);
+                  } else if (eid.startsWith('stage-speech-') && el.hasAttribute('data-custom-block-id')) {
+                    el.remove();
                   }
                 }
               });
@@ -10837,7 +10966,16 @@
             if (typeof updateDynamicVars === 'function') updateDynamicVars(true);
             if (typeof updateProgress === 'function') updateProgress();
             if (typeof updateCallDrawerSummary === 'function') updateCallDrawerSummary();
-            if (typeof setActiveTab === 'function' && typeof currentTab !== 'undefined') setActiveTab(currentTab);
+            if (typeof setActiveTab === 'function' && typeof currentTab !== 'undefined') {
+              let targetTab = currentTab;
+              const targetSec = document.querySelector('section[data-script-section="' + targetTab + '"]');
+              const targetBtn = document.querySelector('.tab-btn[data-tab="' + targetTab + '"]');
+              if (!targetSec || targetSec.getAttribute('data-deleted-script') === 'true' || !targetBtn || targetBtn.style.display === 'none') {
+                const firstVisibleBtn = Array.from(document.querySelectorAll('.tab-btn[data-tab]')).find(b => b.style.display !== 'none');
+                targetTab = firstVisibleBtn ? (firstVisibleBtn.getAttribute('data-tab') || 'shp') : 'shp';
+              }
+              setActiveTab(targetTab);
+            }
           } catch (e) {
             console.warn('refreshAppStateFromLocalStorage error:', e);
           } finally {
@@ -11985,7 +12123,7 @@
           const raw = localStorage.getItem(STORAGE_CUSTOM_SCRIPTS_KEY);
           if (raw) {
             const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) return arr;
+            if (Array.isArray(arr)) return arr.filter(x => x && typeof x === 'object' && x.id);
           }
         } catch (e) {}
         return [];
@@ -12451,7 +12589,7 @@
           const raw = localStorage.getItem(STORAGE_EXTRA_STAGES_KEY);
           if (raw) {
             const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) return arr;
+            if (Array.isArray(arr)) return arr.filter(x => x && typeof x === 'object' && x.id);
           }
         } catch (e) {}
         return [];
@@ -12481,7 +12619,7 @@
       function openExtraStageModal(scriptId, scriptTitle) {
         if (!extraStageModal) return;
         targetExtraStageScriptId = scriptId;
-        const sec = document.querySelector('section[data-script-section="' + scriptId + '"]');
+        const sec = document.querySelector('section[data-script-section="' + qaEscapeAttrSelector(scriptId) + '"]');
         const existingCount = sec ? sec.querySelectorAll('article[data-stage-title]').length : 0;
         if (extraStageScriptLabel) extraStageScriptLabel.textContent = scriptTitle || 'Скрипт';
         if (extraStageBadgeInp) extraStageBadgeInp.value = 'Этап ' + (existingCount + 1);
@@ -12553,7 +12691,7 @@
           const raw = localStorage.getItem(STORAGE_HIDDEN_STAGES_KEY);
           if (raw) {
             const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) return arr;
+            if (Array.isArray(arr)) return arr.filter(x => typeof x === 'string' && x);
           }
         } catch (e) {}
         return [];
@@ -12647,7 +12785,7 @@
             saveStageMetaOverrides(stageMetaOverrides);
             let bubbleEl = Array.from(art.querySelectorAll('.speech-bubble')).find(b => !b.closest('.substage-item'));
             if (newSpeech) {
-              let blockId = bubbleEl ? bubbleEl.getAttribute('data-edit-id') : '';
+              let blockId = bubbleEl ? (bubbleEl.getAttribute('data-canonical-edit-id') || bubbleEl.getAttribute('data-edit-id')) : '';
               if (!bubbleEl) {
                 bubbleEl = document.createElement('div');
                 bubbleEl.className = 'speech-bubble bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 p-4 rounded-xl text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed space-y-2';
@@ -12655,6 +12793,7 @@
                 bubbleEl.id = blockId;
                 bubbleEl.setAttribute('data-custom-block-id', blockId);
                 bubbleEl.setAttribute('data-edit-id', blockId);
+                bubbleEl.setAttribute('data-default-content', '');
                 const headerRow = art.querySelector('.border-b');
                 if (headerRow && headerRow.nextSibling) {
                   art.insertBefore(bubbleEl, headerRow.nextSibling);
@@ -12663,26 +12802,43 @@
                 }
               } else if (!blockId) {
                 blockId = 'stage-speech-' + editingStageArtId;
+                bubbleEl.setAttribute('data-custom-block-id', blockId);
                 bubbleEl.setAttribute('data-edit-id', blockId);
               }
               if (typeof scriptEdits === 'object') {
                 scriptEdits[blockId] = newSpeech;
                 if (newSpeechAlign === 'justify') scriptEdits[blockId + '__align'] = 'justify';
                 else delete scriptEdits[blockId + '__align'];
+                const legacyStageKey = 'stage-speech-' + editingStageArtId;
+                if (blockId !== legacyStageKey) {
+                  delete scriptEdits[legacyStageKey];
+                  delete scriptEdits[legacyStageKey + '__align'];
+                }
                 if (typeof saveScriptEdits === 'function') saveScriptEdits(scriptEdits);
+              }
+              const customSpeechMatch = blockId.match(/^(custom_.+)-speech-(\d+)$/);
+              if (customSpeechMatch && Array.isArray(customScripts)) {
+                const scId = customSpeechMatch[1];
+                const stIdx = Number(customSpeechMatch[2]);
+                const scObj = customScripts.find(x => x.id === scId);
+                if (scObj && scObj.stages && scObj.stages[stIdx]) {
+                  scObj.stages[stIdx].speech = newSpeech;
+                  if (typeof saveCustomScripts === 'function') saveCustomScripts(customScripts);
+                }
               }
               if (typeof applySavedTextToElement === 'function') {
                 applySavedTextToElement(bubbleEl, newSpeech, newSpeechAlign);
               } else {
                 bubbleEl.classList.toggle('text-justify', newSpeechAlign === 'justify');
                 bubbleEl.innerHTML = formatSpeechWithDynVars(newSpeech);
+                if (typeof attachEditButton === 'function') attachEditButton(bubbleEl, blockId);
               }
             }
           }
 
           editStageMetaModal.classList.add('hidden');
-          editStageMetaModal.style.display = 'none';
           setupStructureEditorUI();
+          if (typeof setupInlineScriptEditing === 'function') setupInlineScriptEditing();
           if (typeof rebuildStageNavigation === 'function') rebuildStageNavigation();
           if (typeof updateDynamicVars === 'function') updateDynamicVars();
           showToast('✅ Этап обновлён!');
@@ -12732,13 +12888,16 @@
               if (titleEl && metaOv.title) titleEl.textContent = metaOv.title;
             }
             const savedStageSpeechKey = 'stage-speech-' + art.id;
-            if (typeof scriptEdits === 'object' && scriptEdits[savedStageSpeechKey]) {
+            if (typeof scriptEdits === 'object' && scriptEdits[savedStageSpeechKey] !== undefined) {
               let bubbleEl = Array.from(art.querySelectorAll('.speech-bubble')).find(b => !b.closest('.substage-item'));
+              const existingEditId = bubbleEl ? (bubbleEl.getAttribute('data-canonical-edit-id') || bubbleEl.getAttribute('data-edit-id')) : '';
               if (!bubbleEl) {
                 bubbleEl = document.createElement('div');
                 bubbleEl.className = 'speech-bubble bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 p-4 rounded-xl text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed space-y-2';
                 bubbleEl.id = savedStageSpeechKey;
                 bubbleEl.setAttribute('data-custom-block-id', savedStageSpeechKey);
+                bubbleEl.setAttribute('data-edit-id', savedStageSpeechKey);
+                bubbleEl.setAttribute('data-default-content', '');
                 const headerRow = art.querySelector('.border-b');
                 if (headerRow && headerRow.nextSibling) {
                   art.insertBefore(bubbleEl, headerRow.nextSibling);
@@ -12746,11 +12905,19 @@
                   art.appendChild(bubbleEl);
                 }
               }
-              const savedStAlign = scriptEdits[savedStageSpeechKey + '__align'] === 'justify';
-              bubbleEl.classList.toggle('text-justify', savedStAlign);
-              if (savedStAlign) bubbleEl.setAttribute('data-text-align', 'justify');
-              else bubbleEl.removeAttribute('data-text-align');
-              bubbleEl.innerHTML = formatSpeechWithDynVars(scriptEdits[savedStageSpeechKey]);
+              const shouldApplyLegacyStageSpeech = !existingEditId || existingEditId === savedStageSpeechKey || scriptEdits[existingEditId] === undefined;
+              if (shouldApplyLegacyStageSpeech) {
+                if (typeof applySavedTextToElement === 'function') {
+                  applySavedTextToElement(bubbleEl, scriptEdits[savedStageSpeechKey], scriptEdits[savedStageSpeechKey + '__align']);
+                } else {
+                  const savedStAlign = scriptEdits[savedStageSpeechKey + '__align'] === 'justify';
+                  bubbleEl.classList.toggle('text-justify', savedStAlign);
+                  if (savedStAlign) bubbleEl.setAttribute('data-text-align', 'justify');
+                  else bubbleEl.removeAttribute('data-text-align');
+                  bubbleEl.innerHTML = formatSpeechWithDynVars(scriptEdits[savedStageSpeechKey]);
+                  if (typeof attachEditButton === 'function') attachEditButton(bubbleEl, existingEditId || savedStageSpeechKey);
+                }
+              }
             }
 
             const headerRow = art.querySelector('.border-b');
@@ -12996,7 +13163,7 @@
           const raw = localStorage.getItem(STORAGE_SUBSTAGES_KEY);
           if (raw) {
             const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) return arr;
+            if (Array.isArray(arr)) return arr.filter(x => x && typeof x === 'object' && x.id);
           }
         } catch (e) {}
         return [];
@@ -13511,7 +13678,7 @@
           const raw = localStorage.getItem(STORAGE_HIDDEN_SCRIPTS_KEY);
           if (raw) {
             const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) return arr;
+            if (Array.isArray(arr)) return arr.filter(x => typeof x === 'string' && x);
           }
         } catch (e) {}
         return [];
@@ -13609,7 +13776,15 @@
           }
           renderAllCustomScripts();
           applyHiddenScripts();
+          if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
+          if (typeof setupSubstagesUI === 'function') setupSubstagesUI();
+          if (typeof setupStructureEditorUI === 'function') setupStructureEditorUI();
           applyCustomTabTitles();
+          applySavedTabsOrder();
+          if (typeof setupCustomObjectionsUI === 'function') setupCustomObjectionsUI();
+          if (typeof setupInlineScriptEditing === 'function') setupInlineScriptEditing();
+          if (typeof restoreOpenDetailsState === 'function') restoreOpenDetailsState();
+          if (typeof updateDynamicVars === 'function') updateDynamicVars(true);
         } else {
           hiddenBuiltInScripts = (hiddenBuiltInScripts || []).filter(x => x !== snap.id);
           saveHiddenScripts(hiddenBuiltInScripts);
@@ -13900,14 +14075,16 @@
         });
       }
 
-      setupInlineScriptEditing();
+      if (typeof stampCanonicalBuiltInIds === 'function') stampCanonicalBuiltInIds();
       renderAllCustomScripts();
       applyHiddenScripts();
+      if (typeof setupExtraStagesUI === 'function') setupExtraStagesUI();
       setupSubstagesUI();
       setupStructureEditorUI();
       applyCustomTabTitles();
-
+      if (typeof applySavedTabsOrder === 'function') applySavedTabsOrder();
       setupCustomObjectionsUI();
+      setupInlineScriptEditing();
       renderTrackerAll();
       renderCallbacks();
       updateDynamicVars();
@@ -14240,12 +14417,6 @@
             showLock();
           });
         }
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && settingsModal && !settingsModal.classList.contains('hidden')) {
-            settingsModal.classList.add('hidden');
-          }
-        });
 
         evaluateInitialLock();
       })();
