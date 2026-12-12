@@ -470,7 +470,7 @@
         flex-shrink: 0;
         white-space: nowrap;
       }
-      #main-tabs-nav #btn-add-custom-script {
+      #main-tabs-nav #btn-open-new-script-modal {
         flex-shrink: 0;
       }
       #call-drawer-summary {
@@ -514,6 +514,25 @@
       #call-notes {
         resize: vertical !important;
         width: 100% !important;
+      }
+      article[data-stage-title] > div.border-b > div:first-child {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      article[data-stage-title] > div.border-b h3 {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-size: 0.92rem;
+        line-height: 1.3;
+      }
+      #call-drawer-panel .call-drawer-inner > div > div:first-child > div {
+        flex: 1 1 100%;
+        min-width: 0 !important;
+      }
+      #call-drawer-panel .call-drawer-inner input {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: 1 1 auto;
       }
     }
 
@@ -2661,7 +2680,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
             </button>
-            <div id="header-settings-popover" class="hidden fixed left-4 right-4 top-28 sm:inset-auto sm:absolute sm:left-0 lg:left-auto lg:right-0 sm:top-full sm:mt-2 sm:w-56 max-w-[calc(100vw-2rem)] p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 space-y-1 text-xs">
+            <div id="header-settings-popover" class="hidden fixed left-4 right-4 top-16 max-h-[calc(100vh-5.5rem)] overflow-y-auto sm:max-h-none sm:overflow-visible sm:inset-auto sm:absolute sm:left-0 lg:left-auto lg:right-0 sm:top-full sm:mt-2 sm:w-56 max-w-[calc(100vw-2rem)] p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-[60] space-y-1 text-xs">
               <button id="btn-theme-desktop" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                 <svg class="w-4 h-4 shrink-0 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
@@ -2697,7 +2716,7 @@
               </span>
             </button>
                   <!-- Выпадающее окно детального прогноза и смены города -->
-                  <div id="weather-popover" class="hidden fixed inset-x-4 top-28 max-h-[calc(100vh-8rem)] overflow-y-auto sm:max-h-none sm:overflow-visible sm:inset-auto sm:absolute sm:right-0 sm:left-auto sm:top-full sm:mt-2 sm:w-72 max-w-[calc(100vw-2rem)] p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/90 shadow-2xl z-50 space-y-3 text-xs">
+                  <div id="weather-popover" class="hidden fixed inset-x-4 top-16 max-h-[calc(100vh-5.5rem)] overflow-y-auto sm:max-h-none sm:overflow-visible sm:inset-auto sm:absolute sm:right-0 sm:left-auto sm:top-full sm:mt-2 sm:w-72 max-w-[calc(100vw-2rem)] p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/90 shadow-2xl z-[60] space-y-3 text-xs">
                     <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
                       <div class="flex items-center gap-2 min-w-0">
                         <span class="w-7 h-7 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -14777,7 +14796,7 @@
         const wBtn = document.getElementById('weather-widget-btn');
         if (wBtn) wBtn.addEventListener('click', closeMenu);
         document.addEventListener('click', (e) => {
-          if (!settingsPop.classList.contains('hidden') && !settingsPop.contains(e.target) && e.target !== settingsBtn) {
+          if (!settingsPop.classList.contains('hidden') && !settingsPop.contains(e.target) && !settingsBtn.contains(e.target)) {
             closeMenu();
           }
         });
@@ -16463,8 +16482,9 @@
           buildGpuFlakes();
           buildNightStars();
         }
-        const trSec = document.getElementById('section-tracker');
-        if (trSec && !trSec.classList.contains('hidden') && typeof renderWeeklyRecordsChart === 'function') {
+        if (typeof window.__redrawWeeklyChartCanvas === 'function') {
+          setTimeout(() => window.__redrawWeeklyChartCanvas(), 20);
+        } else if (typeof renderWeeklyRecordsChart === 'function') {
           setTimeout(renderWeeklyRecordsChart, 20);
         }
       }
